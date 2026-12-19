@@ -1,6 +1,6 @@
 # Moments
 
-Common on-screen moments and sounds made for them. Every sound named here has siblings in [catalogue.md](catalogue.md) (other intensities, weights, lengths and takes), and each sound's `use_for`, `avoid_for` and `tags` in `sounds.json` say what it suits. A name ending in `-*` is a set of takes: put the pattern in the cue and they rotate.
+Common on-screen moments and sounds made for them. Every sound named here has siblings in [catalogue.md](catalogue.md) (other intensities, weights, lengths and takes), and each sound's `use_for`, `avoid_for` and `tags` in `sounds.json` say what it suits. A name ending in `-*` is a set of takes: put the pattern in the cue and they rotate. A pattern takes turns through everything it matches, so name the weight or intensity (`hit-wood-medium-*`, not `hit-wood-*`).
 
 | On screen | Synthesized | Also | Recorded or game UI |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ Common on-screen moments and sounds made for them. Every sound named here has si
 | Something slides or moves across | `whoosh-fast-soft` (a move of 0.12 to 0.44 s), `whoosh-medium-soft` (0.28 to 0.81 s), `whoosh-slow-soft` (0.52 to 1.5 s) | medium and hard intensities for bigger, bolder moves | `whoosh-air-*` (about a second) |
 | A quick flick, or a line or arrow drawing in | `swish-medium`, `zip-in-medium` | `zip-out-medium` for something leaving |  |
 | A finger swiping in an app demo | `swipe-fast-soft`, `swipe-medium-firm` |  |  |
-| Something lands or settles | `impact-light-firm`, `impact-medium-soft` | heavier weights for bigger things | `thud-medium-*`, `thud-heavy-*`; `hit-wood-*`, `hit-metal-*`, `hit-glass-*` for a known material |
+| Something lands or settles | `impact-light-firm`, `impact-medium-soft` | heavier weights for bigger things | `thud-medium-*`, `thud-heavy-*`; `hit-wood-medium-*`, `hit-metal-medium-*`, `hit-glass-medium-*` for a known material (`-light-*` or `-heavy-*` for smaller or bigger things) |
 | A big title or logo slams in | `cinematic-drum-big`, `impact-deep-hard` | `boom-hit-medium` and the other booms | `hit-punch-heavy-*` |
 | A reveal after a build | `riser-2s-soft`, ending on `shimmer-medium-bright` or `boom-hit-medium` | the riser's sync point is its end |  |
 | Something collapses or is pulled away | `reverse-whoosh-short-soft` |  |  |

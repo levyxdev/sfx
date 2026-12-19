@@ -60,10 +60,12 @@ function envelope(ch, n) {
 
 export function timing(ch, n) {
   const env = envelope(ch, n);
-  const peakI = env.indexOf(Math.max(...env));
+  // A loop, not Math.max(...env): env has one value per millisecond, too many arguments past about two minutes.
+  let peakI = 0;
+  for (let i = 1; i < env.length; i++) if (env[i] > env[peakI]) peakI = i;
   const at = (db) => env[peakI] * 10 ** (db / 20);
   const first = (db) => env.findIndex((v) => v >= at(db));
-  const last = (db) => env.length - 1 - [...env].reverse().findIndex((v) => v >= at(db));
+  const last = (db) => env.findLastIndex((v) => v >= at(db));
   const s = (i) => +(i / 1000).toFixed(3);
   return { audible_start: s(first(-40)), onset: s(first(-20)), peak: s(peakI), body_end: s(last(-20)), audible_end: s(last(-40)) };
 }

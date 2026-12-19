@@ -41,7 +41,7 @@ Write the cue list, `cues.json`:
 
 - `gain` is dB on top of the sound's own level; `rate` speeds it up or slows it down, pitch with it, within its `adapt.rate`; `length` trims it to that many seconds on the timeline, with a fade.
 - A sound that runs with an action (`fits_seconds` in its data) fits a moment exactly at `rate = span_seconds ÷ the moment's length`. [fitting.md](fitting.md) covers rates, trims, loops, layering and tuning.
-- Keep cues at least 0.15 s apart; closer, they blur into one.
+- Keep cues of the same kind (two hits, two whooshes) at least 0.15 s apart; closer, they blur into one. Sounds layered on one moment (a boom on a riser's end, a shimmer on a whoosh's sync point) share its `t`; a whoosh into a hit overlaps on purpose.
 - When the video's picture is code, keep its cue list beside the animation's timeline, from the same constants, so a change to one moves both.
 
 ## 3. Mix
@@ -66,9 +66,10 @@ You can't hear the mix, so judge it by the report. Each cue line has its **margi
 - `buried` (under 8 dB over music): raise its `gain`, or pick a harder variant.
 - `harsh` (over 20 dB over music): lower it, or pick a softer variant.
 - `under voice`: already lowered for speech. `competes with the voice even lowered`: move it off the speech or choose another sound.
-- `they blur into one`: move one of the two, or drop it.
+- `they blur into one`: two cues of the same kind under 0.15 s apart; move one of the two, or drop it. Layers on one moment share a `t` and aren't flagged.
 - `nothing under it`: the music is shorter than the video; extend the music first.
 - `MISSING`: no sound matches that id or pattern; fix the name from the catalogue.
+- `takes turns through N sets`: the pattern matches more than one weight or intensity; name one, such as `hit-wood-medium-*`.
 - The whole mix: loudness between −14 and −16 LUFS, true peak under −1 dBFS.
 
 The thresholds were set by ear on music-led short videos (a clear mix sat at 10–15 dB). A report that passes means the numbers are right; give the person the file to listen to, and leave the judgment of how it sounds to them.

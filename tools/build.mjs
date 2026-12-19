@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Build the library: convert the recordings in sources/ to the kit's standard, measure them, and merge them
 // with SFX Kit's data into skills/sfx/sounds.json and skills/sfx/catalogue.md.
-// node tools/build.mjs   (run from anywhere; rewrites sounds/<recorded category>/, sounds.json and catalogue.md)
+// node tools/build.mjs   (run from anywhere; converts new recordings into sounds/<category>/, keeps released ones, rewrites sounds.json and catalogue.md)
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decode, measure } from './measure.mjs';
@@ -40,13 +40,20 @@ function convert(src, out, target) {
   const m = measure(tmp);
   let gain = target - m.lufs;
   if (m.true_peak_dbtp + gain > CEILING) gain = CEILING - m.true_peak_dbtp - 0.1;
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-af', `volume=${gain.toFixed(2)}dB`, ...(mono ? ['-ac', '1'] : []), '-ar', '48000', '-c:a', 'pcm_s24le', '-map_metadata', '-1', out]);
+  // bitexact: no encoder version in the file, so the same source gives the same bytes on any ffmpeg.
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-af', `volume=${gain.toFixed(2)}dB`, ...(mono ? ['-ac', '1'] : []), '-ar', '48000', '-c:a', 'pcm_s24le', '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', out]);
   rmSync(tmp);
 }
 
+// Released recordings keep their id and their file as it is: installs fetch them by path and check their sha256.
+// A source already released is measured again but never re-encoded; only new sources are converted.
+const srcKey = (src) => [src.file, src.start, src.length].join('|');
+const released = new Map(JSON.parse(readFileSync(path.join(SKILL, 'sounds.json'), 'utf8')).sounds
+  .filter((s) => s.origin !== 'synthesized').map((s) => [srcKey(s.source), s]));
+const taken = new Set([...released.values()].map((s) => s.id));
+
 const sounds = [];
 const recordedCategories = rec.categories.map((c) => ({ ...c, folder: `sounds/${c.id}`, count: 0, origin: undefined }));
-for (const c of rec.categories) rmSync(path.join(ROOT, 'sounds', c.id), { recursive: true, force: true });
 
 for (const g of rec.groups) {
   const srcs = g.cuts ?? (Array.isArray(g.files) ? g.files.map((file) => ({ file })) : glob(g.files));
@@ -54,15 +61,26 @@ for (const g of rec.groups) {
   const meets = g.sync ?? 'instant';
   mkdirSync(path.join(ROOT, 'sounds', g.category), { recursive: true });
   srcs.forEach((src, i) => {
-    const id = srcs.length > 1 ? `${g.id}-${i + 1}` : g.id;
-    const file = `sounds/${g.category}/${id}.wav`;
-    convert(src, path.join(ROOT, file), g.target_lufs);
+    const old = released.get(srcKey(src));
+    let id = old?.id, file = old?.file;
+    if (old) {
+      if (!existsSync(path.join(ROOT, file))) throw Error(`${id}: released file ${file} is missing; restore it from git, don't rebuild it`);
+    } else {
+      // A new take gets the next number its group hasn't used, so released ids never move.
+      id = srcs.length > 1 ? `${g.id}-${i + 1}` : g.id;
+      for (let n = i + 2; taken.has(id); n++) id = `${g.id}-${n}`;
+      taken.add(id);
+      file = `sounds/${g.category}/${id}.wav`;
+      convert(src, path.join(ROOT, file), g.target_lufs);
+    }
     const m = measure(path.join(ROOT, file));
+    if (old && m.sha256 !== old.sha256) throw Error(`${id}: ${file} differs from its released sha256; restore it from git`);
+    const take = srcs.length > 1 ? (id.slice(g.id.length).match(/^-(\d+)$/)?.[1] ?? '1') : null;
     const at = { instant: m.timing.onset, 'action-start': m.timing.audible_start, 'move-peak': m.timing.peak, arrival: m.timing.peak, release: m.timing.audible_start }[meets];
     const rate = g.rate ?? [0.9, 1.1];
     sounds.push({
-      id, name: srcs.length > 1 ? `${g.name} ${i + 1}` : g.name, category: g.category, file,
-      variant: { ...g.variant, ...(srcs.length > 1 ? { take: `${i + 1}` } : {}) },
+      id, name: take ? `${g.name} ${take}` : g.name, category: g.category, file,
+      variant: { ...g.variant, ...(take ? { take } : {}) },
       description: g.description, use_for: g.use_for, avoid_for: g.avoid_for, tags: g.tags,
       duration: m.duration, channels: m.channels,
       sync: { at, meets, how: HOW[meets] },
@@ -80,6 +98,9 @@ for (const g of rec.groups) {
   });
   console.log(`${g.id}: ${srcs.length}`);
 }
+const kept = new Set(sounds.map((s) => s.id));
+const dropped = [...released.values()].filter((s) => !kept.has(s.id)).map((s) => s.id);
+if (dropped.length) throw Error(`released ids no longer built (their sources or groups are gone): ${dropped.join(', ')}. Ids are stable: add new ones rather than removing these.`);
 
 const kitSource = { name: 'SFX Kit 1.0.0 by Wyzowl', url: 'https://github.com/wyzowl/sfx-kit', license: 'CC0-1.0' };
 const all = [...kit.sounds.map((s) => ({ ...s, origin: 'synthesized', source: { ...kitSource, file: s.file } })), ...sounds];

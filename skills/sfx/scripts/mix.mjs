@@ -65,9 +65,18 @@ for (const c of [...cues].sort((a, b) => a.t - b.t)) {
   const trimIn = Math.max(0, -start) * rate; // seconds cut off the file's start when it would begin before 0
   const warn = [];
   if (rate < s.adapt.rate[0] || rate > s.adapt.rate[1]) warn.push(`rate ${rate} outside ${s.adapt.rate.join('–')}`);
+  const sets = new Set(ids.map((id) => id.replace(/-\d+$/, '')));
+  if (typeof c.sound === 'string' && sets.size > 1) warn.push(`${c.sound} takes turns through ${sets.size} sets (${[...sets].join(', ')}): name one`);
   plan.push({ t: +t.toFixed(3), sound: s.id, start: +Math.max(0, start).toFixed(3), trimIn, rate, length: c.length, gain: sfxGain + (c.gain ?? 0), s, warn });
 }
-plan.forEach((c, i) => { const p = plan[i - 1]; if (p && c.t - p.t < 0.15) c.warn.push(`${(c.t - p.t).toFixed(2)} s after the last: they blur into one`); });
+// Two cues of the same kind (two hits, two whooshes) under 0.15 s apart blur into one. Cues that share a t are a
+// layer meant to meet one moment, and different kinds (a whoosh into a hit, a riser into a boom) are meant to overlap.
+const lastAt = {};
+for (const c of plan) {
+  const k = c.s.sync.meets, p = lastAt[k];
+  if (p != null && c.t > p && c.t - p < 0.15) c.warn.push(`${(c.t - p).toFixed(2)} s after the last ${k} cue: they blur into one`);
+  lastAt[k] = c.t;
+}
 
 // Speech in the voiceover: where it is louder than -35 dB, ignoring pauses under 0.25 s.
 let speech = [];

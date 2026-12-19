@@ -16,7 +16,7 @@ A CC0 sound-effect library and the agent skill that uses it. The skill (`skills/
 2. Add a group to `tools/recorded.json`: its files (or `cuts` for clips from a long file), an id, the category, what it is and when to use it, `target_lufs` beside similar sounds in the kit (a light hit −25, medium −22, heavy −19; a medium whoosh −20.5; clicks −27), and its `sync` kind when it isn't `instant`.
 3. `node tools/build.mjs`, then add a row to `skills/sfx/moments.md` when it serves a moment the table lacks, and update the counts in `README.md` and the skill's description.
 
-Ids are stable: installed skills fetch WAVs by path and check their `sha256`, so a changed file breaks every install until it updates. Add a new id rather than changing a released file.
+Ids are stable: installed skills fetch WAVs by path and check their `sha256`, so a changed file breaks every install until it updates. Add a new id rather than changing a released file. `build.mjs` enforces this: it re-measures released recordings without re-encoding them, gives a new take the next unused number in its group, and stops if a released id would disappear or a released file no longer matches its `sha256`.
 
 ## Checking
 
@@ -26,4 +26,4 @@ Ids are stable: installed skills fetch WAVs by path and check their `sha256`, so
 
 ## Releasing
 
-Commit and push to `main`: installs fetch WAVs from `main`. Users update with `npx skills update sfx`.
+Commit and push to `main`: installs fetch WAVs from `main`. A commit is always pushed right after it is made: asking to commit means commit and push. Users update with `npx skills update sfx`.
