@@ -75,7 +75,7 @@ It writes the mixed track (`.m4a`, or `.wav` for 24-bit), and `out.m4a.report.js
 Levels to start from:
 
 - **Voiceover-led:** the defaults. Every sound comes down by its `under_voiceover_db` where its body overlaps speech in `--voice`.
-- **Music-led** (no voice, loud mastered music): `--sfx-gain 8 --music-gain -4`, then adjust per cue.
+- **Music-led** (no voice, loud mastered music): `--sfx-gain 5 --music-gain -4`, then adjust per cue.
 
 The WAVs come from a clone of the repo when one is found (`SFX_HOME`, or the repo the script sits in), else from `~/.cache/sfx/`, else from GitHub, checked against their `sha256`.
 
@@ -83,8 +83,8 @@ The WAVs come from a clone of the repo when one is found (`SFX_HOME`, or the rep
 
 You can't hear the mix, so judge it by the report: fix what it flags and mix again, until every flag left is one you chose and can explain. Each cue line has its **margin**: the cue's peak over the mean of the music and voice in the 0.4 s from its moment. A looped background's is its average over theirs, usually below 0, and nothing flags it: it should lie under the rest.
 
-- `buried` (under 8 dB over music): raise its `gain`, or pick a harder variant.
-- `harsh` (over 20 dB over music): lower it, or pick a softer variant.
+- `buried` (under 5 dB over music): raise its `gain`, or pick a harder variant.
+- `harsh` (over 17 dB over music): lower it, or pick a softer variant.
 - `under voice`: already lowered for speech. `competes with the voice even lowered`: move it off the speech or choose another sound.
 - `they blur into one`: two cues of the same kind under 0.15 s apart; move one of the two, or drop it. Layers on one moment share a `t` and aren't flagged.
 - `nothing under it`: the music is shorter than the video; extend the music first.
@@ -99,7 +99,7 @@ You can't hear the mix, so judge it by the report: fix what it flags and mix aga
 - `mostly bass`: on a phone or laptop it nearly disappears. Raising it only booms elsewhere: layer something brighter on it, or choose another sound.
 - The whole mix: true peak under −1 dBFS, and over music or a voiceover, loudness between −14 and −16 LUFS. Effects on their own measure far lower, which is right. When they are a video's whole soundtrack, raise them together with `--sfx-gain` until the true peak nears −1, which keeps their balance.
 
-The thresholds were set by ear on music-led short videos (a clear mix sat at 10–15 dB). A report that passes means the numbers are right; give the person the file to listen to, and leave the judgment of how it sounds to them. To let them compare single sounds or versions, make a page where they play each (backgrounds go round, so the join can be heard), mark it keep, change or drop, and copy their notes back to you:
+The thresholds were set by ear on music-led short videos (a clear mix sat at 7–12 dB). A report that passes means the numbers are right; give the person the file to listen to, and leave the judgment of how it sounds to them. To let them compare single sounds or versions, make a page where they play each (backgrounds go round, so the join can be heard), mark it keep, change or drop, and copy their notes back to you:
 
 ```
 node <skill-dir>/scripts/audition.mjs listen.html 'hit-wood-medium-*' mine-1.wav mine-2.wav --over song.mp3

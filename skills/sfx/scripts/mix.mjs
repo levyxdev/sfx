@@ -117,7 +117,12 @@ const shape = (c) => {
 };
 const fileArgs = (c) => [...(c.trimIn ? ['-ss', `${c.trimIn}`] : []), ...(c.length ? ['-t', `${c.length * c.rate}`] : []), '-i', c.path];
 const ff = (a) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-y', ...a], { encoding: 'utf8' }); if (r.status) throw Error(r.stderr); return r.stderr; };
-const fmt = 'aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo';
+// To stereo, with a mono file at its full level on both sides, as its loudness is measured; ffmpeg's own way takes 3 dB off.
+const channels = {};
+const fmt = (file) => {
+  channels[file] ??= parseInt(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=channels', '-of', 'csv=p=0', file]).toString());
+  return `aresample=48000,${channels[file] === 1 ? 'pan=stereo|c0=c0|c1=c0,' : ''}aformat=sample_fmts=fltp:channel_layouts=stereo`;
+};
 for (const c of plan) c.path = c.s.path ?? await wav(c.s);
 const looped = [];
 for (const [i, c] of plan.entries()) if (c.loop) {
@@ -135,22 +140,22 @@ for (const [i, c] of plan.entries()) if (c.loop) {
 const bedIn = [], bedChains = [];
 // Out over 30 ms, back in over 5 ms at the hit; in 1 ms blocks, so the ramps don't step.
 const dropped = plan.filter((c) => c.drop).map((c) => `,asetnsamples=n=48:p=0,volume='1-clip(min((t-${+(c.t - c.drop).toFixed(3)})/0.03,(${c.t}-t)/0.005),0,1)':eval=frame`).join('');
-if (music) { bedIn.push('-ss', `${from}`, '-t', `${len}`, '-i', music); bedChains.push(`volume=${musicGain}dB${dropped}`); }
-if (voice) { bedIn.push('-ss', `${from}`, '-t', `${len}`, '-i', voice); bedChains.push(`volume=${voiceGain}dB`); }
+if (music) { bedIn.push('-ss', `${from}`, '-t', `${len}`, '-i', music); bedChains.push(`volume=${musicGain}dB${dropped},${fmt(music)}`); }
+if (voice) { bedIn.push('-ss', `${from}`, '-t', `${len}`, '-i', voice); bedChains.push(`volume=${voiceGain}dB,${fmt(voice)}`); }
 const bed = bedChains.length ? `${out}.bed.wav` : null;
 if (bed) {
-  const chains = bedChains.map((v, i) => `[${i}:a]${v},${fmt},apad=whole_dur=${len}[b${i}]`);
+  const chains = bedChains.map((v, i) => `[${i}:a]${v},apad=whole_dur=${len}[b${i}]`);
   chains.push(`${bedChains.map((_, i) => `[b${i}]`).join('')}amix=inputs=${bedChains.length}:normalize=0:duration=longest,atrim=0:${len}[o]`);
   ff([...bedIn, '-filter_complex', chains.join(';'), '-map', '[o]', '-c:a', 'pcm_f32le', bed]);
 }
 
 // The mix.
 const inputs = bed ? ['-i', bed] : ['-f', 'lavfi', '-t', `${len}`, '-i', 'anullsrc=r=48000:cl=stereo'];
-const chains = [`[0:a]${fmt},apad=whole_dur=${len}[m]`];
+const chains = [`[0:a]aformat=sample_fmts=fltp:channel_layouts=stereo,apad=whole_dur=${len}[m]`];
 plan.forEach((c, i) => {
   inputs.push(...fileArgs(c));
   const ms = Math.round(c.start * 1000);
-  chains.push(`[${i + 1}:a]${shape(c)},${fmt},adelay=${ms}|${ms}[s${i}]`);
+  chains.push(`[${i + 1}:a]${shape(c)},${fmt(c.path)},adelay=${ms}|${ms}[s${i}]`);
 });
 chains.push(`[m]${plan.map((_, i) => `[s${i}]`).join('')}amix=inputs=${plan.length + 1}:normalize=0:duration=first,asplit[raw],alimiter=limit=0.85:level=false${music ? `,afade=t=out:st=${Math.max(0, len - 0.5)}:d=0.5` : ''}[o]`);
 const raw = `${out}.raw.wav`; // before the limiter, to see how much it takes off
@@ -175,8 +180,8 @@ for (const c of plan) {
   c.margin = +((c.loop ? c.mean : Math.min(0, c.peak)) - c.bed).toFixed(1);
   if (c.loop) continue;
   if (!(c.bed > -50)) c.warn.push('nothing under it');
-  else if (music && c.margin < 8) c.warn.push('buried');
-  else if (music && c.margin > 20) c.warn.push('harsh');
+  else if (music && c.margin < 5) c.warn.push('buried');
+  else if (music && c.margin > 17) c.warn.push('harsh');
 }
 // Layers on one moment are heard together: one is bright enough if another is.
 for (const c of plan) if (c.loud - Math.max(...plan.filter((o) => o === c || (!c.loop && !o.loop && Math.abs(o.t - c.t) < 0.03)).map((o) => o.small)) > 10) c.warn.push('mostly bass: faint on a phone or laptop');
