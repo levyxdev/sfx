@@ -43,7 +43,7 @@ for (const n of [1, 2, 3]) {
 }
 ```
 
-A cue takes the file's path as its `sound`, relative to the cue list: `{ "t": 1.2, "sound": ["crush-1.wav", "crush-2.wav", "crush-3.wav"] }`. Its loudest moment meets `t`; give `sync` (seconds into the file) when another moment should.
+In a cue, list the takes and they rotate: `{ "t": 1.2, "sound": ["crush-1.wav", "crush-2.wav", "crush-3.wav"] }`.
 
 ## Check it against the real thing
 

@@ -1,11 +1,13 @@
 ---
 name: sfx
-description: Sound effects for videos and animations from a CC0 library of 650 sounds (synthesized, recorded and game-UI), each with the data to choose it, place it on the frame and mix it onto music or a voiceover, with a report to check the mix without hearing it, and tools to make a sound the library lacks. Use when adding sound effects, foley or UI sounds to a video, animation, game or demo, or when making or improving a sound effect.
+description: Sound effects from a CC0 library (synthesized, recorded and game-UI), placed on the frame and mixed onto music or a voiceover, with a report to check the mix without hearing it, and tools to make a sound the library lacks. Use when adding sound effects, foley or UI sounds to a video, animation, game or demo, or when making or improving a sound effect.
 ---
 
 # sfx
 
-A library of sound effects that are free for any use ([CC0](https://github.com/levyxdev/sfx/blob/main/LICENSE)): SFX Kit's 320 code-synthesized sounds and 330 recordings, all as 48 kHz WAVs on one loudness scale. `sounds.json` has every sound's data; the WAVs live in the [repo](https://github.com/levyxdev/sfx), and `scripts/mix.mjs` fetches the ones a mix uses.
+A library of sound effects that are free for any use ([CC0](https://github.com/levyxdev/sfx/blob/main/LICENSE)): SFX Kit's code-synthesized sounds, and recordings, all as 48 kHz WAVs on one loudness scale. The WAVs live in the [repo](https://github.com/levyxdev/sfx), and `scripts/mix.mjs` fetches the ones a mix uses.
+
+When the job is a sound itself, to make or improve one, go straight to [making.md](making.md).
 
 ## 1. Choose
 
@@ -13,9 +15,15 @@ Start from the picture: list every moment that should make a sound, with its tim
 
 - [moments.md](moments.md) maps common on-screen moments to sounds.
 - [catalogue.md](catalogue.md) has every sound in one line: grep it for a word, or read a category whole.
+- `sounds.json` has each sound's full record: when to use and avoid it, its timing, rates and level. It is over a megabyte, so print only the records of the sounds you are choosing between:
+
+  ```
+  node -p 'JSON.stringify(require("<absolute skill-dir>/sounds.json").sounds.filter((s) => ["riser-2s-soft", "riser-2s-strong"].includes(s.id)), null, 1)'
+  ```
+
 - A sound's `origin` sets its character. **synthesized** (SFX Kit) is clean and consistent; **recorded** has natural texture; **designed** (Kenney's game UI) is playful and game-like. Keep one character through a video, and mix origins only on purpose.
 
-When nothing fits, change one that is close or make your own: [making.md](making.md).
+When nothing fits, read [making.md](making.md) to change one that is close or make your own.
 
 A moment repeats (a list, footsteps, several pops): name it with a pattern such as `footstep-wood-*` or a list of ids, and the takes rotate so the repeats don't sound mechanical. For a sound that should stay monotonous on purpose (an alarm), name one id.
 
@@ -41,8 +49,8 @@ Write the cue list, `cues.json`:
 | `arrival` | what a build leads to: the reveal, the cut, the landing |
 | `release` | the frame something is let go or sent off |
 
-- `gain` is dB on top of the sound's own level; `rate` speeds it up or slows it down, pitch with it, within its `adapt.rate`; `length` trims it to that many seconds on the timeline, with a fade.
-- A sound that runs with an action (`fits_seconds` in its data) fits a moment exactly at `rate = span_seconds ÷ the moment's length`. [fitting.md](fitting.md) covers rates, trims, loops, layering and tuning.
+- `gain` is dB on top of the sound's own level; `rate` speeds it up or slows it down, pitch with it, within its `adapt.rate`; `length` keeps that many seconds of it on the timeline, from its start, and fades the end.
+- A sound that runs with an action (`fits_seconds` in its data) fits a moment exactly at `rate = span_seconds ÷ the moment's length`. Read [fitting.md](fitting.md) before trimming a build, looping a sound, layering several on one moment, or matching the music's key.
 - Keep cues of the same kind (two hits, two whooshes) at least 0.15 s apart; closer, they blur into one. Sounds layered on one moment (a boom on a riser's end, a shimmer on a whoosh's sync point) share its `t`; a whoosh into a hit overlaps on purpose.
 - `sound` can also be the path of your own audio file, relative to the cue list; its loudest moment (of the part `length` keeps) meets `t`, or the second you give as `sync`.
 - When the video's picture is code, keep its cue list beside the animation's timeline, from the same constants, so a change to one moves both.
@@ -64,7 +72,7 @@ The WAVs come from a clone of the repo when one is found (`SFX_HOME`, or the rep
 
 ## 4. Check
 
-You can't hear the mix, so judge it by the report. Each cue line has its **margin**: the cue's peak over the mean of the music and voice in the 0.4 s from its moment.
+You can't hear the mix, so judge it by the report: fix what it flags and mix again, until every flag left is one you chose and can explain. Each cue line has its **margin**: the cue's peak over the mean of the music and voice in the 0.4 s from its moment.
 
 - `buried` (under 8 dB over music): raise its `gain`, or pick a harder variant.
 - `harsh` (over 20 dB over music): lower it, or pick a softer variant.
@@ -81,4 +89,4 @@ You can't hear the mix, so judge it by the report. Each cue line has its **margi
 
 The thresholds were set by ear on music-led short videos (a clear mix sat at 10–15 dB). A report that passes means the numbers are right; give the person the file to listen to, and leave the judgment of how it sounds to them.
 
-A CC0 or public-domain recording that filled a gap is worth adding to the library (the repo's `AGENTS.md`), so every project after this one has it too.
+A CC0 or public-domain recording that filled a gap is worth having in the library for every project after this one: suggest it to the user (the repo's `AGENTS.md` says how to add it).

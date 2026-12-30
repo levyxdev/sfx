@@ -53,7 +53,7 @@ Common on-screen moments and sounds made for them. Every sound named here has si
 | Something wet or slimy squeezed or landing |  |  | `squelch-wet-tissue-*`, `wring-wet-tissue`, `splat-*`; `squish-sponge-*` for soft foam |
 | A wrapper or a snack bag handled |  | `foley-plastic-touch` | `crinkle-bag-*`, `rustle-bag` |
 | Dice, cards, chips on a table |  |  | `shake-dice-*` ending on `throw-dice-*`, `shuffle-cards`, `stack-chips-*` |
-| Metal, glass, wood, plates, tins, a bell, rock |  |  | `hit-<material>-<weight>-*` in material hits |
+| Metal, glass, wood, plates, tins, a bell, rock |  |  | `hit-metal-<weight>-*`, `hit-glass-<weight>-*`, `hit-wood-<weight>-*`, `hit-plate-<weight>-*` (light, medium or heavy); `hit-plank-*`, `hit-tin-*`, `hit-bell-*`, `hit-pickaxe-*` (rock) come in one weight |
 | People talking, a busy room |  |  | `crowd-chatter-*` with a `length` for the moment |
 | A question appears |  |  | `ui-question-*` |
 | A list scrolls, a wheel spins |  |  | `ui-scroll-*` (a second long) |
@@ -64,7 +64,5 @@ Within a category, the variants differ in the same ways:
 - **Intensity:** soft and subtle variants are quieter and gentler, suited to calm, corporate or voiceover-led videos;
   harder ones are louder and sharper, suited to energetic edits.
 - **Weight:** light, short sounds suit small elements; heavier, longer ones suit big things.
-- **Length:** a sound that runs with an action, builds up to an arrival, follows a release or rides a move has
-  `fits_seconds`: the length of moment it fits, within its rate range ([fitting.md](fitting.md) says how to fit it exactly). Hits,
-  pops and clicks don't have one: their length is only their ring.
-- **Takes:** recorded and game-UI sounds come in numbered takes of the same thing (`footstep-wood-1` to `-5`): rotate through them for repeats.
+- **Length:** `fits_seconds` in a sound's record is the length of moment it fits. Hits, pops and clicks don't have one:
+  their length is only their ring.
