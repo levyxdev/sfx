@@ -2,10 +2,10 @@
   "$schema": "./sounds.schema.json",
   "name": "sfx",
   "version": "1.0.0",
-  "description": "558 sound effects for videos, animations and interfaces, with the data to choose, place and mix each one: SFX Kit's 320 synthesized sounds and 238 recordings, on one loudness scale.",
+  "description": "650 sound effects for videos, animations and interfaces, with the data to choose, place and mix each one: SFX Kit's 320 synthesized sounds and 330 recordings, on one loudness scale.",
   "homepage": "https://github.com/levyxdev/sfx",
   "license": "CC0-1.0",
-  "credit": "Not required. Sources: SFX Kit by Wyzowl, Kenney, BigSoundBank, Wikimedia Commons.",
+  "credit": "Not required. Sources: SFX Kit by Wyzowl, Kenney, BigSoundBank, Freesound, unicae_games, Wikimedia Commons.",
   "origins": {
     "synthesized": "Synthesized by code (SFX Kit): clean and consistent, every sound listened to by its makers.",
     "recorded": "Recorded from real things: natural texture. Descriptions come from the source files' names, not from listening.",
@@ -21,7 +21,7 @@
     "find": "Read catalogue.md, one line per sound. A sound's use_for, avoid_for and tags say what it suits; its variant how it differs from its siblings; fits_seconds the length of moment it fits; origin whether it was synthesized, recorded or designed.",
     "place": "Start every sound at (the moment it should meet) − sync.at. sync.at already points at the part of the sound that should meet the moment (the hit, the start of a gesture, a sequence's first event even when a later one is louder, the till's bell), so this one rule holds for every sound. sync.meets says what kind of moment that is (instant, action-start, move-peak, arrival or release) and sync.how says it in words; where it says to start a sound with an action, its sync point (where it becomes audible) meets the action's first frame. If you change a sound's rate, divide its times by the rate. If a start falls before 0, start at 0 and trim that much off the sound's beginning.",
     "fit": "span_seconds is the length of moment a sound fits at rate 1, so the rate that fits a moment exactly is span_seconds ÷ its length, within adapt.rate (fits_seconds is that range; a whoosh has no span, and its fits_seconds are the lengths of move it suits). A sound that runs with an action can lose its end, and a build that ends on its sync point its start; to drop a later part, cut just before its time in parts. Trims are in the file's own seconds (after a rate change, a trim of t is t ÷ rate on the timeline). The files start and end on silence, so a cut part-way through a sound needs a short fade (10 to 50 ms, or 300 ms or more for a long tail).",
-    "levels": "Gains are relative to each file as it is (0 dB). Every file sits on one loudness scale (level.lufs is its loudest 150 ms), so the sounds are level with each other as they are, and a category's intensities differ in level on purpose. At 0 dB a medium effect's loudest moment is about −20.5 LUFS, a few dB under a voiceover mixed to about −16 LUFS integrated. under_voiceover_db is how far a sound comes down wherever its body (timing.onset to timing.body_end) overlaps speech, for the voice to stay clear over it. A sound whose avoid_for starts 'On top of speech' masks or competes with a voice even when it's lowered.",
+    "levels": "Gains are relative to each file as it is (0 dB). Every file sits on one loudness scale (level.lufs is its loudest 150 ms), so the sounds are level with each other as they are, and a category's intensities differ in level on purpose. At 0 dB a medium effect's loudest moment is about −20.5 LUFS, a few dB under a voiceover mixed to about −16 LUFS integrated. under_voiceover_db is how far a sound comes down wherever its body (timing.onset to timing.body_end) overlaps speech, for the voice to stay clear over it. A sound with an avoid_for entry that starts 'On top of speech' masks or competes with a voice even when it's lowered.",
     "tuning": "The tuned sounds are in C major, so they agree with each other: most only on its pentatonic notes (tuning: C major pentatonic), which also sit with music in G or F major, or in A, E or D minor. Sounds with adapt.rate [1, 1] keep their rate: the tuned ones, and a few whose pitch must stay true."
   },
   "loudness": {
@@ -786,18 +786,19 @@
     {
       "id": "footsteps",
       "title": "Footsteps",
-      "description": "Recorded single footsteps on five surfaces: a character walking, running or stepping onto something",
+      "description": "Recorded single footsteps on six surfaces: a character walking, running or stepping onto something",
       "dimensions": {
         "surface": [
           "carpet",
           "concrete",
           "grass",
+          "mud",
           "snow",
           "wood"
         ]
       },
       "folder": "sounds/footsteps",
-      "count": 25,
+      "count": 31,
       "origin": "recorded"
     },
     {
@@ -889,6 +890,75 @@
       },
       "folder": "sounds/animals",
       "count": 2,
+      "origin": "recorded"
+    },
+    {
+      "id": "crunches-and-snaps",
+      "title": "Crunches and snaps",
+      "description": "Recorded brittle and crisp things crushed, bitten, cracked, snapped or cut: potato chips, nuts, ice, fresh vegetables, an apple",
+      "dimensions": {
+        "material": [
+          "chips",
+          "nut",
+          "ice",
+          "celery",
+          "pepper",
+          "carrot",
+          "apple"
+        ]
+      },
+      "folder": "sounds/crunches-and-snaps",
+      "count": 39,
+      "origin": "recorded"
+    },
+    {
+      "id": "glass-breaking",
+      "title": "Glass breaking",
+      "description": "Recorded glass and mirrors shattering, and broken glass poured out",
+      "dimensions": {
+        "object": [
+          "glass",
+          "mirror",
+          "bottle",
+          "flute",
+          "ornament",
+          "shards"
+        ]
+      },
+      "folder": "sounds/glass-breaking",
+      "count": 10,
+      "origin": "recorded"
+    },
+    {
+      "id": "wet-and-soft",
+      "title": "Wet and soft",
+      "description": "Recorded splats, squelches and foam squeezed in a hand",
+      "dimensions": {
+        "material": [
+          "splat",
+          "tissue",
+          "sponge"
+        ]
+      },
+      "folder": "sounds/wet-and-soft",
+      "count": 11,
+      "origin": "recorded"
+    },
+    {
+      "id": "table-objects",
+      "title": "Table objects",
+      "description": "Recorded small things handled at a desk or table: keys, chips, dice, cards, a candy bag",
+      "dimensions": {
+        "object": [
+          "key",
+          "chips",
+          "dice",
+          "cards",
+          "bag"
+        ]
+      },
+      "folder": "sounds/table-objects",
+      "count": 26,
       "origin": "recorded"
     }
   ],
@@ -26635,6 +26705,396 @@
       "sha256": "a433fd30a9961da9023adec0a40e701a24caba264730b1e12ee68c9eebad8262"
     },
     {
+      "id": "footstep-mud-1",
+      "name": "Footstep in mud 1",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-mud-1.wav",
+      "variant": {
+        "surface": "mud",
+        "take": "1"
+      },
+      "description": "A wet, sucking step in mud.",
+      "use_for": [
+        "Walking through mud, marsh or wet ground",
+        "Rain and swamp scenes"
+      ],
+      "avoid_for": [
+        "Dry or indoor ground"
+      ],
+      "tags": [
+        "footstep",
+        "walk",
+        "mud",
+        "wet",
+        "squelch",
+        "outdoor"
+      ],
+      "duration": 0.415,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.014,
+        "peak": 0.146,
+        "body_end": 0.356,
+        "audible_end": 0.387
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -9.5,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, sucking",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0495.mp3",
+        "start": 1.965,
+        "length": 0.415
+      },
+      "sha256": "8252164afb645adf3163d5c56f2ab9a3e9385faf0f8174c79286fbda57ba5c40"
+    },
+    {
+      "id": "footstep-mud-2",
+      "name": "Footstep in mud 2",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-mud-2.wav",
+      "variant": {
+        "surface": "mud",
+        "take": "2"
+      },
+      "description": "A wet, sucking step in mud.",
+      "use_for": [
+        "Walking through mud, marsh or wet ground",
+        "Rain and swamp scenes"
+      ],
+      "avoid_for": [
+        "Dry or indoor ground"
+      ],
+      "tags": [
+        "footstep",
+        "walk",
+        "mud",
+        "wet",
+        "squelch",
+        "outdoor"
+      ],
+      "duration": 0.385,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.005,
+        "onset": 0.015,
+        "peak": 0.072,
+        "body_end": 0.325,
+        "audible_end": 0.354
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -13,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, sucking",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0495.mp3",
+        "start": 3.317,
+        "length": 0.385
+      },
+      "sha256": "f61c4f2231696a039a95b5467d96339d77b24ff0a4de4e3c102a9a8e766885cf"
+    },
+    {
+      "id": "footstep-mud-3",
+      "name": "Footstep in mud 3",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-mud-3.wav",
+      "variant": {
+        "surface": "mud",
+        "take": "3"
+      },
+      "description": "A wet, sucking step in mud.",
+      "use_for": [
+        "Walking through mud, marsh or wet ground",
+        "Rain and swamp scenes"
+      ],
+      "avoid_for": [
+        "Dry or indoor ground"
+      ],
+      "tags": [
+        "footstep",
+        "walk",
+        "mud",
+        "wet",
+        "squelch",
+        "outdoor"
+      ],
+      "duration": 0.293,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.004,
+        "onset": 0.015,
+        "peak": 0.211,
+        "body_end": 0.232,
+        "audible_end": 0.282
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -9.6,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, sucking",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0495.mp3",
+        "start": 4.635,
+        "length": 0.293
+      },
+      "sha256": "873050876a6b7149c865fa6681c5e45e964f823eadcdd41aa1da1f2bf4206a53"
+    },
+    {
+      "id": "footstep-mud-4",
+      "name": "Footstep in mud 4",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-mud-4.wav",
+      "variant": {
+        "surface": "mud",
+        "take": "4"
+      },
+      "description": "A wet, sucking step in mud.",
+      "use_for": [
+        "Walking through mud, marsh or wet ground",
+        "Rain and swamp scenes"
+      ],
+      "avoid_for": [
+        "Dry or indoor ground"
+      ],
+      "tags": [
+        "footstep",
+        "walk",
+        "mud",
+        "wet",
+        "squelch",
+        "outdoor"
+      ],
+      "duration": 0.515,
+      "channels": 1,
+      "sync": {
+        "at": 0.013,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.003,
+        "onset": 0.013,
+        "peak": 0.155,
+        "body_end": 0.432,
+        "audible_end": 0.479
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -6.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, sucking",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0495.mp3",
+        "start": 6.483,
+        "length": 0.515
+      },
+      "sha256": "26f95259eeabdcb3c882a81cdfaa98198c0db561991af5bca4ff004cee516475"
+    },
+    {
+      "id": "footstep-mud-5",
+      "name": "Footstep in mud 5",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-mud-5.wav",
+      "variant": {
+        "surface": "mud",
+        "take": "5"
+      },
+      "description": "A wet, sucking step in mud.",
+      "use_for": [
+        "Walking through mud, marsh or wet ground",
+        "Rain and swamp scenes"
+      ],
+      "avoid_for": [
+        "Dry or indoor ground"
+      ],
+      "tags": [
+        "footstep",
+        "walk",
+        "mud",
+        "wet",
+        "squelch",
+        "outdoor"
+      ],
+      "duration": 0.357,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.003,
+        "onset": 0.014,
+        "peak": 0.157,
+        "body_end": 0.303,
+        "audible_end": 0.339
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -7.9,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, sucking",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0495.mp3",
+        "start": 7.843,
+        "length": 0.357
+      },
+      "sha256": "0660f7bd96c653cb019a19b97012e5adcb5ea6157d609aed7309b99706d4584c"
+    },
+    {
+      "id": "footstep-mud-6",
+      "name": "Footstep in mud 6",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-mud-6.wav",
+      "variant": {
+        "surface": "mud",
+        "take": "6"
+      },
+      "description": "A wet, sucking step in mud.",
+      "use_for": [
+        "Walking through mud, marsh or wet ground",
+        "Rain and swamp scenes"
+      ],
+      "avoid_for": [
+        "Dry or indoor ground"
+      ],
+      "tags": [
+        "footstep",
+        "walk",
+        "mud",
+        "wet",
+        "squelch",
+        "outdoor"
+      ],
+      "duration": 0.477,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.005,
+        "onset": 0.014,
+        "peak": 0.092,
+        "body_end": 0.417,
+        "audible_end": 0.465
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -9.8,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, sucking",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0495.mp3",
+        "start": 8.475,
+        "length": 0.477
+      },
+      "sha256": "f239c083379b7a0d6369e68b71ab35ba34a7a17c7d6a592fa636136f9b915bd7"
+    },
+    {
       "id": "hit-metal-light-1",
       "name": "Metal hit, light 1",
       "category": "material-hits",
@@ -39949,6 +40409,5531 @@
         "file": "wikimedia/roar_002.mp3"
       },
       "sha256": "46f057d652b04dc7962cfd00aefc64dd0d8a06283b46a569519078709979bfe3"
+    },
+    {
+      "id": "crunch-chips-1",
+      "name": "Chips crunch 1",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crunch-chips-1.wav",
+      "variant": {
+        "material": "chips",
+        "take": "1"
+      },
+      "description": "One short, dry crunch of potato chips being crushed.",
+      "use_for": [
+        "Something brittle crushed or crumpled",
+        "Dry leaves, crackers or thin shells breaking"
+      ],
+      "avoid_for": [
+        "Heavy or solid objects breaking"
+      ],
+      "tags": [
+        "crunch",
+        "crush",
+        "chips",
+        "brittle",
+        "dry",
+        "break"
+      ],
+      "duration": 0.327,
+      "channels": 1,
+      "sync": {
+        "at": 0.013,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.013,
+        "peak": 0.029,
+        "body_end": 0.243,
+        "audible_end": 0.292
+      },
+      "level": {
+        "lufs": -27,
+        "true_peak_dbtp": -6,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, brittle",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"chips - crunch - wide.wav\" by Anthousai",
+        "url": "https://freesound.org/s/398768/",
+        "license": "CC0-1.0",
+        "file": "freesound/398768.wav",
+        "start": 0.273,
+        "length": 0.327
+      },
+      "sha256": "5218d70c030f68655c4f21d490b74e72e3da71a56f9cdbd500178eb74fe513a4"
+    },
+    {
+      "id": "crunch-chips-2",
+      "name": "Chips crunch 2",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crunch-chips-2.wav",
+      "variant": {
+        "material": "chips",
+        "take": "2"
+      },
+      "description": "One short, dry crunch of potato chips being crushed.",
+      "use_for": [
+        "Something brittle crushed or crumpled",
+        "Dry leaves, crackers or thin shells breaking"
+      ],
+      "avoid_for": [
+        "Heavy or solid objects breaking"
+      ],
+      "tags": [
+        "crunch",
+        "crush",
+        "chips",
+        "brittle",
+        "dry",
+        "break"
+      ],
+      "duration": 0.31,
+      "channels": 1,
+      "sync": {
+        "at": 0.017,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.005,
+        "onset": 0.017,
+        "peak": 0.097,
+        "body_end": 0.231,
+        "audible_end": 0.284
+      },
+      "level": {
+        "lufs": -27,
+        "true_peak_dbtp": -7.5,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, brittle",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"chips - crunch - wide.wav\" by Anthousai",
+        "url": "https://freesound.org/s/398768/",
+        "license": "CC0-1.0",
+        "file": "freesound/398768.wav",
+        "start": 0.6,
+        "length": 0.31
+      },
+      "sha256": "8bd6f322fdb0c2edccdfba8b9aa3e5c362d37c857690ed8885e804ca94f1f117"
+    },
+    {
+      "id": "crunch-chips-3",
+      "name": "Chips crunch 3",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crunch-chips-3.wav",
+      "variant": {
+        "material": "chips",
+        "take": "3"
+      },
+      "description": "One short, dry crunch of potato chips being crushed.",
+      "use_for": [
+        "Something brittle crushed or crumpled",
+        "Dry leaves, crackers or thin shells breaking"
+      ],
+      "avoid_for": [
+        "Heavy or solid objects breaking"
+      ],
+      "tags": [
+        "crunch",
+        "crush",
+        "chips",
+        "brittle",
+        "dry",
+        "break"
+      ],
+      "duration": 0.14,
+      "channels": 1,
+      "sync": {
+        "at": 0,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.087,
+        "body_end": 0.092,
+        "audible_end": 0.125
+      },
+      "level": {
+        "lufs": -28.1,
+        "true_peak_dbtp": -3.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, brittle",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"chips - crunch - wide.wav\" by Anthousai",
+        "url": "https://freesound.org/s/398768/",
+        "license": "CC0-1.0",
+        "file": "freesound/398768.wav",
+        "start": 0,
+        "length": 0.14
+      },
+      "sha256": "5bb8ef4d5bbf4bd7e8bf45a6fae12c071e94b42aa9ec1783fb760d6c17c3a840"
+    },
+    {
+      "id": "crush-chips",
+      "name": "Chips crushed to crumbs",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crush-chips.wav",
+      "variant": {
+        "material": "chips"
+      },
+      "description": "A handful of potato chips crushed in several crunches, with crumbs settling after.",
+      "use_for": [
+        "Something brittle crushed all the way",
+        "A long crumble or collapse of something dry"
+      ],
+      "avoid_for": [
+        "A single quick hit: use crunch-chips"
+      ],
+      "tags": [
+        "crunch",
+        "crush",
+        "chips",
+        "brittle",
+        "crumble",
+        "debris"
+      ],
+      "duration": 2.1,
+      "channels": 1,
+      "sync": {
+        "at": 0,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.302,
+        "body_end": 1.374,
+        "audible_end": 1.955
+      },
+      "level": {
+        "lufs": -26.1,
+        "true_peak_dbtp": -3.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "One take. Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "dry, brittle, crumbling",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"chips - crunch - wide.wav\" by Anthousai",
+        "url": "https://freesound.org/s/398768/",
+        "license": "CC0-1.0",
+        "file": "freesound/398768.wav",
+        "start": 0,
+        "length": 2.1
+      },
+      "sha256": "a9034728d41c71a675c433a8a8b155321571169c7564645f71fac166becf3f69"
+    },
+    {
+      "id": "bite-chips-1",
+      "name": "Bite into chips 1",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/bite-chips-1.wav",
+      "variant": {
+        "material": "chips",
+        "take": "1"
+      },
+      "description": "A loud, close crunch: a mouth biting potato chips.",
+      "use_for": [
+        "Eating something crisp",
+        "Food close-ups and snack ads"
+      ],
+      "avoid_for": [
+        "Objects breaking: a mouth can be heard in it"
+      ],
+      "tags": [
+        "bite",
+        "crunch",
+        "chips",
+        "eat",
+        "food",
+        "mouth"
+      ],
+      "duration": 0.28,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.011,
+        "onset": 0.015,
+        "peak": 0.043,
+        "body_end": 0.195,
+        "audible_end": 0.254
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -5.6,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, close",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1432.mp3",
+        "start": 7.998,
+        "length": 0.28
+      },
+      "sha256": "9b8370888ce28a47f0ba3a8ea3bd8aeef96968da293e9fd7b338f027f0e837f5"
+    },
+    {
+      "id": "bite-chips-2",
+      "name": "Bite into chips 2",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/bite-chips-2.wav",
+      "variant": {
+        "material": "chips",
+        "take": "2"
+      },
+      "description": "A loud, close crunch: a mouth biting potato chips.",
+      "use_for": [
+        "Eating something crisp",
+        "Food close-ups and snack ads"
+      ],
+      "avoid_for": [
+        "Objects breaking: a mouth can be heard in it"
+      ],
+      "tags": [
+        "bite",
+        "crunch",
+        "chips",
+        "eat",
+        "food",
+        "mouth"
+      ],
+      "duration": 0.51,
+      "channels": 1,
+      "sync": {
+        "at": 0.029,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.024,
+        "onset": 0.029,
+        "peak": 0.061,
+        "body_end": 0.313,
+        "audible_end": 0.463
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -7.5,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, close",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1432.mp3",
+        "start": 9.27,
+        "length": 0.51
+      },
+      "sha256": "85e4b12dc5b68a349c5d567f6291edb48a257c0eb971659da220370361db3869"
+    },
+    {
+      "id": "bite-chips-3",
+      "name": "Bite into chips 3",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/bite-chips-3.wav",
+      "variant": {
+        "material": "chips",
+        "take": "3"
+      },
+      "description": "A loud, close crunch: a mouth biting potato chips.",
+      "use_for": [
+        "Eating something crisp",
+        "Food close-ups and snack ads"
+      ],
+      "avoid_for": [
+        "Objects breaking: a mouth can be heard in it"
+      ],
+      "tags": [
+        "bite",
+        "crunch",
+        "chips",
+        "eat",
+        "food",
+        "mouth"
+      ],
+      "duration": 0.352,
+      "channels": 1,
+      "sync": {
+        "at": 0.036,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.036,
+        "peak": 0.102,
+        "body_end": 0.289,
+        "audible_end": 0.308
+      },
+      "level": {
+        "lufs": -22.6,
+        "true_peak_dbtp": -3.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, close",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1432.mp3",
+        "start": 1.492,
+        "length": 0.352
+      },
+      "sha256": "a417487d1b2ff71db15b9f4b372794cedc3a3bb9bc6f39045407c59e38a630a1"
+    },
+    {
+      "id": "bite-chips-4",
+      "name": "Bite into chips 4",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/bite-chips-4.wav",
+      "variant": {
+        "material": "chips",
+        "take": "4"
+      },
+      "description": "A loud, close crunch: a mouth biting potato chips.",
+      "use_for": [
+        "Eating something crisp",
+        "Food close-ups and snack ads"
+      ],
+      "avoid_for": [
+        "Objects breaking: a mouth can be heard in it"
+      ],
+      "tags": [
+        "bite",
+        "crunch",
+        "chips",
+        "eat",
+        "food",
+        "mouth"
+      ],
+      "duration": 0.58,
+      "channels": 1,
+      "sync": {
+        "at": 0.042,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.029,
+        "onset": 0.042,
+        "peak": 0.092,
+        "body_end": 0.377,
+        "audible_end": 0.55
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -4.2,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, close",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1432.mp3",
+        "start": 2.14,
+        "length": 0.58
+      },
+      "sha256": "ae3effc8993627eee0ee3b176da3ed98309b283bed237071a1c8b4f474893e1e"
+    },
+    {
+      "id": "bite-chips-5",
+      "name": "Bite into chips 5",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/bite-chips-5.wav",
+      "variant": {
+        "material": "chips",
+        "take": "5"
+      },
+      "description": "A loud, close crunch: a mouth biting potato chips.",
+      "use_for": [
+        "Eating something crisp",
+        "Food close-ups and snack ads"
+      ],
+      "avoid_for": [
+        "Objects breaking: a mouth can be heard in it"
+      ],
+      "tags": [
+        "bite",
+        "crunch",
+        "chips",
+        "eat",
+        "food",
+        "mouth"
+      ],
+      "duration": 0.613,
+      "channels": 1,
+      "sync": {
+        "at": 0.121,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.01,
+        "onset": 0.121,
+        "peak": 0.214,
+        "body_end": 0.343,
+        "audible_end": 0.58
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -13,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, close",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1432.mp3",
+        "start": 8.587,
+        "length": 0.613
+      },
+      "sha256": "23baa58b96f350705c2eb9ab61e0467eef3bb96d7f71ad87e3c90c398cff2e94"
+    },
+    {
+      "id": "chew-chips",
+      "name": "Chewing chips",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/chew-chips.wav",
+      "variant": {
+        "material": "chips"
+      },
+      "description": "Someone chewing potato chips, about three seconds, starting on a loud bite.",
+      "use_for": [
+        "A character eating",
+        "Snack and food scenes"
+      ],
+      "avoid_for": [
+        "Objects breaking",
+        "On top of speech: it distracts"
+      ],
+      "tags": [
+        "chew",
+        "eat",
+        "chips",
+        "crunch",
+        "food",
+        "mouth"
+      ],
+      "duration": 3.1,
+      "channels": 1,
+      "sync": {
+        "at": 0.029,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.029,
+        "onset": 0.033,
+        "peak": 0.061,
+        "body_end": 1.443,
+        "audible_end": 2.845
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -6.7,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.95,
+          1.05
+        ],
+        "notes": "Trim it to the time the eating is on screen, with a short fade."
+      },
+      "pairs_with": [],
+      "character": "crisp, close",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1432.mp3",
+        "start": 7.98,
+        "length": 3.1
+      },
+      "sha256": "f1199e99e393dc1e6fffa221576abd3902ddcb96839a33f6e52f896f39f6c55d"
+    },
+    {
+      "id": "crack-hazelnut-1",
+      "name": "Hazelnut cracks 1",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-hazelnut-1.wav",
+      "variant": {
+        "material": "nut",
+        "take": "1"
+      },
+      "description": "A small, sharp crack: a hazelnut shell giving way.",
+      "use_for": [
+        "A small, hard shell or case cracking",
+        "A seal, a lock or a bone-like snap"
+      ],
+      "avoid_for": [
+        "Soft or wet things"
+      ],
+      "tags": [
+        "crack",
+        "nut",
+        "shell",
+        "sharp",
+        "break",
+        "small"
+      ],
+      "duration": 0.205,
+      "channels": 1,
+      "sync": {
+        "at": 0.017,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.017,
+        "peak": 0.023,
+        "body_end": 0.089,
+        "audible_end": 0.148
+      },
+      "level": {
+        "lufs": -26,
+        "true_peak_dbtp": -6.9,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "sharp, hard",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"ckracking a hazelnut stereo.wav\" by rolle Andersson",
+        "url": "https://freesound.org/s/371544/",
+        "license": "CC0-1.0",
+        "file": "freesound/371544.wav",
+        "start": 0.592,
+        "length": 0.205
+      },
+      "sha256": "d7525b6c317714c49a68239256d51e0ae264fc8cf007e30583335603854ce1e6"
+    },
+    {
+      "id": "crack-hazelnut-2",
+      "name": "Hazelnut cracks 2",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-hazelnut-2.wav",
+      "variant": {
+        "material": "nut",
+        "take": "2"
+      },
+      "description": "A small, sharp crack: a hazelnut shell giving way.",
+      "use_for": [
+        "A small, hard shell or case cracking",
+        "A seal, a lock or a bone-like snap"
+      ],
+      "avoid_for": [
+        "Soft or wet things"
+      ],
+      "tags": [
+        "crack",
+        "nut",
+        "shell",
+        "sharp",
+        "break",
+        "small"
+      ],
+      "duration": 0.268,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.014,
+        "peak": 0.023,
+        "body_end": 0.045,
+        "audible_end": 0.266
+      },
+      "level": {
+        "lufs": -26,
+        "true_peak_dbtp": -3.4,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "sharp, hard",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"ckracking a hazelnut stereo.wav\" by rolle Andersson",
+        "url": "https://freesound.org/s/371544/",
+        "license": "CC0-1.0",
+        "file": "freesound/371544.wav",
+        "start": 1.232,
+        "length": 0.268
+      },
+      "sha256": "f02e046a1b7904a64c0bbeb45c1eb0661bec79aa82bd77df292e37b95f019b05"
+    },
+    {
+      "id": "crack-hazelnut-3",
+      "name": "Hazelnut cracks 3",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-hazelnut-3.wav",
+      "variant": {
+        "material": "nut",
+        "take": "3"
+      },
+      "description": "A small, sharp crack: a hazelnut shell giving way.",
+      "use_for": [
+        "A small, hard shell or case cracking",
+        "A seal, a lock or a bone-like snap"
+      ],
+      "avoid_for": [
+        "Soft or wet things"
+      ],
+      "tags": [
+        "crack",
+        "nut",
+        "shell",
+        "sharp",
+        "break",
+        "small"
+      ],
+      "duration": 0.175,
+      "channels": 1,
+      "sync": {
+        "at": 0.013,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.013,
+        "onset": 0.013,
+        "peak": 0.022,
+        "body_end": 0.048,
+        "audible_end": 0.119
+      },
+      "level": {
+        "lufs": -27.9,
+        "true_peak_dbtp": -3.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "sharp, hard",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"ckracking a hazelnut stereo.wav\" by rolle Andersson",
+        "url": "https://freesound.org/s/371544/",
+        "license": "CC0-1.0",
+        "file": "freesound/371544.wav",
+        "start": 1.515,
+        "length": 0.175
+      },
+      "sha256": "bec2033502d78aab57940b05b835a2eb93446394a5957d46048494befb5359ef"
+    },
+    {
+      "id": "crack-hazelnut-4",
+      "name": "Hazelnut cracks 4",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-hazelnut-4.wav",
+      "variant": {
+        "material": "nut",
+        "take": "4"
+      },
+      "description": "A small, sharp crack: a hazelnut shell giving way.",
+      "use_for": [
+        "A small, hard shell or case cracking",
+        "A seal, a lock or a bone-like snap"
+      ],
+      "avoid_for": [
+        "Soft or wet things"
+      ],
+      "tags": [
+        "crack",
+        "nut",
+        "shell",
+        "sharp",
+        "break",
+        "small"
+      ],
+      "duration": 0.185,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.013,
+        "onset": 0.014,
+        "peak": 0.042,
+        "body_end": 0.049,
+        "audible_end": 0.131
+      },
+      "level": {
+        "lufs": -26,
+        "true_peak_dbtp": -4.7,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "sharp, hard",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"ckracking a hazelnut stereo.wav\" by rolle Andersson",
+        "url": "https://freesound.org/s/371544/",
+        "license": "CC0-1.0",
+        "file": "freesound/371544.wav",
+        "start": 1.875,
+        "length": 0.185
+      },
+      "sha256": "cc9f0c3a2e386e5b601b1a501e43f9cf19d5226d29de84e7b1dc488edf7e9bb9"
+    },
+    {
+      "id": "crack-nutcracker-1",
+      "name": "Nutcracker cracks a nut 1",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-nutcracker-1.wav",
+      "variant": {
+        "material": "nut",
+        "take": "1"
+      },
+      "description": "A nut cracked in a nutcracker: a hard, woody crack.",
+      "use_for": [
+        "A hard shell, twig or small wooden thing breaking",
+        "Something forced open"
+      ],
+      "avoid_for": [
+        "Soft or wet things"
+      ],
+      "tags": [
+        "crack",
+        "nut",
+        "nutcracker",
+        "shell",
+        "break",
+        "wood"
+      ],
+      "duration": 0.362,
+      "channels": 1,
+      "sync": {
+        "at": 0.039,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.023,
+        "onset": 0.039,
+        "peak": 0.146,
+        "body_end": 0.225,
+        "audible_end": 0.306
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -13.5,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, woody",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0050.mp3",
+        "start": 1.055,
+        "length": 0.362
+      },
+      "sha256": "e31ea93f8bafa07eeecd5d464d8a59617a455e1f4f8bdc9c2b36cb919447d54f"
+    },
+    {
+      "id": "crack-nutcracker-2",
+      "name": "Nutcracker cracks a nut 2",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-nutcracker-2.wav",
+      "variant": {
+        "material": "nut",
+        "take": "2"
+      },
+      "description": "A nut cracked in a nutcracker: a hard, woody crack.",
+      "use_for": [
+        "A hard shell, twig or small wooden thing breaking",
+        "Something forced open"
+      ],
+      "avoid_for": [
+        "Soft or wet things"
+      ],
+      "tags": [
+        "crack",
+        "nut",
+        "nutcracker",
+        "shell",
+        "break",
+        "wood"
+      ],
+      "duration": 0.185,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.012,
+        "onset": 0.014,
+        "peak": 0.023,
+        "body_end": 0.072,
+        "audible_end": 0.129
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -6.6,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, woody",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0050.mp3",
+        "start": 6.85,
+        "length": 0.185
+      },
+      "sha256": "7cb0091743d35ee9d1d68a41a685a647bf24a889a9cc331b3270976a1c18b5ec"
+    },
+    {
+      "id": "crack-nutcracker-3",
+      "name": "Nutcracker cracks a nut 3",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-nutcracker-3.wav",
+      "variant": {
+        "material": "nut",
+        "take": "3"
+      },
+      "description": "A nut cracked in a nutcracker: a hard, woody crack.",
+      "use_for": [
+        "A hard shell, twig or small wooden thing breaking",
+        "Something forced open"
+      ],
+      "avoid_for": [
+        "Soft or wet things"
+      ],
+      "tags": [
+        "crack",
+        "nut",
+        "nutcracker",
+        "shell",
+        "break",
+        "wood"
+      ],
+      "duration": 0.305,
+      "channels": 1,
+      "sync": {
+        "at": 0.017,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.012,
+        "onset": 0.017,
+        "peak": 0.026,
+        "body_end": 0.234,
+        "audible_end": 0.251
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -11.8,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, woody",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0050.mp3",
+        "start": 7.23,
+        "length": 0.305
+      },
+      "sha256": "6da8e56bdc08f8ed1dfb5f247362140ac63f93f1cdf2d7d41c5671574001fe55"
+    },
+    {
+      "id": "crack-nutcracker-4",
+      "name": "Nutcracker cracks a nut 4",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-nutcracker-4.wav",
+      "variant": {
+        "material": "nut",
+        "take": "4"
+      },
+      "description": "A nut cracked in a nutcracker: a hard, woody crack.",
+      "use_for": [
+        "A hard shell, twig or small wooden thing breaking",
+        "Something forced open"
+      ],
+      "avoid_for": [
+        "Soft or wet things"
+      ],
+      "tags": [
+        "crack",
+        "nut",
+        "nutcracker",
+        "shell",
+        "break",
+        "wood"
+      ],
+      "duration": 0.195,
+      "channels": 1,
+      "sync": {
+        "at": 0.019,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.019,
+        "peak": 0.028,
+        "body_end": 0.098,
+        "audible_end": 0.144
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -9.8,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, woody",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0050.mp3",
+        "start": 0.715,
+        "length": 0.195
+      },
+      "sha256": "72d53f10cdeca91e501b740507b3a7557eab23d26e1526a728ba70b146c4b805"
+    },
+    {
+      "id": "crack-nutcracker-5",
+      "name": "Nutcracker cracks a nut 5",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-nutcracker-5.wav",
+      "variant": {
+        "material": "nut",
+        "take": "5"
+      },
+      "description": "A nut cracked in a nutcracker: a hard, woody crack.",
+      "use_for": [
+        "A hard shell, twig or small wooden thing breaking",
+        "Something forced open"
+      ],
+      "avoid_for": [
+        "Soft or wet things"
+      ],
+      "tags": [
+        "crack",
+        "nut",
+        "nutcracker",
+        "shell",
+        "break",
+        "wood"
+      ],
+      "duration": 0.18,
+      "channels": 1,
+      "sync": {
+        "at": 0.019,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.007,
+        "onset": 0.019,
+        "peak": 0.032,
+        "body_end": 0.079,
+        "audible_end": 0.127
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -6.4,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, woody",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0050.mp3",
+        "start": 3.41,
+        "length": 0.18
+      },
+      "sha256": "8dda71219232e9c626e7a6b4fbacd9402819d77ca7c1ada74735cf54ae749ca1"
+    },
+    {
+      "id": "crack-nutcracker-6",
+      "name": "Nutcracker cracks a nut 6",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-nutcracker-6.wav",
+      "variant": {
+        "material": "nut",
+        "take": "6"
+      },
+      "description": "A nut cracked in a nutcracker: a hard, woody crack.",
+      "use_for": [
+        "A hard shell, twig or small wooden thing breaking",
+        "Something forced open"
+      ],
+      "avoid_for": [
+        "Soft or wet things"
+      ],
+      "tags": [
+        "crack",
+        "nut",
+        "nutcracker",
+        "shell",
+        "break",
+        "wood"
+      ],
+      "duration": 0.158,
+      "channels": 1,
+      "sync": {
+        "at": 0.017,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.012,
+        "onset": 0.017,
+        "peak": 0.026,
+        "body_end": 0.059,
+        "audible_end": 0.106
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -4,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, woody",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0050.mp3",
+        "start": 4.905,
+        "length": 0.158
+      },
+      "sha256": "5502ac5abf889c832218c4197eb8c85b9136e98f4acf868797aecb0ccba2ac2d"
+    },
+    {
+      "id": "crack-ice-1",
+      "name": "Ice cracks 1",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-ice-1.wav",
+      "variant": {
+        "material": "ice",
+        "take": "1"
+      },
+      "description": "A block of ice crushed: a quick run of hard, glassy cracks.",
+      "use_for": [
+        "Ice breaking or something frozen shattering",
+        "Rock, crystal or hard candy crushed"
+      ],
+      "avoid_for": [
+        "One clean hit: it cracks several times"
+      ],
+      "tags": [
+        "crack",
+        "ice",
+        "crush",
+        "frozen",
+        "break",
+        "cold"
+      ],
+      "duration": 1.2,
+      "channels": 1,
+      "sync": {
+        "at": 0.023,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.006,
+        "onset": 0.023,
+        "peak": 0.944,
+        "body_end": 0.96,
+        "audible_end": 1.142
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -3.4,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, glassy",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/2205.mp3",
+        "start": 0.43,
+        "length": 1.2
+      },
+      "sha256": "b695d127ef7647f714455143e202f65544150df5503f77b51557f2a9453e9c07"
+    },
+    {
+      "id": "crack-ice-2",
+      "name": "Ice cracks 2",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-ice-2.wav",
+      "variant": {
+        "material": "ice",
+        "take": "2"
+      },
+      "description": "A block of ice crushed: a quick run of hard, glassy cracks.",
+      "use_for": [
+        "Ice breaking or something frozen shattering",
+        "Rock, crystal or hard candy crushed"
+      ],
+      "avoid_for": [
+        "One clean hit: it cracks several times"
+      ],
+      "tags": [
+        "crack",
+        "ice",
+        "crush",
+        "frozen",
+        "break",
+        "cold"
+      ],
+      "duration": 1.05,
+      "channels": 1,
+      "sync": {
+        "at": 0.018,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.017,
+        "onset": 0.018,
+        "peak": 0.55,
+        "body_end": 0.913,
+        "audible_end": 1.016
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -7.7,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, glassy",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/2206.mp3",
+        "start": 0.19,
+        "length": 1.05
+      },
+      "sha256": "918571ce24618e984de6105f6f91e83f77efcad5be6e67d46d591788776ee889"
+    },
+    {
+      "id": "crack-ice-3",
+      "name": "Ice cracks 3",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crack-ice-3.wav",
+      "variant": {
+        "material": "ice",
+        "take": "3"
+      },
+      "description": "A block of ice crushed: a quick run of hard, glassy cracks.",
+      "use_for": [
+        "Ice breaking or something frozen shattering",
+        "Rock, crystal or hard candy crushed"
+      ],
+      "avoid_for": [
+        "One clean hit: it cracks several times"
+      ],
+      "tags": [
+        "crack",
+        "ice",
+        "crush",
+        "frozen",
+        "break",
+        "cold"
+      ],
+      "duration": 0.75,
+      "channels": 1,
+      "sync": {
+        "at": 0.022,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.009,
+        "onset": 0.022,
+        "peak": 0.312,
+        "body_end": 0.619,
+        "audible_end": 0.697
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -11,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, glassy",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/2207.mp3",
+        "start": 0.1,
+        "length": 0.75
+      },
+      "sha256": "766dd6f201b9572b933d3ecaebc36d80526d5a5f0037282b287217de57bcf409"
+    },
+    {
+      "id": "snap-celery-1",
+      "name": "Celery snaps 1",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/snap-celery-1.wav",
+      "variant": {
+        "material": "celery",
+        "take": "1"
+      },
+      "description": "A stick of celery bent until it snaps: one dry, fibrous crack.",
+      "use_for": [
+        "Vegetables snapped or broken",
+        "A twig, a stalk or a bone breaking"
+      ],
+      "avoid_for": [
+        "Large or heavy things breaking"
+      ],
+      "tags": [
+        "snap",
+        "crack",
+        "celery",
+        "vegetable",
+        "bone",
+        "twig",
+        "break"
+      ],
+      "duration": 0.135,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.015,
+        "peak": 0.024,
+        "body_end": 0.061,
+        "audible_end": 0.079
+      },
+      "level": {
+        "lufs": -28.5,
+        "true_peak_dbtp": -3.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, fibrous",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Cracking Celery 01\" by aglinder",
+        "url": "https://freesound.org/s/264480/",
+        "license": "CC0-1.0",
+        "file": "freesound/264480.wav",
+        "start": 9.12,
+        "length": 0.135
+      },
+      "sha256": "b560b1050fba49d3c7b94b347befffea4a53390055257bb0bdea7042f34bad6e"
+    },
+    {
+      "id": "snap-celery-2",
+      "name": "Celery snaps 2",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/snap-celery-2.wav",
+      "variant": {
+        "material": "celery",
+        "take": "2"
+      },
+      "description": "A stick of celery bent until it snaps: one dry, fibrous crack.",
+      "use_for": [
+        "Vegetables snapped or broken",
+        "A twig, a stalk or a bone breaking"
+      ],
+      "avoid_for": [
+        "Large or heavy things breaking"
+      ],
+      "tags": [
+        "snap",
+        "crack",
+        "celery",
+        "vegetable",
+        "bone",
+        "twig",
+        "break"
+      ],
+      "duration": 0.135,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.014,
+        "peak": 0.023,
+        "body_end": 0.054,
+        "audible_end": 0.083
+      },
+      "level": {
+        "lufs": -27.5,
+        "true_peak_dbtp": -6.6,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, fibrous",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Cracking Celery 01\" by aglinder",
+        "url": "https://freesound.org/s/264480/",
+        "license": "CC0-1.0",
+        "file": "freesound/264480.wav",
+        "start": 10.28,
+        "length": 0.135
+      },
+      "sha256": "090330a92ce3bccc01040d48bd856919d22bf669dd85258a113e4053c5920fa4"
+    },
+    {
+      "id": "snap-celery-3",
+      "name": "Celery snaps 3",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/snap-celery-3.wav",
+      "variant": {
+        "material": "celery",
+        "take": "3"
+      },
+      "description": "A stick of celery bent until it snaps: one dry, fibrous crack.",
+      "use_for": [
+        "Vegetables snapped or broken",
+        "A twig, a stalk or a bone breaking"
+      ],
+      "avoid_for": [
+        "Large or heavy things breaking"
+      ],
+      "tags": [
+        "snap",
+        "crack",
+        "celery",
+        "vegetable",
+        "bone",
+        "twig",
+        "break"
+      ],
+      "duration": 0.187,
+      "channels": 1,
+      "sync": {
+        "at": 0.018,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.003,
+        "onset": 0.018,
+        "peak": 0.055,
+        "body_end": 0.066,
+        "audible_end": 0.13
+      },
+      "level": {
+        "lufs": -28.2,
+        "true_peak_dbtp": -3.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, fibrous",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Cracking Celery 01\" by aglinder",
+        "url": "https://freesound.org/s/264480/",
+        "license": "CC0-1.0",
+        "file": "freesound/264480.wav",
+        "start": 11.655,
+        "length": 0.187
+      },
+      "sha256": "daa52b50088e9daa302c50566454979039f57cd2b15a08ea503f61623ed6a42d"
+    },
+    {
+      "id": "snap-celery-4",
+      "name": "Celery snaps 4",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/snap-celery-4.wav",
+      "variant": {
+        "material": "celery",
+        "take": "4"
+      },
+      "description": "A stick of celery bent until it snaps: one dry, fibrous crack.",
+      "use_for": [
+        "Vegetables snapped or broken",
+        "A twig, a stalk or a bone breaking"
+      ],
+      "avoid_for": [
+        "Large or heavy things breaking"
+      ],
+      "tags": [
+        "snap",
+        "crack",
+        "celery",
+        "vegetable",
+        "bone",
+        "twig",
+        "break"
+      ],
+      "duration": 0.453,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.006,
+        "onset": 0.015,
+        "peak": 0.024,
+        "body_end": 0.031,
+        "audible_end": 0.424
+      },
+      "level": {
+        "lufs": -27.5,
+        "true_peak_dbtp": -5.4,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, fibrous",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Cracking Celery 01\" by aglinder",
+        "url": "https://freesound.org/s/264480/",
+        "license": "CC0-1.0",
+        "file": "freesound/264480.wav",
+        "start": 14.147,
+        "length": 0.453
+      },
+      "sha256": "d5feb87944ec51dd816a72514b628089346b21de19a8eebb2c6ffcbabbcc6321"
+    },
+    {
+      "id": "snap-celery-5",
+      "name": "Celery snaps 5",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/snap-celery-5.wav",
+      "variant": {
+        "material": "celery",
+        "take": "5"
+      },
+      "description": "A stick of celery bent until it snaps: one dry, fibrous crack.",
+      "use_for": [
+        "Vegetables snapped or broken",
+        "A twig, a stalk or a bone breaking"
+      ],
+      "avoid_for": [
+        "Large or heavy things breaking"
+      ],
+      "tags": [
+        "snap",
+        "crack",
+        "celery",
+        "vegetable",
+        "bone",
+        "twig",
+        "break"
+      ],
+      "duration": 0.167,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.014,
+        "peak": 0.023,
+        "body_end": 0.027,
+        "audible_end": 0.108
+      },
+      "level": {
+        "lufs": -27.5,
+        "true_peak_dbtp": -3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, fibrous",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Cracking Celery 01\" by aglinder",
+        "url": "https://freesound.org/s/264480/",
+        "license": "CC0-1.0",
+        "file": "freesound/264480.wav",
+        "start": 15.635,
+        "length": 0.167
+      },
+      "sha256": "942aa0ee322d3d82abb4e87b9336826f1cfa0d23775856fbdff3351bd36ccb3e"
+    },
+    {
+      "id": "snap-celery-6",
+      "name": "Celery snaps 6",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/snap-celery-6.wav",
+      "variant": {
+        "material": "celery",
+        "take": "6"
+      },
+      "description": "A stick of celery bent until it snaps: one dry, fibrous crack.",
+      "use_for": [
+        "Vegetables snapped or broken",
+        "A twig, a stalk or a bone breaking"
+      ],
+      "avoid_for": [
+        "Large or heavy things breaking"
+      ],
+      "tags": [
+        "snap",
+        "crack",
+        "celery",
+        "vegetable",
+        "bone",
+        "twig",
+        "break"
+      ],
+      "duration": 0.14,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.015,
+        "onset": 0.015,
+        "peak": 0.024,
+        "body_end": 0.038,
+        "audible_end": 0.084
+      },
+      "level": {
+        "lufs": -27.5,
+        "true_peak_dbtp": -6.9,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, fibrous",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Cracking Celery 01\" by aglinder",
+        "url": "https://freesound.org/s/264480/",
+        "license": "CC0-1.0",
+        "file": "freesound/264480.wav",
+        "start": 18.018,
+        "length": 0.14
+      },
+      "sha256": "f2ad514ed8670a5a04b1933272b641cb5bec01205d4c23d30ae5e0e77110c71b"
+    },
+    {
+      "id": "snap-celery-7",
+      "name": "Celery snaps 7",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/snap-celery-7.wav",
+      "variant": {
+        "material": "celery",
+        "take": "7"
+      },
+      "description": "A stick of celery bent until it snaps: one dry, fibrous crack.",
+      "use_for": [
+        "Vegetables snapped or broken",
+        "A twig, a stalk or a bone breaking"
+      ],
+      "avoid_for": [
+        "Large or heavy things breaking"
+      ],
+      "tags": [
+        "snap",
+        "crack",
+        "celery",
+        "vegetable",
+        "bone",
+        "twig",
+        "break"
+      ],
+      "duration": 0.273,
+      "channels": 1,
+      "sync": {
+        "at": 0.013,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.013,
+        "onset": 0.013,
+        "peak": 0.039,
+        "body_end": 0.208,
+        "audible_end": 0.215
+      },
+      "level": {
+        "lufs": -27.5,
+        "true_peak_dbtp": -4.3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, fibrous",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Cracking Celery 01\" by aglinder",
+        "url": "https://freesound.org/s/264480/",
+        "license": "CC0-1.0",
+        "file": "freesound/264480.wav",
+        "start": 23.108,
+        "length": 0.273
+      },
+      "sha256": "5534624b8c1bcd2875b433cb3b797ffebf100d820a21556e180a4605e8613022"
+    },
+    {
+      "id": "snap-celery-8",
+      "name": "Celery snaps 8",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/snap-celery-8.wav",
+      "variant": {
+        "material": "celery",
+        "take": "8"
+      },
+      "description": "A stick of celery bent until it snaps: one dry, fibrous crack.",
+      "use_for": [
+        "Vegetables snapped or broken",
+        "A twig, a stalk or a bone breaking"
+      ],
+      "avoid_for": [
+        "Large or heavy things breaking"
+      ],
+      "tags": [
+        "snap",
+        "crack",
+        "celery",
+        "vegetable",
+        "bone",
+        "twig",
+        "break"
+      ],
+      "duration": 0.193,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.015,
+        "peak": 0.04,
+        "body_end": 0.11,
+        "audible_end": 0.134
+      },
+      "level": {
+        "lufs": -27.5,
+        "true_peak_dbtp": -5.5,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, fibrous",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Cracking Celery 01\" by aglinder",
+        "url": "https://freesound.org/s/264480/",
+        "license": "CC0-1.0",
+        "file": "freesound/264480.wav",
+        "start": 26.783,
+        "length": 0.193
+      },
+      "sha256": "eaea83f3332959895ebdc417ae7e5483e699ebec2baba812eea73d735120bdbf"
+    },
+    {
+      "id": "crush-pepper-1",
+      "name": "Bell pepper crushed 1",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crush-pepper-1.wav",
+      "variant": {
+        "material": "pepper",
+        "take": "1"
+      },
+      "description": "A bell pepper crushed in a hand: a crisp, juicy crunch.",
+      "use_for": [
+        "Fruit and vegetables squeezed or broken",
+        "A crisp, juicy bite or squash"
+      ],
+      "avoid_for": [
+        "Dry things breaking"
+      ],
+      "tags": [
+        "crush",
+        "crunch",
+        "pepper",
+        "vegetable",
+        "juicy",
+        "bone"
+      ],
+      "duration": 0.215,
+      "channels": 1,
+      "sync": {
+        "at": 0.02,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.001,
+        "onset": 0.02,
+        "peak": 0.046,
+        "body_end": 0.126,
+        "audible_end": 0.174
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -3.2,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, juicy",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"paprika_crush.wav\" by fuzzpapi",
+        "url": "https://freesound.org/s/147341/",
+        "license": "CC0-1.0",
+        "file": "freesound/147341.wav",
+        "start": 0.627,
+        "length": 0.215
+      },
+      "sha256": "5555e5748c3a037b3f6d6ff8b1e5f528741a8d6da1c587b4b5daacfcb6506e50"
+    },
+    {
+      "id": "crush-pepper-2",
+      "name": "Bell pepper crushed 2",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crush-pepper-2.wav",
+      "variant": {
+        "material": "pepper",
+        "take": "2"
+      },
+      "description": "A bell pepper crushed in a hand: a crisp, juicy crunch.",
+      "use_for": [
+        "Fruit and vegetables squeezed or broken",
+        "A crisp, juicy bite or squash"
+      ],
+      "avoid_for": [
+        "Dry things breaking"
+      ],
+      "tags": [
+        "crush",
+        "crunch",
+        "pepper",
+        "vegetable",
+        "juicy",
+        "bone"
+      ],
+      "duration": 0.207,
+      "channels": 1,
+      "sync": {
+        "at": 0.018,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.004,
+        "onset": 0.018,
+        "peak": 0.067,
+        "body_end": 0.118,
+        "audible_end": 0.159
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -8.8,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, juicy",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"paprika_crush.wav\" by fuzzpapi",
+        "url": "https://freesound.org/s/147341/",
+        "license": "CC0-1.0",
+        "file": "freesound/147341.wav",
+        "start": 1.157,
+        "length": 0.207
+      },
+      "sha256": "a3a4cdc58c7a29e5128953127922a36893d25f62692c92c4118da2916fa9f749"
+    },
+    {
+      "id": "crush-pepper-3",
+      "name": "Bell pepper crushed 3",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crush-pepper-3.wav",
+      "variant": {
+        "material": "pepper",
+        "take": "3"
+      },
+      "description": "A bell pepper crushed in a hand: a crisp, juicy crunch.",
+      "use_for": [
+        "Fruit and vegetables squeezed or broken",
+        "A crisp, juicy bite or squash"
+      ],
+      "avoid_for": [
+        "Dry things breaking"
+      ],
+      "tags": [
+        "crush",
+        "crunch",
+        "pepper",
+        "vegetable",
+        "juicy",
+        "bone"
+      ],
+      "duration": 0.192,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.001,
+        "onset": 0.015,
+        "peak": 0.034,
+        "body_end": 0.093,
+        "audible_end": 0.159
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -6.2,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, juicy",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"paprika_crush.wav\" by fuzzpapi",
+        "url": "https://freesound.org/s/147341/",
+        "license": "CC0-1.0",
+        "file": "freesound/147341.wav",
+        "start": 2.32,
+        "length": 0.192
+      },
+      "sha256": "dd1a3b39f338f34df0427981c5b2b424f653c607df9bf7e454f567821f3c05df"
+    },
+    {
+      "id": "crush-pepper-4",
+      "name": "Bell pepper crushed 4",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crush-pepper-4.wav",
+      "variant": {
+        "material": "pepper",
+        "take": "4"
+      },
+      "description": "A bell pepper crushed in a hand: a crisp, juicy crunch.",
+      "use_for": [
+        "Fruit and vegetables squeezed or broken",
+        "A crisp, juicy bite or squash"
+      ],
+      "avoid_for": [
+        "Dry things breaking"
+      ],
+      "tags": [
+        "crush",
+        "crunch",
+        "pepper",
+        "vegetable",
+        "juicy",
+        "bone"
+      ],
+      "duration": 0.245,
+      "channels": 1,
+      "sync": {
+        "at": 0.02,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.02,
+        "peak": 0.095,
+        "body_end": 0.14,
+        "audible_end": 0.206
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -6.8,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, juicy",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"paprika_crush.wav\" by fuzzpapi",
+        "url": "https://freesound.org/s/147341/",
+        "license": "CC0-1.0",
+        "file": "freesound/147341.wav",
+        "start": 3.677,
+        "length": 0.245
+      },
+      "sha256": "633fdb7bf70157466743448b60c10bf54588901bee03c41cf8cf05ccaad36b1f"
+    },
+    {
+      "id": "crush-pepper-5",
+      "name": "Bell pepper crushed 5",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crush-pepper-5.wav",
+      "variant": {
+        "material": "pepper",
+        "take": "5"
+      },
+      "description": "A bell pepper crushed in a hand: a crisp, juicy crunch.",
+      "use_for": [
+        "Fruit and vegetables squeezed or broken",
+        "A crisp, juicy bite or squash"
+      ],
+      "avoid_for": [
+        "Dry things breaking"
+      ],
+      "tags": [
+        "crush",
+        "crunch",
+        "pepper",
+        "vegetable",
+        "juicy",
+        "bone"
+      ],
+      "duration": 0.215,
+      "channels": 1,
+      "sync": {
+        "at": 0.019,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.004,
+        "onset": 0.019,
+        "peak": 0.051,
+        "body_end": 0.121,
+        "audible_end": 0.173
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -7.3,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, juicy",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"paprika_crush.wav\" by fuzzpapi",
+        "url": "https://freesound.org/s/147341/",
+        "license": "CC0-1.0",
+        "file": "freesound/147341.wav",
+        "start": 5.305,
+        "length": 0.215
+      },
+      "sha256": "7320fda2dd65f48d299e2c0e152d227194d1d0f7f0bf7bfc2f3a41e70ddd4d15"
+    },
+    {
+      "id": "crush-pepper-6",
+      "name": "Bell pepper crushed 6",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/crush-pepper-6.wav",
+      "variant": {
+        "material": "pepper",
+        "take": "6"
+      },
+      "description": "A bell pepper crushed in a hand: a crisp, juicy crunch.",
+      "use_for": [
+        "Fruit and vegetables squeezed or broken",
+        "A crisp, juicy bite or squash"
+      ],
+      "avoid_for": [
+        "Dry things breaking"
+      ],
+      "tags": [
+        "crush",
+        "crunch",
+        "pepper",
+        "vegetable",
+        "juicy",
+        "bone"
+      ],
+      "duration": 0.467,
+      "channels": 1,
+      "sync": {
+        "at": 0.02,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.005,
+        "onset": 0.02,
+        "peak": 0.046,
+        "body_end": 0.244,
+        "audible_end": 0.42
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -7.4,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crisp, juicy",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"paprika_crush.wav\" by fuzzpapi",
+        "url": "https://freesound.org/s/147341/",
+        "license": "CC0-1.0",
+        "file": "freesound/147341.wav",
+        "start": 5.833,
+        "length": 0.467
+      },
+      "sha256": "d5f023a73283cf04ecd2024601c33cd876bde0b2cd07eabe04f68644dddf5583"
+    },
+    {
+      "id": "chop-carrot",
+      "name": "Carrot cut",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/chop-carrot.wav",
+      "variant": {
+        "material": "carrot"
+      },
+      "description": "A raw carrot cut through with a knife, onto the board.",
+      "use_for": [
+        "Chopping vegetables",
+        "Something firm cut in two"
+      ],
+      "avoid_for": [
+        "Soft things cut"
+      ],
+      "tags": [
+        "chop",
+        "cut",
+        "knife",
+        "carrot",
+        "vegetable",
+        "kitchen"
+      ],
+      "duration": 0.45,
+      "channels": 1,
+      "sync": {
+        "at": 0.033,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.006,
+        "onset": 0.033,
+        "peak": 0.244,
+        "body_end": 0.347,
+        "audible_end": 0.397
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -10.5,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "One take. For repeats, change its rate a little (0.9–1.1) each time."
+      },
+      "pairs_with": [],
+      "character": "firm, crisp",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1598.mp3",
+        "start": 0.18,
+        "length": 0.45
+      },
+      "sha256": "0326e9b1f3b4d5d0af616e98dffbd14ee1b74eef6fbd84c35c865bd324f86e5c"
+    },
+    {
+      "id": "bite-apple",
+      "name": "Bite into an apple",
+      "category": "crunches-and-snaps",
+      "file": "sounds/crunches-and-snaps/bite-apple.wav",
+      "variant": {
+        "material": "apple"
+      },
+      "description": "A crisp bite into a green apple, close to the microphone.",
+      "use_for": [
+        "Biting fruit",
+        "Food and health scenes"
+      ],
+      "avoid_for": [
+        "Dry or brittle things breaking"
+      ],
+      "tags": [
+        "bite",
+        "apple",
+        "fruit",
+        "eat",
+        "food",
+        "crisp",
+        "mouth"
+      ],
+      "duration": 0.38,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.015,
+        "peak": 0.202,
+        "body_end": 0.292,
+        "audible_end": 0.351
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -5.3,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "One take. For repeats, change its rate a little (0.9–1.1) each time."
+      },
+      "pairs_with": [],
+      "character": "crisp, juicy",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1114.mp3",
+        "start": 0.405,
+        "length": 0.38
+      },
+      "sha256": "8cba97b9ef70cfdb0ce94a28cb90c13cd3287bf15e3ab7f068c0940acf85ed0a"
+    },
+    {
+      "id": "shatter-glass-1",
+      "name": "Glass shatters 1",
+      "category": "glass-breaking",
+      "file": "sounds/glass-breaking/shatter-glass-1.wav",
+      "variant": {
+        "object": "glass",
+        "take": "1"
+      },
+      "description": "Glass breaking hard, with the pieces scattering.",
+      "use_for": [
+        "A glass, a window or a screen breaking",
+        "Something fragile smashed"
+      ],
+      "avoid_for": [
+        "Glass only touched or knocked: use hit-glass"
+      ],
+      "tags": [
+        "shatter",
+        "break",
+        "glass",
+        "smash",
+        "shards"
+      ],
+      "duration": 1.3,
+      "channels": 1,
+      "sync": {
+        "at": 0,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.011,
+        "body_end": 0.646,
+        "audible_end": 0.84
+      },
+      "level": {
+        "lufs": -20,
+        "true_peak_dbtp": -10.3,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "sharp, scattering",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Bris-013.wav\" by Andre_Desartistes",
+        "url": "https://freesound.org/s/331927/",
+        "license": "CC0-1.0",
+        "file": "freesound/331927.wav",
+        "start": 0,
+        "length": 1.3
+      },
+      "sha256": "b00e9f1306af196ac6f1c63c74d783f2daf644d2d454cf7f7b4440b05eb04cee"
+    },
+    {
+      "id": "shatter-glass-2",
+      "name": "Glass shatters 2",
+      "category": "glass-breaking",
+      "file": "sounds/glass-breaking/shatter-glass-2.wav",
+      "variant": {
+        "object": "glass",
+        "take": "2"
+      },
+      "description": "Glass breaking hard, with the pieces scattering.",
+      "use_for": [
+        "A glass, a window or a screen breaking",
+        "Something fragile smashed"
+      ],
+      "avoid_for": [
+        "Glass only touched or knocked: use hit-glass"
+      ],
+      "tags": [
+        "shatter",
+        "break",
+        "glass",
+        "smash",
+        "shards"
+      ],
+      "duration": 1.6,
+      "channels": 1,
+      "sync": {
+        "at": 0.02,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.02,
+        "onset": 0.02,
+        "peak": 0.03,
+        "body_end": 0.235,
+        "audible_end": 0.709
+      },
+      "level": {
+        "lufs": -21.2,
+        "true_peak_dbtp": -3.1,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "sharp, scattering",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"breaking glass\" by hifijohn",
+        "url": "https://freesound.org/s/341070/",
+        "license": "CC0-1.0",
+        "file": "freesound/341070.wav",
+        "start": 0.165,
+        "length": 1.6
+      },
+      "sha256": "747c7b95b6df369fc7183551dd7e3e13bd36043b3ddf92f6626b7a8716b95e99"
+    },
+    {
+      "id": "shatter-bottle",
+      "name": "Bottle shatters",
+      "category": "glass-breaking",
+      "file": "sounds/glass-breaking/shatter-bottle.wav",
+      "variant": {
+        "object": "bottle"
+      },
+      "description": "A glass bottle smashed, with the pieces falling after.",
+      "use_for": [
+        "A bottle or jar dropped or thrown",
+        "A bar fight"
+      ],
+      "avoid_for": [
+        "Thin, delicate glass"
+      ],
+      "tags": [
+        "shatter",
+        "break",
+        "bottle",
+        "glass",
+        "smash"
+      ],
+      "duration": 1.6,
+      "channels": 1,
+      "sync": {
+        "at": 0.019,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.018,
+        "onset": 0.019,
+        "peak": 0.028,
+        "body_end": 0.29,
+        "audible_end": 1.419
+      },
+      "level": {
+        "lufs": -23.8,
+        "true_peak_dbtp": -3.1,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "One take. Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "hard, scattering",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Glass Bottle Shatter.wav\" by qyxs",
+        "url": "https://freesound.org/s/273647/",
+        "license": "CC0-1.0",
+        "file": "freesound/273647.wav",
+        "start": 0.58,
+        "length": 1.6
+      },
+      "sha256": "54dece1ed05396f2a7b7beca70330eaec3c08e99e9bd6bcbfafffa550ee6265c"
+    },
+    {
+      "id": "shatter-mirror",
+      "name": "Mirror shatters",
+      "category": "glass-breaking",
+      "file": "sounds/glass-breaking/shatter-mirror.wav",
+      "variant": {
+        "object": "mirror"
+      },
+      "description": "A mirror smashed: a loud crash, then pieces falling.",
+      "use_for": [
+        "A mirror or a large pane breaking",
+        "A hard, dramatic break"
+      ],
+      "avoid_for": [
+        "Small or delicate things",
+        "On top of speech: lower it"
+      ],
+      "tags": [
+        "shatter",
+        "break",
+        "mirror",
+        "glass",
+        "smash",
+        "crash"
+      ],
+      "duration": 1.5,
+      "channels": 1,
+      "sync": {
+        "at": 0.017,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.016,
+        "onset": 0.017,
+        "peak": 0.026,
+        "body_end": 0.658,
+        "audible_end": 0.839
+      },
+      "level": {
+        "lufs": -19,
+        "true_peak_dbtp": -12.1,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "One take. Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "loud, scattering",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"breaking_glass_mirror_Audio_Technica_MB2K.wav\" by gladkiy",
+        "url": "https://freesound.org/s/276939/",
+        "license": "CC0-1.0",
+        "file": "freesound/276939.wav",
+        "start": 1.85,
+        "length": 1.5
+      },
+      "sha256": "58bda266def3c01d2057198fc805a2cb1d6759c62e23f5feb3facc416f1db726"
+    },
+    {
+      "id": "shatter-thick-mirror",
+      "name": "Thick mirror collapses",
+      "category": "glass-breaking",
+      "file": "sounds/glass-breaking/shatter-thick-mirror.wav",
+      "variant": {
+        "object": "mirror"
+      },
+      "description": "A thick mirror on a wooden frame hit and collapsing: a dull blow, then glass coming down.",
+      "use_for": [
+        "Something heavy going through glass",
+        "A pane giving way and falling"
+      ],
+      "avoid_for": [
+        "Small or delicate things",
+        "On top of speech: lower it"
+      ],
+      "tags": [
+        "shatter",
+        "break",
+        "mirror",
+        "glass",
+        "heavy",
+        "collapse"
+      ],
+      "duration": 1.4,
+      "channels": 1,
+      "sync": {
+        "at": 0.016,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.013,
+        "onset": 0.016,
+        "peak": 0.025,
+        "body_end": 0.939,
+        "audible_end": 1.091
+      },
+      "level": {
+        "lufs": -19.4,
+        "true_peak_dbtp": -3.1,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "One take, with a second blow about half a second after the first."
+      },
+      "pairs_with": [],
+      "character": "heavy, dull, then bright",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0387.mp3",
+        "start": 0.055,
+        "length": 1.4
+      },
+      "sha256": "b7d6447cdc3d70725d25ff50ec2edd9d872da4fa057158291ea2113a6976c453"
+    },
+    {
+      "id": "shatter-ornament-1",
+      "name": "Glass ornament breaks 1",
+      "category": "glass-breaking",
+      "file": "sounds/glass-breaking/shatter-ornament-1.wav",
+      "variant": {
+        "object": "ornament",
+        "take": "1"
+      },
+      "description": "A glass Christmas ball dropped and breaking: a thin, light smash.",
+      "use_for": [
+        "Thin, delicate glass breaking",
+        "A light bulb or a bubble of glass popping"
+      ],
+      "avoid_for": [
+        "Heavy glass or windows"
+      ],
+      "tags": [
+        "shatter",
+        "break",
+        "glass",
+        "ornament",
+        "christmas",
+        "thin",
+        "light"
+      ],
+      "duration": 0.9,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.015,
+        "peak": 0.024,
+        "body_end": 0.277,
+        "audible_end": 0.484
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -4.8,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "thin, delicate",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1121.mp3",
+        "start": 0.095,
+        "length": 0.9
+      },
+      "sha256": "83f4f942799914f9ddb381be8292e1eba8cf5f905af4b1e00e4e53bdcff022ca"
+    },
+    {
+      "id": "shatter-ornament-2",
+      "name": "Glass ornament breaks 2",
+      "category": "glass-breaking",
+      "file": "sounds/glass-breaking/shatter-ornament-2.wav",
+      "variant": {
+        "object": "ornament",
+        "take": "2"
+      },
+      "description": "A glass Christmas ball dropped and breaking: a thin, light smash.",
+      "use_for": [
+        "Thin, delicate glass breaking",
+        "A light bulb or a bubble of glass popping"
+      ],
+      "avoid_for": [
+        "Heavy glass or windows"
+      ],
+      "tags": [
+        "shatter",
+        "break",
+        "glass",
+        "ornament",
+        "christmas",
+        "thin",
+        "light"
+      ],
+      "duration": 0.9,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.014,
+        "peak": 0.023,
+        "body_end": 0.226,
+        "audible_end": 0.465
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -6.9,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "thin, delicate",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1122.mp3",
+        "start": 0.105,
+        "length": 0.9
+      },
+      "sha256": "a4274129b20881d0e161201df688fa8a4027771456605b398a7d4f782f990ebf"
+    },
+    {
+      "id": "shatter-flute",
+      "name": "Champagne glass breaks",
+      "category": "glass-breaking",
+      "file": "sounds/glass-breaking/shatter-flute.wav",
+      "variant": {
+        "object": "flute"
+      },
+      "description": "A champagne glass falling and bursting on a hard floor.",
+      "use_for": [
+        "A wine glass or champagne glass dropped",
+        "A party going wrong"
+      ],
+      "avoid_for": [
+        "Heavy glass or windows"
+      ],
+      "tags": [
+        "shatter",
+        "break",
+        "glass",
+        "champagne",
+        "wine",
+        "drop"
+      ],
+      "duration": 1.1,
+      "channels": 1,
+      "sync": {
+        "at": 0.019,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.019,
+        "onset": 0.019,
+        "peak": 0.044,
+        "body_end": 0.408,
+        "audible_end": 0.589
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -9,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "One take. Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "bright, delicate",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1591.mp3",
+        "start": 0.065,
+        "length": 1.1
+      },
+      "sha256": "c44d504e17c4754d4b5d4b8f606aa0663dedd166dbe0b625cbcc869d8d1de1da"
+    },
+    {
+      "id": "pour-glass-shards-1",
+      "name": "Broken glass poured out 1",
+      "category": "glass-breaking",
+      "file": "sounds/glass-breaking/pour-glass-shards-1.wav",
+      "variant": {
+        "object": "shards",
+        "take": "1"
+      },
+      "description": "Pieces of broken glass tipped out: a sliding, tinkling rush.",
+      "use_for": [
+        "Clearing up broken glass",
+        "A pile of shards, crystals or coins sliding"
+      ],
+      "avoid_for": [
+        "The break itself: use shatter-glass"
+      ],
+      "tags": [
+        "shards",
+        "glass",
+        "pour",
+        "debris",
+        "tinkle",
+        "slide"
+      ],
+      "duration": 1.9,
+      "channels": 1,
+      "sync": {
+        "at": 0.017,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.017,
+        "onset": 0.22,
+        "peak": 1.342,
+        "body_end": 1.809,
+        "audible_end": 1.848
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -11.7,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "tinkling, sliding",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"throwing_out_glass.wav\" by Mystikuum",
+        "url": "https://freesound.org/s/376463/",
+        "license": "CC0-1.0",
+        "file": "freesound/376463.wav",
+        "start": 1.4,
+        "length": 1.9
+      },
+      "sha256": "beb5937a777f037f516553f90fac1bc110ce01c320b7c26f397fce7cc922e78e"
+    },
+    {
+      "id": "pour-glass-shards-2",
+      "name": "Broken glass poured out 2",
+      "category": "glass-breaking",
+      "file": "sounds/glass-breaking/pour-glass-shards-2.wav",
+      "variant": {
+        "object": "shards",
+        "take": "2"
+      },
+      "description": "Pieces of broken glass tipped out: a sliding, tinkling rush.",
+      "use_for": [
+        "Clearing up broken glass",
+        "A pile of shards, crystals or coins sliding"
+      ],
+      "avoid_for": [
+        "The break itself: use shatter-glass"
+      ],
+      "tags": [
+        "shards",
+        "glass",
+        "pour",
+        "debris",
+        "tinkle",
+        "slide"
+      ],
+      "duration": 1.15,
+      "channels": 1,
+      "sync": {
+        "at": 0.037,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.037,
+        "onset": 0.151,
+        "peak": 0.452,
+        "body_end": 0.775,
+        "audible_end": 0.99
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -11.9,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "tinkling, sliding",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"throwing_out_glass.wav\" by Mystikuum",
+        "url": "https://freesound.org/s/376463/",
+        "license": "CC0-1.0",
+        "file": "freesound/376463.wav",
+        "start": 7.08,
+        "length": 1.15
+      },
+      "sha256": "9b2211989f8957edc7cc5bd31da9c776d846ff2c939ea278259676b0f95c807f"
+    },
+    {
+      "id": "splat-1",
+      "name": "Splat 1",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/splat-1.wav",
+      "variant": {
+        "material": "splat",
+        "take": "1"
+      },
+      "description": "Something wet hitting a surface and bursting.",
+      "use_for": [
+        "Food, slime or paint thrown and landing",
+        "A cartoon squash"
+      ],
+      "avoid_for": [
+        "Dry or hard things landing"
+      ],
+      "tags": [
+        "splat",
+        "wet",
+        "squelch",
+        "squash",
+        "splash",
+        "impact"
+      ],
+      "duration": 0.782,
+      "channels": 1,
+      "sync": {
+        "at": 0,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.047,
+        "body_end": 0.153,
+        "audible_end": 0.339
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -9.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, bursting",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"splat.ogg\" by gprosser",
+        "url": "https://freesound.org/s/360942/",
+        "license": "CC0-1.0",
+        "file": "freesound/360942.wav"
+      },
+      "sha256": "986e6dc9fc90c0ac67c740cd2371445f6e1de1160f49aa5824a49b2333dc0e47"
+    },
+    {
+      "id": "splat-2",
+      "name": "Splat 2",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/splat-2.wav",
+      "variant": {
+        "material": "splat",
+        "take": "2"
+      },
+      "description": "Something wet hitting a surface and bursting.",
+      "use_for": [
+        "Food, slime or paint thrown and landing",
+        "A cartoon squash"
+      ],
+      "avoid_for": [
+        "Dry or hard things landing"
+      ],
+      "tags": [
+        "splat",
+        "wet",
+        "squelch",
+        "squash",
+        "splash",
+        "impact"
+      ],
+      "duration": 0.805,
+      "channels": 1,
+      "sync": {
+        "at": 0,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.023,
+        "body_end": 0.235,
+        "audible_end": 0.441
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -10.2,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, bursting",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"splat2.ogg\" by gprosser",
+        "url": "https://freesound.org/s/361030/",
+        "license": "CC0-1.0",
+        "file": "freesound/361030.wav"
+      },
+      "sha256": "7c0c8f199f16ca1960fd970759bb9f0c1e80eadc5f3cd7c1bcd733a29b6a76ff"
+    },
+    {
+      "id": "squelch-wet-tissue-1",
+      "name": "Wet tissue squelch 1",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/squelch-wet-tissue-1.wav",
+      "variant": {
+        "material": "tissue",
+        "take": "1"
+      },
+      "description": "Soaked tissue squeezed in a bucket: a short, squeaky squelch.",
+      "use_for": [
+        "Something slimy or soaked squeezed",
+        "A cartoon monster or slime moving"
+      ],
+      "avoid_for": [
+        "Dry things"
+      ],
+      "tags": [
+        "squelch",
+        "wet",
+        "squeeze",
+        "slime",
+        "water"
+      ],
+      "duration": 0.555,
+      "channels": 1,
+      "sync": {
+        "at": 0,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.315,
+        "body_end": 0.483,
+        "audible_end": 0.533
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -9.2,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, squeaky",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"tissue-in-bucket-01.aif\" by toefur",
+        "url": "https://freesound.org/s/280243/",
+        "license": "CC0-1.0",
+        "file": "freesound/280243.wav",
+        "start": 1.185,
+        "length": 0.555
+      },
+      "sha256": "bc3d67316162c286ed1e6067cb345b8d534cd6840fe869fc5b5776a0ac1e7118"
+    },
+    {
+      "id": "squelch-wet-tissue-2",
+      "name": "Wet tissue squelch 2",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/squelch-wet-tissue-2.wav",
+      "variant": {
+        "material": "tissue",
+        "take": "2"
+      },
+      "description": "Soaked tissue squeezed in a bucket: a short, squeaky squelch.",
+      "use_for": [
+        "Something slimy or soaked squeezed",
+        "A cartoon monster or slime moving"
+      ],
+      "avoid_for": [
+        "Dry things"
+      ],
+      "tags": [
+        "squelch",
+        "wet",
+        "squeeze",
+        "slime",
+        "water"
+      ],
+      "duration": 0.793,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.015,
+        "peak": 0.177,
+        "body_end": 0.776,
+        "audible_end": 0.791
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -7.2,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, squeaky",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"tissue-in-bucket-01.aif\" by toefur",
+        "url": "https://freesound.org/s/280243/",
+        "license": "CC0-1.0",
+        "file": "freesound/280243.wav",
+        "start": 2.107,
+        "length": 0.793
+      },
+      "sha256": "5acd5fc5b68d73ba57503d9846a199387bc5616203ae45120b4d6da02ff03ef1"
+    },
+    {
+      "id": "squelch-wet-tissue-3",
+      "name": "Wet tissue squelch 3",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/squelch-wet-tissue-3.wav",
+      "variant": {
+        "material": "tissue",
+        "take": "3"
+      },
+      "description": "Soaked tissue squeezed in a bucket: a short, squeaky squelch.",
+      "use_for": [
+        "Something slimy or soaked squeezed",
+        "A cartoon monster or slime moving"
+      ],
+      "avoid_for": [
+        "Dry things"
+      ],
+      "tags": [
+        "squelch",
+        "wet",
+        "squeeze",
+        "slime",
+        "water"
+      ],
+      "duration": 0.443,
+      "channels": 1,
+      "sync": {
+        "at": 0.018,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.018,
+        "peak": 0.069,
+        "body_end": 0.432,
+        "audible_end": 0.442
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -13.5,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, squeaky",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"tissue-in-bucket-01.aif\" by toefur",
+        "url": "https://freesound.org/s/280243/",
+        "license": "CC0-1.0",
+        "file": "freesound/280243.wav",
+        "start": 3.307,
+        "length": 0.443
+      },
+      "sha256": "7f17687987357ad858dbf2ab38bed561e0c4c80ea83e77c22fee8ce5d0440716"
+    },
+    {
+      "id": "squelch-wet-tissue-4",
+      "name": "Wet tissue squelch 4",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/squelch-wet-tissue-4.wav",
+      "variant": {
+        "material": "tissue",
+        "take": "4"
+      },
+      "description": "Soaked tissue squeezed in a bucket: a short, squeaky squelch.",
+      "use_for": [
+        "Something slimy or soaked squeezed",
+        "A cartoon monster or slime moving"
+      ],
+      "avoid_for": [
+        "Dry things"
+      ],
+      "tags": [
+        "squelch",
+        "wet",
+        "squeeze",
+        "slime",
+        "water"
+      ],
+      "duration": 0.515,
+      "channels": 1,
+      "sync": {
+        "at": 0.005,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.005,
+        "peak": 0.058,
+        "body_end": 0.482,
+        "audible_end": 0.505
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -10.7,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, squeaky",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"tissue-in-bucket-01.aif\" by toefur",
+        "url": "https://freesound.org/s/280243/",
+        "license": "CC0-1.0",
+        "file": "freesound/280243.wav",
+        "start": 3.785,
+        "length": 0.515
+      },
+      "sha256": "a128597ff958994d102de9af13389d2a6ac5a71dc4b2894c9782ed131935a1da"
+    },
+    {
+      "id": "wring-wet-tissue",
+      "name": "Wringing wet tissue",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/wring-wet-tissue.wav",
+      "variant": {
+        "material": "tissue"
+      },
+      "description": "Soaked tissue squeezed and wrung out over a bucket, about two seconds.",
+      "use_for": [
+        "A cloth or sponge wrung out",
+        "Slime or something wet being handled"
+      ],
+      "avoid_for": [
+        "Dry things"
+      ],
+      "tags": [
+        "squelch",
+        "wet",
+        "wring",
+        "squeeze",
+        "water",
+        "slime"
+      ],
+      "duration": 2.4,
+      "channels": 1,
+      "sync": {
+        "at": 0,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.042,
+        "peak": 0.204,
+        "body_end": 2.305,
+        "audible_end": 2.325
+      },
+      "level": {
+        "lufs": -26,
+        "true_peak_dbtp": -8.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Trim it to the length of the action, with a short fade."
+      },
+      "pairs_with": [],
+      "character": "wet, squeaky",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"tissue-in-bucket-01.aif\" by toefur",
+        "url": "https://freesound.org/s/280243/",
+        "license": "CC0-1.0",
+        "file": "freesound/280243.wav",
+        "start": 2.08,
+        "length": 2.4
+      },
+      "sha256": "1048ec8d53dcb7307ec2de7f76b9de3a06987172735acf57f10a6b45f77fcdf2"
+    },
+    {
+      "id": "squish-sponge-1",
+      "name": "Foam sponge squeezed 1",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/squish-sponge-1.wav",
+      "variant": {
+        "material": "sponge",
+        "take": "1"
+      },
+      "description": "A foam sponge crushed in a hand: a soft, airy crackle.",
+      "use_for": [
+        "Foam, bread or a cushion pressed",
+        "Soft things squeezed in close-up"
+      ],
+      "avoid_for": [
+        "Hard or brittle things"
+      ],
+      "tags": [
+        "squish",
+        "sponge",
+        "foam",
+        "squeeze",
+        "soft"
+      ],
+      "duration": 0.387,
+      "channels": 1,
+      "sync": {
+        "at": 0.019,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.002,
+        "onset": 0.019,
+        "peak": 0.036,
+        "body_end": 0.259,
+        "audible_end": 0.356
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -10.4,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "soft, airy",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0778.mp3",
+        "start": 0.655,
+        "length": 0.387
+      },
+      "sha256": "f5b3e9f3b4172626da73737a6a3920d6b5605e67c10ca7e21542d9ebbae306d4"
+    },
+    {
+      "id": "squish-sponge-2",
+      "name": "Foam sponge squeezed 2",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/squish-sponge-2.wav",
+      "variant": {
+        "material": "sponge",
+        "take": "2"
+      },
+      "description": "A foam sponge crushed in a hand: a soft, airy crackle.",
+      "use_for": [
+        "Foam, bread or a cushion pressed",
+        "Soft things squeezed in close-up"
+      ],
+      "avoid_for": [
+        "Hard or brittle things"
+      ],
+      "tags": [
+        "squish",
+        "sponge",
+        "foam",
+        "squeeze",
+        "soft"
+      ],
+      "duration": 0.378,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.002,
+        "onset": 0.014,
+        "peak": 0.036,
+        "body_end": 0.104,
+        "audible_end": 0.355
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -7,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "soft, airy",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0778.mp3",
+        "start": 4.588,
+        "length": 0.378
+      },
+      "sha256": "088c9a2aa24a0366ab8183d4f69ba6017a4b0f44c8fb37aa8b3e8b62553739c2"
+    },
+    {
+      "id": "squish-sponge-3",
+      "name": "Foam sponge squeezed 3",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/squish-sponge-3.wav",
+      "variant": {
+        "material": "sponge",
+        "take": "3"
+      },
+      "description": "A foam sponge crushed in a hand: a soft, airy crackle.",
+      "use_for": [
+        "Foam, bread or a cushion pressed",
+        "Soft things squeezed in close-up"
+      ],
+      "avoid_for": [
+        "Hard or brittle things"
+      ],
+      "tags": [
+        "squish",
+        "sponge",
+        "foam",
+        "squeeze",
+        "soft"
+      ],
+      "duration": 0.455,
+      "channels": 1,
+      "sync": {
+        "at": 0.016,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.005,
+        "onset": 0.016,
+        "peak": 0.062,
+        "body_end": 0.305,
+        "audible_end": 0.438
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -9.7,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "soft, airy",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0778.mp3",
+        "start": 5.925,
+        "length": 0.455
+      },
+      "sha256": "ed69b6c403e4e461f3dc1f14883c77b128fb73aa4122cdc46d5a88eab7dbeb5d"
+    },
+    {
+      "id": "squish-sponge-4",
+      "name": "Foam sponge squeezed 4",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/squish-sponge-4.wav",
+      "variant": {
+        "material": "sponge",
+        "take": "4"
+      },
+      "description": "A foam sponge crushed in a hand: a soft, airy crackle.",
+      "use_for": [
+        "Foam, bread or a cushion pressed",
+        "Soft things squeezed in close-up"
+      ],
+      "avoid_for": [
+        "Hard or brittle things"
+      ],
+      "tags": [
+        "squish",
+        "sponge",
+        "foam",
+        "squeeze",
+        "soft"
+      ],
+      "duration": 0.41,
+      "channels": 1,
+      "sync": {
+        "at": 0.017,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.017,
+        "peak": 0.069,
+        "body_end": 0.33,
+        "audible_end": 0.386
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -9.8,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "soft, airy",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0778.mp3",
+        "start": 7.375,
+        "length": 0.41
+      },
+      "sha256": "3213a9cdbaa327ee7b76665be183306696c4502d5f36aec852bfe2aa16be4145"
+    },
+    {
+      "id": "keypress-1",
+      "name": "Key pressed (recorded) 1",
+      "category": "table-objects",
+      "file": "sounds/table-objects/keypress-1.wav",
+      "variant": {
+        "object": "key",
+        "take": "1"
+      },
+      "description": "One key pressed and let go on a real keyboard.",
+      "use_for": [
+        "Typing, one cue for each character on screen",
+        "A single key press"
+      ],
+      "avoid_for": [
+        "A long run of typing: use keyboard-typing"
+      ],
+      "tags": [
+        "keyboard",
+        "key",
+        "press",
+        "type",
+        "click"
+      ],
+      "duration": 0.25,
+      "channels": 1,
+      "sync": {
+        "at": 0.033,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.033,
+        "peak": 0.042,
+        "body_end": 0.171,
+        "audible_end": 0.239
+      },
+      "level": {
+        "lufs": -27,
+        "true_peak_dbtp": -7.8,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, plastic",
+      "origin": "recorded",
+      "source": {
+        "name": "Keyboard Soundpack #1 by unicae_games",
+        "url": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+        "license": "CC0-1.0",
+        "file": "keyboard-soundpack/keypress-001.wav"
+      },
+      "sha256": "57eaff1bf6311fed6f464bdc0b0774ed63837420f9bc1bfe3f656736a7dca69e"
+    },
+    {
+      "id": "keypress-2",
+      "name": "Key pressed (recorded) 2",
+      "category": "table-objects",
+      "file": "sounds/table-objects/keypress-2.wav",
+      "variant": {
+        "object": "key",
+        "take": "2"
+      },
+      "description": "One key pressed and let go on a real keyboard.",
+      "use_for": [
+        "Typing, one cue for each character on screen",
+        "A single key press"
+      ],
+      "avoid_for": [
+        "A long run of typing: use keyboard-typing"
+      ],
+      "tags": [
+        "keyboard",
+        "key",
+        "press",
+        "type",
+        "click"
+      ],
+      "duration": 0.25,
+      "channels": 1,
+      "sync": {
+        "at": 0.009,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.009,
+        "peak": 0.018,
+        "body_end": 0.12,
+        "audible_end": 0.19
+      },
+      "level": {
+        "lufs": -27,
+        "true_peak_dbtp": -9.3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, plastic",
+      "origin": "recorded",
+      "source": {
+        "name": "Keyboard Soundpack #1 by unicae_games",
+        "url": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+        "license": "CC0-1.0",
+        "file": "keyboard-soundpack/keypress-004.wav"
+      },
+      "sha256": "1dd7333850a96ddf30803231839f27ded0df02e44aeae7617a584e332789da9d"
+    },
+    {
+      "id": "keypress-3",
+      "name": "Key pressed (recorded) 3",
+      "category": "table-objects",
+      "file": "sounds/table-objects/keypress-3.wav",
+      "variant": {
+        "object": "key",
+        "take": "3"
+      },
+      "description": "One key pressed and let go on a real keyboard.",
+      "use_for": [
+        "Typing, one cue for each character on screen",
+        "A single key press"
+      ],
+      "avoid_for": [
+        "A long run of typing: use keyboard-typing"
+      ],
+      "tags": [
+        "keyboard",
+        "key",
+        "press",
+        "type",
+        "click"
+      ],
+      "duration": 0.25,
+      "channels": 1,
+      "sync": {
+        "at": 0.006,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.006,
+        "peak": 0.015,
+        "body_end": 0.106,
+        "audible_end": 0.182
+      },
+      "level": {
+        "lufs": -27,
+        "true_peak_dbtp": -11.3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, plastic",
+      "origin": "recorded",
+      "source": {
+        "name": "Keyboard Soundpack #1 by unicae_games",
+        "url": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+        "license": "CC0-1.0",
+        "file": "keyboard-soundpack/keypress-006.wav"
+      },
+      "sha256": "9a380f9125dcc69531c907d7b537dc409964773bf0f1ea2cec4eb8947cad14d1"
+    },
+    {
+      "id": "keypress-4",
+      "name": "Key pressed (recorded) 4",
+      "category": "table-objects",
+      "file": "sounds/table-objects/keypress-4.wav",
+      "variant": {
+        "object": "key",
+        "take": "4"
+      },
+      "description": "One key pressed and let go on a real keyboard.",
+      "use_for": [
+        "Typing, one cue for each character on screen",
+        "A single key press"
+      ],
+      "avoid_for": [
+        "A long run of typing: use keyboard-typing"
+      ],
+      "tags": [
+        "keyboard",
+        "key",
+        "press",
+        "type",
+        "click"
+      ],
+      "duration": 0.25,
+      "channels": 1,
+      "sync": {
+        "at": 0.01,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.01,
+        "peak": 0.019,
+        "body_end": 0.123,
+        "audible_end": 0.173
+      },
+      "level": {
+        "lufs": -27,
+        "true_peak_dbtp": -8.3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, plastic",
+      "origin": "recorded",
+      "source": {
+        "name": "Keyboard Soundpack #1 by unicae_games",
+        "url": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+        "license": "CC0-1.0",
+        "file": "keyboard-soundpack/keypress-013.wav"
+      },
+      "sha256": "e0d77fd66638f4f5fe27e7d77487bda7af31853245a0ffa549e190d3d30d5952"
+    },
+    {
+      "id": "keypress-5",
+      "name": "Key pressed (recorded) 5",
+      "category": "table-objects",
+      "file": "sounds/table-objects/keypress-5.wav",
+      "variant": {
+        "object": "key",
+        "take": "5"
+      },
+      "description": "One key pressed and let go on a real keyboard.",
+      "use_for": [
+        "Typing, one cue for each character on screen",
+        "A single key press"
+      ],
+      "avoid_for": [
+        "A long run of typing: use keyboard-typing"
+      ],
+      "tags": [
+        "keyboard",
+        "key",
+        "press",
+        "type",
+        "click"
+      ],
+      "duration": 0.25,
+      "channels": 1,
+      "sync": {
+        "at": 0.005,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.005,
+        "peak": 0.013,
+        "body_end": 0.116,
+        "audible_end": 0.189
+      },
+      "level": {
+        "lufs": -27,
+        "true_peak_dbtp": -9,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, plastic",
+      "origin": "recorded",
+      "source": {
+        "name": "Keyboard Soundpack #1 by unicae_games",
+        "url": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+        "license": "CC0-1.0",
+        "file": "keyboard-soundpack/keypress-017.wav"
+      },
+      "sha256": "52d93c9d85dc992b8641ee9bf60752b2244c60c5315b8d1d0f6a0a01ed5ae66d"
+    },
+    {
+      "id": "keypress-6",
+      "name": "Key pressed (recorded) 6",
+      "category": "table-objects",
+      "file": "sounds/table-objects/keypress-6.wav",
+      "variant": {
+        "object": "key",
+        "take": "6"
+      },
+      "description": "One key pressed and let go on a real keyboard.",
+      "use_for": [
+        "Typing, one cue for each character on screen",
+        "A single key press"
+      ],
+      "avoid_for": [
+        "A long run of typing: use keyboard-typing"
+      ],
+      "tags": [
+        "keyboard",
+        "key",
+        "press",
+        "type",
+        "click"
+      ],
+      "duration": 0.25,
+      "channels": 1,
+      "sync": {
+        "at": 0.025,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.025,
+        "peak": 0.034,
+        "body_end": 0.117,
+        "audible_end": 0.183
+      },
+      "level": {
+        "lufs": -27,
+        "true_peak_dbtp": -8.8,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, plastic",
+      "origin": "recorded",
+      "source": {
+        "name": "Keyboard Soundpack #1 by unicae_games",
+        "url": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+        "license": "CC0-1.0",
+        "file": "keyboard-soundpack/keypress-019.wav"
+      },
+      "sha256": "c1d8184a2749b7302dc53ccd9a13ad1185878a4dc4e717074d8b0bc57465f4de"
+    },
+    {
+      "id": "keypress-7",
+      "name": "Key pressed (recorded) 7",
+      "category": "table-objects",
+      "file": "sounds/table-objects/keypress-7.wav",
+      "variant": {
+        "object": "key",
+        "take": "7"
+      },
+      "description": "One key pressed and let go on a real keyboard.",
+      "use_for": [
+        "Typing, one cue for each character on screen",
+        "A single key press"
+      ],
+      "avoid_for": [
+        "A long run of typing: use keyboard-typing"
+      ],
+      "tags": [
+        "keyboard",
+        "key",
+        "press",
+        "type",
+        "click"
+      ],
+      "duration": 0.25,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.014,
+        "peak": 0.023,
+        "body_end": 0.128,
+        "audible_end": 0.201
+      },
+      "level": {
+        "lufs": -27,
+        "true_peak_dbtp": -11,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, plastic",
+      "origin": "recorded",
+      "source": {
+        "name": "Keyboard Soundpack #1 by unicae_games",
+        "url": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+        "license": "CC0-1.0",
+        "file": "keyboard-soundpack/keypress-028.wav"
+      },
+      "sha256": "9c6ac9777321dc64937d6fc5fb3edeb6490b372e2b7cb54e94a6c28194c70556"
+    },
+    {
+      "id": "keypress-8",
+      "name": "Key pressed (recorded) 8",
+      "category": "table-objects",
+      "file": "sounds/table-objects/keypress-8.wav",
+      "variant": {
+        "object": "key",
+        "take": "8"
+      },
+      "description": "One key pressed and let go on a real keyboard.",
+      "use_for": [
+        "Typing, one cue for each character on screen",
+        "A single key press"
+      ],
+      "avoid_for": [
+        "A long run of typing: use keyboard-typing"
+      ],
+      "tags": [
+        "keyboard",
+        "key",
+        "press",
+        "type",
+        "click"
+      ],
+      "duration": 0.25,
+      "channels": 1,
+      "sync": {
+        "at": 0.017,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.015,
+        "onset": 0.017,
+        "peak": 0.027,
+        "body_end": 0.133,
+        "audible_end": 0.21
+      },
+      "level": {
+        "lufs": -27,
+        "true_peak_dbtp": -9.3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "dry, plastic",
+      "origin": "recorded",
+      "source": {
+        "name": "Keyboard Soundpack #1 by unicae_games",
+        "url": "https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes",
+        "license": "CC0-1.0",
+        "file": "keyboard-soundpack/keypress-030.wav"
+      },
+      "sha256": "93fe49cb75da584727ce13395601c7ebc345994d0f4b131b026d11572ad1ce2e"
+    },
+    {
+      "id": "stack-chips-1",
+      "name": "Chips stacked 1",
+      "category": "table-objects",
+      "file": "sounds/table-objects/stack-chips-1.wav",
+      "variant": {
+        "object": "chips",
+        "take": "1"
+      },
+      "description": "A casino chip put on a stack: a short, hard clack.",
+      "use_for": [
+        "Chips, coins or tokens put down",
+        "Items stacking up one by one"
+      ],
+      "avoid_for": [
+        "Soft things landing"
+      ],
+      "tags": [
+        "chip",
+        "casino",
+        "poker",
+        "stack",
+        "token",
+        "clack"
+      ],
+      "duration": 0.285,
+      "channels": 2,
+      "sync": {
+        "at": 0.079,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.076,
+        "onset": 0.079,
+        "peak": 0.088,
+        "body_end": 0.109,
+        "audible_end": 0.177
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -6.2,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, light",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/chips-stack-1.ogg"
+      },
+      "sha256": "42e4d06fafa3e76c770f51ae98874e9fb901f005b93e4000f9d31c9d272eb0fa"
+    },
+    {
+      "id": "stack-chips-2",
+      "name": "Chips stacked 2",
+      "category": "table-objects",
+      "file": "sounds/table-objects/stack-chips-2.wav",
+      "variant": {
+        "object": "chips",
+        "take": "2"
+      },
+      "description": "A casino chip put on a stack: a short, hard clack.",
+      "use_for": [
+        "Chips, coins or tokens put down",
+        "Items stacking up one by one"
+      ],
+      "avoid_for": [
+        "Soft things landing"
+      ],
+      "tags": [
+        "chip",
+        "casino",
+        "poker",
+        "stack",
+        "token",
+        "clack"
+      ],
+      "duration": 0.17,
+      "channels": 2,
+      "sync": {
+        "at": 0.009,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.006,
+        "onset": 0.009,
+        "peak": 0.017,
+        "body_end": 0.034,
+        "audible_end": 0.121
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -3.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, light",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/chips-stack-2.ogg"
+      },
+      "sha256": "bf656ddc455138b4360a175e1448c4df76ac2b0251eb5a5d084d63f113da5c82"
+    },
+    {
+      "id": "stack-chips-3",
+      "name": "Chips stacked 3",
+      "category": "table-objects",
+      "file": "sounds/table-objects/stack-chips-3.wav",
+      "variant": {
+        "object": "chips",
+        "take": "3"
+      },
+      "description": "A casino chip put on a stack: a short, hard clack.",
+      "use_for": [
+        "Chips, coins or tokens put down",
+        "Items stacking up one by one"
+      ],
+      "avoid_for": [
+        "Soft things landing"
+      ],
+      "tags": [
+        "chip",
+        "casino",
+        "poker",
+        "stack",
+        "token",
+        "clack"
+      ],
+      "duration": 0.371,
+      "channels": 2,
+      "sync": {
+        "at": 0.018,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.018,
+        "peak": 0.036,
+        "body_end": 0.066,
+        "audible_end": 0.37
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -6.8,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, light",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/chips-stack-3.ogg"
+      },
+      "sha256": "e6d9262be465a39787d11e27460056223515c1ca8334e79dc99d6c848248c3d2"
+    },
+    {
+      "id": "stack-chips-4",
+      "name": "Chips stacked 4",
+      "category": "table-objects",
+      "file": "sounds/table-objects/stack-chips-4.wav",
+      "variant": {
+        "object": "chips",
+        "take": "4"
+      },
+      "description": "A casino chip put on a stack: a short, hard clack.",
+      "use_for": [
+        "Chips, coins or tokens put down",
+        "Items stacking up one by one"
+      ],
+      "avoid_for": [
+        "Soft things landing"
+      ],
+      "tags": [
+        "chip",
+        "casino",
+        "poker",
+        "stack",
+        "token",
+        "clack"
+      ],
+      "duration": 0.227,
+      "channels": 2,
+      "sync": {
+        "at": 0.04,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.037,
+        "onset": 0.04,
+        "peak": 0.05,
+        "body_end": 0.081,
+        "audible_end": 0.214
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -5.9,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, light",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/chips-stack-4.ogg"
+      },
+      "sha256": "ac53fe26cc249951ddee4e60d0aad71f5aac20accef5aab6d30bce42d7149fe3"
+    },
+    {
+      "id": "stack-chips-5",
+      "name": "Chips stacked 5",
+      "category": "table-objects",
+      "file": "sounds/table-objects/stack-chips-5.wav",
+      "variant": {
+        "object": "chips",
+        "take": "5"
+      },
+      "description": "A casino chip put on a stack: a short, hard clack.",
+      "use_for": [
+        "Chips, coins or tokens put down",
+        "Items stacking up one by one"
+      ],
+      "avoid_for": [
+        "Soft things landing"
+      ],
+      "tags": [
+        "chip",
+        "casino",
+        "poker",
+        "stack",
+        "token",
+        "clack"
+      ],
+      "duration": 0.184,
+      "channels": 2,
+      "sync": {
+        "at": 0.034,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.031,
+        "onset": 0.034,
+        "peak": 0.042,
+        "body_end": 0.068,
+        "audible_end": 0.15
+      },
+      "level": {
+        "lufs": -25.1,
+        "true_peak_dbtp": -3.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, light",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/chips-stack-5.ogg"
+      },
+      "sha256": "e106baef65c0eca41452b0f066921c4ec397bb11ffd2a968c66ac293f47620d3"
+    },
+    {
+      "id": "stack-chips-6",
+      "name": "Chips stacked 6",
+      "category": "table-objects",
+      "file": "sounds/table-objects/stack-chips-6.wav",
+      "variant": {
+        "object": "chips",
+        "take": "6"
+      },
+      "description": "A casino chip put on a stack: a short, hard clack.",
+      "use_for": [
+        "Chips, coins or tokens put down",
+        "Items stacking up one by one"
+      ],
+      "avoid_for": [
+        "Soft things landing"
+      ],
+      "tags": [
+        "chip",
+        "casino",
+        "poker",
+        "stack",
+        "token",
+        "clack"
+      ],
+      "duration": 0.208,
+      "channels": 2,
+      "sync": {
+        "at": 0.061,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.057,
+        "onset": 0.061,
+        "peak": 0.07,
+        "body_end": 0.097,
+        "audible_end": 0.187
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -5.2,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "hard, light",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/chips-stack-6.ogg"
+      },
+      "sha256": "de6619e2a10e05a5c3baec0f050dd5599d365e7bb97822e6fcfee7ee8673c627"
+    },
+    {
+      "id": "throw-dice-1",
+      "name": "Dice thrown 1",
+      "category": "table-objects",
+      "file": "sounds/table-objects/throw-dice-1.wav",
+      "variant": {
+        "object": "dice",
+        "take": "1"
+      },
+      "description": "Dice thrown onto a table and coming to rest.",
+      "use_for": [
+        "Dice or small hard things landing and rolling",
+        "A random pick, a chance, a gamble"
+      ],
+      "avoid_for": [
+        "One clean hit"
+      ],
+      "tags": [
+        "dice",
+        "throw",
+        "roll",
+        "game",
+        "casino",
+        "random"
+      ],
+      "duration": 0.632,
+      "channels": 2,
+      "sync": {
+        "at": 0.03,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.028,
+        "onset": 0.03,
+        "peak": 0.039,
+        "body_end": 0.236,
+        "audible_end": 0.563
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -4.3,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "light, rattling",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/dice-throw-1.ogg"
+      },
+      "sha256": "ecc18994d7cb871ed426ef9b61df983a8eefdba0881cd358a66ed71c3545a0bf"
+    },
+    {
+      "id": "throw-dice-2",
+      "name": "Dice thrown 2",
+      "category": "table-objects",
+      "file": "sounds/table-objects/throw-dice-2.wav",
+      "variant": {
+        "object": "dice",
+        "take": "2"
+      },
+      "description": "Dice thrown onto a table and coming to rest.",
+      "use_for": [
+        "Dice or small hard things landing and rolling",
+        "A random pick, a chance, a gamble"
+      ],
+      "avoid_for": [
+        "One clean hit"
+      ],
+      "tags": [
+        "dice",
+        "throw",
+        "roll",
+        "game",
+        "casino",
+        "random"
+      ],
+      "duration": 0.4,
+      "channels": 2,
+      "sync": {
+        "at": 0.013,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.013,
+        "peak": 0.058,
+        "body_end": 0.174,
+        "audible_end": 0.398
+      },
+      "level": {
+        "lufs": -26.3,
+        "true_peak_dbtp": -3.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "light, rattling",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/dice-throw-2.ogg"
+      },
+      "sha256": "5a95e74506ccd261f6955c25f099a227c8bd5c3daf5806386f2d34848913526a"
+    },
+    {
+      "id": "throw-dice-3",
+      "name": "Dice thrown 3",
+      "category": "table-objects",
+      "file": "sounds/table-objects/throw-dice-3.wav",
+      "variant": {
+        "object": "dice",
+        "take": "3"
+      },
+      "description": "Dice thrown onto a table and coming to rest.",
+      "use_for": [
+        "Dice or small hard things landing and rolling",
+        "A random pick, a chance, a gamble"
+      ],
+      "avoid_for": [
+        "One clean hit"
+      ],
+      "tags": [
+        "dice",
+        "throw",
+        "roll",
+        "game",
+        "casino",
+        "random"
+      ],
+      "duration": 0.575,
+      "channels": 2,
+      "sync": {
+        "at": 0.053,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.038,
+        "onset": 0.053,
+        "peak": 0.072,
+        "body_end": 0.263,
+        "audible_end": 0.549
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -8.2,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "light, rattling",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/dice-throw-3.ogg"
+      },
+      "sha256": "ab45825891325242e962283084ea3ee419bf4b87907ef7b74a1a2621cf57d6b6"
+    },
+    {
+      "id": "shake-dice-1",
+      "name": "Dice shaken 1",
+      "category": "table-objects",
+      "file": "sounds/table-objects/shake-dice-1.wav",
+      "variant": {
+        "object": "dice",
+        "take": "1"
+      },
+      "description": "Dice rattling in a hand before the throw, about a second and a half.",
+      "use_for": [
+        "The wait before a dice throw or a random result",
+        "Small hard things rattling"
+      ],
+      "avoid_for": [
+        "A single hit"
+      ],
+      "tags": [
+        "dice",
+        "shake",
+        "rattle",
+        "game",
+        "casino"
+      ],
+      "duration": 1.481,
+      "channels": 2,
+      "sync": {
+        "at": 0.072,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.072,
+        "onset": 0.197,
+        "peak": 0.891,
+        "body_end": 1.329,
+        "audible_end": 1.39
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -3.7,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Trim it to end where throw-dice begins."
+      },
+      "pairs_with": [],
+      "character": "light, rattling",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/dice-shake-1.ogg"
+      },
+      "sha256": "185dffd3acf467dc6fc2b5ec5549deac1b7e57d9ee8fa9328bee0996c5dd73ca"
+    },
+    {
+      "id": "shake-dice-2",
+      "name": "Dice shaken 2",
+      "category": "table-objects",
+      "file": "sounds/table-objects/shake-dice-2.wav",
+      "variant": {
+        "object": "dice",
+        "take": "2"
+      },
+      "description": "Dice rattling in a hand before the throw, about a second and a half.",
+      "use_for": [
+        "The wait before a dice throw or a random result",
+        "Small hard things rattling"
+      ],
+      "avoid_for": [
+        "A single hit"
+      ],
+      "tags": [
+        "dice",
+        "shake",
+        "rattle",
+        "game",
+        "casino"
+      ],
+      "duration": 1.38,
+      "channels": 2,
+      "sync": {
+        "at": 0.087,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.087,
+        "onset": 0.262,
+        "peak": 0.737,
+        "body_end": 1.203,
+        "audible_end": 1.282
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -6.8,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Trim it to end where throw-dice begins."
+      },
+      "pairs_with": [],
+      "character": "light, rattling",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/dice-shake-2.ogg"
+      },
+      "sha256": "e07b213089470a6a304beb1ac4e3a9ec21aff3748fcd3dba6192ce255a63bf23"
+    },
+    {
+      "id": "shake-dice-3",
+      "name": "Dice shaken 3",
+      "category": "table-objects",
+      "file": "sounds/table-objects/shake-dice-3.wav",
+      "variant": {
+        "object": "dice",
+        "take": "3"
+      },
+      "description": "Dice rattling in a hand before the throw, about a second and a half.",
+      "use_for": [
+        "The wait before a dice throw or a random result",
+        "Small hard things rattling"
+      ],
+      "avoid_for": [
+        "A single hit"
+      ],
+      "tags": [
+        "dice",
+        "shake",
+        "rattle",
+        "game",
+        "casino"
+      ],
+      "duration": 1.524,
+      "channels": 2,
+      "sync": {
+        "at": 0.011,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.011,
+        "onset": 0.014,
+        "peak": 1.145,
+        "body_end": 1.35,
+        "audible_end": 1.451
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -6.3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Trim it to end where throw-dice begins."
+      },
+      "pairs_with": [],
+      "character": "light, rattling",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/dice-shake-3.ogg"
+      },
+      "sha256": "aa3ff1bda850c34d94168af333032e14d2bf3801dfb957869f107e73e836897d"
+    },
+    {
+      "id": "shuffle-cards",
+      "name": "Cards shuffled",
+      "category": "table-objects",
+      "file": "sounds/table-objects/shuffle-cards.wav",
+      "variant": {
+        "object": "cards"
+      },
+      "description": "A deck of cards shuffled, about three seconds.",
+      "use_for": [
+        "Cards being shuffled",
+        "Many options mixed or sorted"
+      ],
+      "avoid_for": [
+        "One card moving"
+      ],
+      "tags": [
+        "cards",
+        "shuffle",
+        "deck",
+        "casino",
+        "game",
+        "paper"
+      ],
+      "duration": 3.063,
+      "channels": 2,
+      "sync": {
+        "at": 0,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.144,
+        "peak": 0.258,
+        "body_end": 2.932,
+        "audible_end": 3.063
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -6,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Trim it to the length of the action, with a short fade."
+      },
+      "pairs_with": [],
+      "character": "papery, fluttering",
+      "origin": "recorded",
+      "source": {
+        "name": "Kenney Casino Audio",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "license": "CC0-1.0",
+        "file": "kenney-casino/Audio/card-shuffle.ogg"
+      },
+      "sha256": "a312aaa56ae81e65ea4ba14146ed4bbb8c946ba8380ba398f21e86159ccb8007"
+    },
+    {
+      "id": "crinkle-bag-1",
+      "name": "Candy bag crinkle 1",
+      "category": "table-objects",
+      "file": "sounds/table-objects/crinkle-bag-1.wav",
+      "variant": {
+        "object": "bag",
+        "take": "1"
+      },
+      "description": "A quick crinkle of a small foil candy bag.",
+      "use_for": [
+        "A wrapper or snack bag touched or grabbed",
+        "Foil or thin plastic crumpled"
+      ],
+      "avoid_for": [
+        "Paper: use the paper sounds"
+      ],
+      "tags": [
+        "crinkle",
+        "bag",
+        "wrapper",
+        "plastic",
+        "foil",
+        "crumple"
+      ],
+      "duration": 0.368,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.003,
+        "onset": 0.014,
+        "peak": 0.023,
+        "body_end": 0.217,
+        "audible_end": 0.333
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -4.8,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crackling, thin",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Candy bag crinkle.wav\" by Voicebox",
+        "url": "https://freesound.org/s/391128/",
+        "license": "CC0-1.0",
+        "file": "freesound/391128.wav",
+        "start": 0.562,
+        "length": 0.368
+      },
+      "sha256": "57a5d8c39f001552d2268b1db21d7ac5a00af969e793525e4123392eba1cbd1d"
+    },
+    {
+      "id": "crinkle-bag-2",
+      "name": "Candy bag crinkle 2",
+      "category": "table-objects",
+      "file": "sounds/table-objects/crinkle-bag-2.wav",
+      "variant": {
+        "object": "bag",
+        "take": "2"
+      },
+      "description": "A quick crinkle of a small foil candy bag.",
+      "use_for": [
+        "A wrapper or snack bag touched or grabbed",
+        "Foil or thin plastic crumpled"
+      ],
+      "avoid_for": [
+        "Paper: use the paper sounds"
+      ],
+      "tags": [
+        "crinkle",
+        "bag",
+        "wrapper",
+        "plastic",
+        "foil",
+        "crumple"
+      ],
+      "duration": 0.528,
+      "channels": 1,
+      "sync": {
+        "at": 0.016,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.004,
+        "onset": 0.016,
+        "peak": 0.053,
+        "body_end": 0.487,
+        "audible_end": 0.515
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -3.2,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crackling, thin",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Candy bag crinkle.wav\" by Voicebox",
+        "url": "https://freesound.org/s/391128/",
+        "license": "CC0-1.0",
+        "file": "freesound/391128.wav",
+        "start": 1.092,
+        "length": 0.528
+      },
+      "sha256": "e99874140b3f5fdeb6175aa4fa80f7a97f8fdafc5f3bfeec2e3795d24b25d8be"
+    },
+    {
+      "id": "crinkle-bag-3",
+      "name": "Candy bag crinkle 3",
+      "category": "table-objects",
+      "file": "sounds/table-objects/crinkle-bag-3.wav",
+      "variant": {
+        "object": "bag",
+        "take": "3"
+      },
+      "description": "A quick crinkle of a small foil candy bag.",
+      "use_for": [
+        "A wrapper or snack bag touched or grabbed",
+        "Foil or thin plastic crumpled"
+      ],
+      "avoid_for": [
+        "Paper: use the paper sounds"
+      ],
+      "tags": [
+        "crinkle",
+        "bag",
+        "wrapper",
+        "plastic",
+        "foil",
+        "crumple"
+      ],
+      "duration": 0.505,
+      "channels": 1,
+      "sync": {
+        "at": 0.014,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.004,
+        "onset": 0.014,
+        "peak": 0.026,
+        "body_end": 0.111,
+        "audible_end": 0.449
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -4.8,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crackling, thin",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Candy bag crinkle.wav\" by Voicebox",
+        "url": "https://freesound.org/s/391128/",
+        "license": "CC0-1.0",
+        "file": "freesound/391128.wav",
+        "start": 2.442,
+        "length": 0.505
+      },
+      "sha256": "6ffaab12f04b2d2bc38788f3c9f5391f4cc0e6bddf63dc97ed272875e724542b"
+    },
+    {
+      "id": "crinkle-bag-4",
+      "name": "Candy bag crinkle 4",
+      "category": "table-objects",
+      "file": "sounds/table-objects/crinkle-bag-4.wav",
+      "variant": {
+        "object": "bag",
+        "take": "4"
+      },
+      "description": "A quick crinkle of a small foil candy bag.",
+      "use_for": [
+        "A wrapper or snack bag touched or grabbed",
+        "Foil or thin plastic crumpled"
+      ],
+      "avoid_for": [
+        "Paper: use the paper sounds"
+      ],
+      "tags": [
+        "crinkle",
+        "bag",
+        "wrapper",
+        "plastic",
+        "foil",
+        "crumple"
+      ],
+      "duration": 0.332,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.015,
+        "peak": 0.037,
+        "body_end": 0.272,
+        "audible_end": 0.291
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -7,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crackling, thin",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Candy bag crinkle.wav\" by Voicebox",
+        "url": "https://freesound.org/s/391128/",
+        "license": "CC0-1.0",
+        "file": "freesound/391128.wav",
+        "start": 3.357,
+        "length": 0.332
+      },
+      "sha256": "2c91dd2d741e32ad2b811473894991430eb3986081ed6f2703caa7aabd12a02b"
+    },
+    {
+      "id": "rustle-bag",
+      "name": "Candy bag handled",
+      "category": "table-objects",
+      "file": "sounds/table-objects/rustle-bag.wav",
+      "variant": {
+        "object": "bag"
+      },
+      "description": "A foil candy bag crinkled and handled, about four seconds.",
+      "use_for": [
+        "Opening or reaching into a bag of snacks",
+        "Unwrapping something"
+      ],
+      "avoid_for": [
+        "One quick touch: use crinkle-bag"
+      ],
+      "tags": [
+        "crinkle",
+        "rustle",
+        "bag",
+        "wrapper",
+        "plastic",
+        "foil"
+      ],
+      "duration": 4.2,
+      "channels": 1,
+      "sync": {
+        "at": 0.021,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.021,
+        "onset": 0.105,
+        "peak": 1.145,
+        "body_end": 3.628,
+        "audible_end": 4.082
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -3.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.95,
+          1.05
+        ],
+        "notes": "Trim it to the length of the action, with a short fade."
+      },
+      "pairs_with": [],
+      "character": "crackling, thin",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Candy bag crinkle.wav\" by Voicebox",
+        "url": "https://freesound.org/s/391128/",
+        "license": "CC0-1.0",
+        "file": "freesound/391128.wav",
+        "start": 0,
+        "length": 4.2
+      },
+      "sha256": "26eb0626b48e47c9aabdf78cc17cf03fe3660b66db1631dabccd5c61ac3d0a56"
     }
   ]
 }

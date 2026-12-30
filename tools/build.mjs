@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Build the library: convert the recordings in sources/ to the kit's standard, measure them, and merge them
-// with SFX Kit's data into skills/sfx/sounds.json and skills/sfx/catalogue.md.
-// node tools/build.mjs   (run from anywhere; converts new recordings into sounds/<category>/, keeps released ones, rewrites sounds.json and catalogue.md)
+// with SFX Kit's data into skills/sfx/sounds.json, skills/sfx/catalogue.md and skills/sfx/prints.json.
+// node tools/build.mjs   (run from anywhere; converts new recordings into sounds/<category>/, keeps released ones, rewrites the three)
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mono, pack, print } from '../skills/sfx/scripts/ear.mjs';
 import { decode, measure } from './measure.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,9 +31,10 @@ const glob = (pattern) => {
 };
 
 // Convert one source to a 48 kHz, 24-bit WAV at the group's level, under the kit's true-peak ceiling.
-function convert(src, out, target) {
+// A cut fades in and out (seconds); a group's own fade keeps a hit's attack.
+function convert(src, out, target, [fadeIn, fadeOut] = [0.05, 0.15]) {
   const input = [...(src.start != null ? ['-ss', `${src.start}`, '-t', `${src.length}`] : []), '-i', path.join(ROOT, 'sources', src.file)];
-  const fades = src.start != null ? `,afade=t=in:d=0.05,afade=t=out:st=${src.length - 0.15}:d=0.15` : '';
+  const fades = src.start != null ? `,afade=t=in:d=${fadeIn},afade=t=out:st=${src.length - fadeOut}:d=${fadeOut}` : '';
   const tmp = `${out}.tmp.wav`;
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...input, '-af', `aresample=48000${fades}`, '-c:a', 'pcm_f32le', tmp]);
   const { ch } = decode(tmp);
@@ -57,10 +59,10 @@ const recordedCategories = rec.categories.map((c) => ({ ...c, folder: `sounds/${
 
 for (const g of rec.groups) {
   const srcs = g.cuts ?? (Array.isArray(g.files) ? g.files.map((file) => ({ file })) : glob(g.files));
-  const source = rec.sources[srcs[0].file.split('/')[0]];
   const meets = g.sync ?? 'instant';
   mkdirSync(path.join(ROOT, 'sounds', g.category), { recursive: true });
   srcs.forEach((src, i) => {
+    const from = rec.sources[src.file.split('/')[0]], source = { ...from, ...from.files?.[path.basename(src.file)] };
     const old = released.get(srcKey(src));
     let id = old?.id, file = old?.file;
     if (old) {
@@ -71,7 +73,7 @@ for (const g of rec.groups) {
       for (let n = i + 2; taken.has(id); n++) id = `${g.id}-${n}`;
       taken.add(id);
       file = `sounds/${g.category}/${id}.wav`;
-      convert(src, path.join(ROOT, file), g.target_lufs);
+      convert(src, path.join(ROOT, file), g.target_lufs, g.fade);
     }
     const m = measure(path.join(ROOT, file));
     if (old && m.sha256 !== old.sha256) throw Error(`${id}: ${file} differs from its released sha256; restore it from git`);
@@ -116,7 +118,7 @@ const data = {
   description: `${all.length} sound effects for videos, animations and interfaces, with the data to choose, place and mix each one: SFX Kit's ${kit.sounds.length} synthesized sounds and ${sounds.length} recordings, on one loudness scale.`,
   homepage: 'https://github.com/levyxdev/sfx',
   license: 'CC0-1.0',
-  credit: 'Not required. Sources: SFX Kit by Wyzowl, Kenney, BigSoundBank, Wikimedia Commons.',
+  credit: 'Not required. Sources: SFX Kit by Wyzowl, Kenney, BigSoundBank, Freesound, unicae_games, Wikimedia Commons.',
   origins: {
     synthesized: 'Synthesized by code (SFX Kit): clean and consistent, every sound listened to by its makers.',
     recorded: 'Recorded from real things: natural texture. Descriptions come from the source files\' names, not from listening.',
@@ -128,7 +130,7 @@ const data = {
   categories,
   sounds: all,
 };
-data.how_to_use = { ...kit.how_to_use, find: 'Read catalogue.md, one line per sound. A sound\'s use_for, avoid_for and tags say what it suits; its variant how it differs from its siblings; fits_seconds the length of moment it fits; origin whether it was synthesized, recorded or designed.' };
+data.how_to_use = { ...kit.how_to_use, levels: kit.how_to_use.levels.replace("whose avoid_for starts", 'with an avoid_for entry that starts'), find: 'Read catalogue.md, one line per sound. A sound\'s use_for, avoid_for and tags say what it suits; its variant how it differs from its siblings; fits_seconds the length of moment it fits; origin whether it was synthesized, recorded or designed.' };
 writeFileSync(path.join(SKILL, 'sounds.json'), `${JSON.stringify(data, null, 2)}\n`);
 
 // The catalogue: one line per sound, by category.
@@ -146,4 +148,9 @@ for (const c of categories) {
   lines.push('');
 }
 writeFileSync(path.join(SKILL, 'catalogue.md'), lines.join('\n'));
+// Each sound's print, for inspect.mjs to say what a sound is like. Files never change, so a print is kept once made;
+// after a change to print() in ear.mjs, delete prints.json first.
+const PRINTS = path.join(SKILL, 'prints.json'), made = existsSync(PRINTS) ? JSON.parse(readFileSync(PRINTS, 'utf8')) : {};
+const prints = Object.fromEntries(all.map((s) => [s.id, made[s.id] ?? pack(print(mono(decode(path.join(ROOT, s.file)).ch)))]));
+writeFileSync(PRINTS, `${JSON.stringify(prints, null, 0).replaceAll(',', ',\n')}\n`);
 console.log(`${all.length} sounds (${sounds.length} recorded) in ${categories.length} categories`);

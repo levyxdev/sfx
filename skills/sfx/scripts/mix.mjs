@@ -1,21 +1,17 @@
 #!/usr/bin/env node
 // Mix sound effects from one cue list onto music and/or a voiceover, then report what you cannot hear for yourself.
 // node mix.mjs <cues.json> <out.m4a|out.wav> [--music file] [--voice file] [--from s] [--to s] [--sfx-gain dB] [--music-gain dB] [--voice-gain dB]
-//   cues.json: [{t, sound, gain?, rate?, length?}] or {duration, cues: [...]}; t is the moment on the timeline, in seconds.
-//   sound: an id from sounds.json, a pattern like "hit-punch-heavy-*", or a list of ids; patterns and lists take turns.
+//   cues.json: [{t, sound, gain?, rate?, length?, sync?}] or {duration, cues: [...]}; t is the moment on the timeline, in seconds.
+//   sound: an id from sounds.json, a pattern like "hit-punch-heavy-*", the path of your own audio file (from the cue
+//   list's folder), or a list of ids and paths; patterns and lists take turns. For a file, sync? is the second of it that meets t.
 // Writes <out> and <out>.report.json and prints one line per cue.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { decode, loudest, onSmallSpeaker, sounds, timing, wav } from './audio.mjs';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const DATA = JSON.parse(readFileSync(path.join(HERE, '../sounds.json'), 'utf8'));
-const BY_ID = new Map(DATA.sounds.map((s) => [s.id, s]));
-const RAW = 'https://raw.githubusercontent.com/levyxdev/sfx/main/';
-const CACHE = path.join(process.env.XDG_CACHE_HOME ?? path.join(os.homedir(), '.cache'), 'sfx');
+const BY_ID = sounds();
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(name); if (i < 0) return def; const v = args[i + 1]; args.splice(i, 2); return v; };
@@ -23,22 +19,15 @@ const music = opt('--music'), voice = opt('--voice');
 const from = +opt('--from', 0), sfxGain = +opt('--sfx-gain', 0), musicGain = +opt('--music-gain', -2), voiceGain = +opt('--voice-gain', 0);
 let to = +opt('--to', NaN);
 const [cueFile, out] = args;
-if (!out) { console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 6).join('\n')); process.exit(1); }
+if (!out) { console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 7).join('\n')); process.exit(1); }
 
-// A sound's WAV: a clone of the repo (SFX_HOME, or the repo this script sits in), else the cache, else GitHub.
-async function wav(s) {
-  for (const root of [process.env.SFX_HOME, path.join(HERE, '../../..')]) if (root && existsSync(path.join(root, s.file))) return path.join(root, s.file);
-  const cached = path.join(CACHE, `${s.sha256}.wav`);
-  if (existsSync(cached)) return cached;
-  const r = await fetch(RAW + s.file);
-  if (!r.ok) throw Error(`${s.id}: ${r.status} from ${RAW + s.file}`);
-  const buf = Buffer.from(await r.arrayBuffer());
-  if (createHash('sha256').update(buf).digest('hex') !== s.sha256) throw Error(`${s.id}: the file on GitHub has changed; update the skill (its sounds.json is older)`);
-  mkdirSync(CACHE, { recursive: true });
-  writeFileSync(`${cached}.part`, buf);
-  renameSync(`${cached}.part`, cached);
-  return cached;
-}
+// A file of your own as a sound: the loudest moment of what plays (or the cue's "sync", in seconds into the file) meets
+// the moment. seconds: how much of the file a cue's length keeps, and fade the end of that which fades out.
+const own = {};
+const ownSound = (file, seconds, fade) => own[`${file}|${seconds}|${fade}`] ??= (() => {
+  const { ch, n } = decode(file, seconds ? { input: ['-t', `${seconds}`], filter: `afade=t=out:st=${Math.max(0, seconds - fade)}:d=${fade}` } : {}), t = timing(ch, n);
+  return { id: file, path: file, sync: { at: t.peak, meets: 'instant' }, timing: t, adapt: { rate: [0.5, 2] }, under_voiceover_db: -3, avoid_for: [] };
+})();
 
 let cues = JSON.parse(readFileSync(cueFile, 'utf8'));
 if (!Array.isArray(cues)) { if (Number.isNaN(to) && cues.duration) to = cues.duration; cues = cues.cues; }
@@ -48,9 +37,10 @@ const len = to - from;
 
 // Resolve each cue to a sound; patterns and lists take turns through their matches.
 const turn = {}, missing = [];
+const fileOf = (name) => { const f = path.resolve(path.dirname(cueFile), name); return /\.\w+$/.test(name) && existsSync(f) ? f : null; };
 const matches = (spec) => {
-  if (Array.isArray(spec)) return spec.filter((id) => BY_ID.has(id));
-  if (!spec.includes('*')) return BY_ID.has(spec) ? [spec] : [];
+  if (Array.isArray(spec)) return spec.flatMap((id) => (BY_ID.has(id) ? [id] : fileOf(id) ?? []));
+  if (!spec.includes('*')) return BY_ID.has(spec) ? [spec] : [fileOf(spec)].filter(Boolean);
   const re = new RegExp(`^${spec.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`);
   return [...BY_ID.keys()].filter((id) => re.test(id)).sort();
 };
@@ -59,11 +49,15 @@ for (const c of [...cues].sort((a, b) => a.t - b.t)) {
   if (c.t < from || c.t >= to) continue;
   const ids = matches(c.sound), key = JSON.stringify(c.sound);
   if (!ids.length) { missing.push({ t: c.t, sound: c.sound }); continue; }
-  const s = BY_ID.get(ids[(turn[key] = (turn[key] ?? -1) + 1) % ids.length]);
+  const id = ids[(turn[key] = (turn[key] ?? -1) + 1) % ids.length];
   const rate = c.rate ?? 1;
+  let s = BY_ID.get(id) ?? ownSound(id, ...(c.length && c.sync == null ? [c.length * rate, 0.15 * rate] : []));
+  if (s.path && c.sync != null) s = { ...s, sync: { ...s.sync, at: c.sync } };
   const t = c.t - from, start = t - s.sync.at / rate;
   const trimIn = Math.max(0, -start) * rate; // seconds cut off the file's start when it would begin before 0
   const warn = [];
+  if (Array.isArray(c.sound)) for (const name of c.sound) if (!matches([name]).length) warn.push(`left out ${JSON.stringify(name)}: no sound or file by that name`);
+  if (c.length && s.sync.at > trimIn + c.length * rate) warn.push(`its length ends it ${((s.sync.at - trimIn) / rate - c.length).toFixed(2)} s before its moment`);
   if (rate < s.adapt.rate[0] || rate > s.adapt.rate[1]) warn.push(`rate ${rate} outside ${s.adapt.rate.join('–')}`);
   const sets = new Set(ids.map((id) => id.replace(/-\d+$/, '')));
   if (typeof c.sound === 'string' && sets.size > 1) warn.push(`${c.sound} takes turns through ${sets.size} sets (${[...sets].join(', ')}): name one`);
@@ -94,13 +88,13 @@ for (const c of plan) {
   c.underVoice = speech.some(([a, b]) => a < body[1] && b > body[0]);
   if (c.underVoice) {
     c.gain += c.s.under_voiceover_db;
-    if (/^On top of speech/.test(c.s.avoid_for[0] ?? '')) c.warn.push('competes with the voice even lowered');
+    if (c.s.avoid_for.some((a) => /^On top of speech/.test(a))) c.warn.push('competes with the voice even lowered');
   }
 }
 
 const shape = (c) => {
   const f = [];
-  if (c.rate !== 1) f.push(`asetrate=48000*${c.rate}`, 'aresample=48000');
+  if (c.rate !== 1) f.push('aresample=48000', `asetrate=48000*${c.rate}`, 'aresample=48000');
   f.push(`volume=${c.gain}dB`);
   if (c.trimIn) f.push('afade=t=in:d=0.02');
   if (c.length) f.push(`afade=t=out:st=${Math.max(0, c.length - 0.15)}:d=0.15`);
@@ -109,7 +103,7 @@ const shape = (c) => {
 const fileArgs = (c) => [...(c.trimIn ? ['-ss', `${c.trimIn}`] : []), ...(c.length ? ['-t', `${c.length * c.rate}`] : []), '-i', c.path];
 const ff = (a) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-y', ...a], { encoding: 'utf8' }); if (r.status) throw Error(r.stderr); return r.stderr; };
 const fmt = 'aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo';
-for (const c of plan) c.path = await wav(c.s);
+for (const c of plan) c.path = c.s.path ?? await wav(c.s);
 
 // The bed (music and voice) on its own, to measure each cue against.
 const bedIn = [], bedChains = [];
@@ -135,8 +129,14 @@ const codec = out.endsWith('.wav') ? ['-c:a', 'pcm_s24le'] : ['-c:a', 'aac', '-b
 ff([...inputs, '-filter_complex', chains.join(';'), '-map', '[o]', ...codec, out]);
 
 // Report: each cue's peak against the mean of the bed in the 0.4 s from its moment, then the whole mix.
+const levels = {};
 const num = (s, re) => +(s.match(re)?.[1] ?? NaN);
 for (const c of plan) {
+  // How loud it plays, and on a phone or laptop speaker: to level cues of the same weight with each other.
+  // Measured as the cue plays: cut, sped up and faded.
+  const l = (levels[[c.path, ...fileArgs(c), shape(c)].join('|')] ??= (() => { const { ch, n } = decode(c.path, { input: fileArgs(c).slice(0, -2), filter: shape(c) }); return [loudest(ch, n), onSmallSpeaker(ch, n)]; })());
+  [c.loud, c.small] = l.map((v) => +v.toFixed(1));
+  if (l[0] - l[1] > 10) c.warn.push('mostly bass: faint on a phone or laptop');
   c.peak = num(ff([...fileArgs(c), '-af', `${shape(c)},volumedetect`, '-f', 'null', '-']), /max_volume: (-?[\d.]+) dB/);
   if (!bed) continue;
   c.bed = num(ff(['-ss', `${c.t}`, '-t', '0.4', '-i', bed, '-af', 'volumedetect', '-f', 'null', '-']), /mean_volume: (-?[\d.]+) dB/);
@@ -156,6 +156,6 @@ const report = {
   missing,
 };
 writeFileSync(`${out}.report.json`, JSON.stringify(report, null, 2));
-for (const c of plan) console.log(`${c.t.toFixed(2).padStart(7)}  ${c.sound.padEnd(28)} start ${c.start.toFixed(3)}  ${c.margin != null ? `margin ${String(c.margin).padStart(5)} dB` : `peak ${c.peak} dB`}${c.underVoice ? '  under voice' : ''}  ${c.warn.join('; ')}`);
+for (const c of plan) console.log(`${c.t.toFixed(2).padStart(7)}  ${(c.s.path ? path.basename(c.sound) : c.sound).padEnd(28)} start ${c.start.toFixed(3)}  ${c.margin != null ? `margin ${String(c.margin).padStart(5)} dB` : `peak ${c.peak} dB`}  loud ${c.loud.toFixed(1)}  small ${c.small.toFixed(1)}${c.underVoice ? '  under voice' : ''}  ${c.warn.join('; ')}`);
 for (const c of missing) console.log(`${c.t.toFixed(2).padStart(7)}  MISSING: no sound matches ${JSON.stringify(c.sound)}`);
 console.log(`mix ${len.toFixed(2)} s  loudness ${report.loudness} LUFS  true peak ${report.truePeak} dBFS${report.truePeak > -1 ? '  (over -1: lower the loudest cues or the music)' : ''}`);

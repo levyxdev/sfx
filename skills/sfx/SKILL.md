@@ -1,11 +1,11 @@
 ---
 name: sfx
-description: Sound effects for videos and animations from a CC0 library of 558 sounds (synthesized, recorded and game-UI), each with the data to choose it, place it on the frame and mix it onto music or a voiceover, with a report to check the mix without hearing it. Use when adding sound effects, foley or UI sounds to a video, animation or demo.
+description: Sound effects for videos and animations from a CC0 library of 650 sounds (synthesized, recorded and game-UI), each with the data to choose it, place it on the frame and mix it onto music or a voiceover, with a report to check the mix without hearing it, and tools to make a sound the library lacks. Use when adding sound effects, foley or UI sounds to a video, animation, game or demo, or when making or improving a sound effect.
 ---
 
 # sfx
 
-A library of sound effects that are free for any use ([CC0](https://github.com/levyxdev/sfx/blob/main/LICENSE)): SFX Kit's 320 code-synthesized sounds and 238 recordings, all as 48 kHz WAVs on one loudness scale. `sounds.json` has every sound's data; the WAVs live in the [repo](https://github.com/levyxdev/sfx), and `scripts/mix.mjs` fetches the ones a mix uses.
+A library of sound effects that are free for any use ([CC0](https://github.com/levyxdev/sfx/blob/main/LICENSE)): SFX Kit's 320 code-synthesized sounds and 330 recordings, all as 48 kHz WAVs on one loudness scale. `sounds.json` has every sound's data; the WAVs live in the [repo](https://github.com/levyxdev/sfx), and `scripts/mix.mjs` fetches the ones a mix uses.
 
 ## 1. Choose
 
@@ -14,6 +14,8 @@ Start from the picture: list every moment that should make a sound, with its tim
 - [moments.md](moments.md) maps common on-screen moments to sounds.
 - [catalogue.md](catalogue.md) has every sound in one line: grep it for a word, or read a category whole.
 - A sound's `origin` sets its character. **synthesized** (SFX Kit) is clean and consistent; **recorded** has natural texture; **designed** (Kenney's game UI) is playful and game-like. Keep one character through a video, and mix origins only on purpose.
+
+When nothing fits, change one that is close or make your own: [making.md](making.md).
 
 A moment repeats (a list, footsteps, several pops): name it with a pattern such as `footstep-wood-*` or a list of ids, and the takes rotate so the repeats don't sound mechanical. For a sound that should stay monotonous on purpose (an alarm), name one id.
 
@@ -42,6 +44,7 @@ Write the cue list, `cues.json`:
 - `gain` is dB on top of the sound's own level; `rate` speeds it up or slows it down, pitch with it, within its `adapt.rate`; `length` trims it to that many seconds on the timeline, with a fade.
 - A sound that runs with an action (`fits_seconds` in its data) fits a moment exactly at `rate = span_seconds ÷ the moment's length`. [fitting.md](fitting.md) covers rates, trims, loops, layering and tuning.
 - Keep cues of the same kind (two hits, two whooshes) at least 0.15 s apart; closer, they blur into one. Sounds layered on one moment (a boom on a riser's end, a shimmer on a whoosh's sync point) share its `t`; a whoosh into a hit overlaps on purpose.
+- `sound` can also be the path of your own audio file, relative to the cue list; its loudest moment (of the part `length` keeps) meets `t`, or the second you give as `sync`.
 - When the video's picture is code, keep its cue list beside the animation's timeline, from the same constants, so a change to one moves both.
 
 ## 3. Mix
@@ -69,9 +72,13 @@ You can't hear the mix, so judge it by the report. Each cue line has its **margi
 - `they blur into one`: two cues of the same kind under 0.15 s apart; move one of the two, or drop it. Layers on one moment share a `t` and aren't flagged.
 - `nothing under it`: the music is shorter than the video; extend the music first.
 - `MISSING`: no sound matches that id or pattern; fix the name from the catalogue.
+- `left out "x"`: that entry of a list matches no sound or file; the rest still take turns. Fix the name or path.
+- `its length ends it N s before its moment`: the trim cuts the sound off before its sync point; use a longer `length`, or another sound.
 - `takes turns through N sets`: the pattern matches more than one weight or intensity; name one, such as `hit-wood-medium-*`.
+- `loud` and `small`: the cue's loudest 150 ms in LUFS, as it plays (cut, sped up, with its gain), and the same on a phone or laptop speaker. Moments of the same weight should sit within a few dB of each other in `small` too; even them out with `gain`.
+- `mostly bass`: on a phone or laptop it nearly disappears. Raising it only booms elsewhere: layer something brighter on it, or choose another sound.
 - The whole mix: loudness between −14 and −16 LUFS, true peak under −1 dBFS.
 
 The thresholds were set by ear on music-led short videos (a clear mix sat at 10–15 dB). A report that passes means the numbers are right; give the person the file to listen to, and leave the judgment of how it sounds to them.
 
-When nothing in the library fits a moment, find a CC0 or public-domain recording and add it to the library (the repo's `AGENTS.md`), so every video after this one has it too.
+A CC0 or public-domain recording that filled a gap is worth adding to the library (the repo's `AGENTS.md`), so every project after this one has it too.

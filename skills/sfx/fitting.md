@@ -35,7 +35,7 @@ Gains here are relative to each file as it is (0 dB).
 - **Under speech.** `under_voiceover_db` (−1 to −8 dB) is how far a sound comes down, wherever its body
   (`timing.onset` to `timing.body_end`) overlaps speech, for the voice to stay clear over it. It's larger for sounds
   that compete more with a voice.
-- **Sounds that cover a voice.** A sound whose `avoid_for` starts "On top of speech" masks or competes with a voice
+- **Sounds that cover a voice.** A sound with an `avoid_for` entry that starts "On top of speech" masks or competes with a voice
   even when it's lowered: the bass-heavy sounds, stings, rings, the alarm, busy celebrations and noisy glitches.
 
 ## Layering

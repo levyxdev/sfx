@@ -464,7 +464,7 @@ Every sound, one line each: its id, length, sync point (start it at the moment i
 
 ## Footsteps
 
-<a id="footsteps"></a>Recorded single footsteps on five surfaces: a character walking, running or stepping onto something. 25 sounds, recorded.
+<a id="footsteps"></a>Recorded single footsteps on six surfaces: a character walking, running or stepping onto something. 31 sounds, recorded.
 
 - `footstep-carpet-1` 0.17 s, sync 0.000 s (meets the moment it happens): A soft, muffled step on carpet. For: indoor walking.
 - `footstep-carpet-2` 0.14 s, sync 0.000 s (meets the moment it happens): A soft, muffled step on carpet. For: indoor walking.
@@ -491,6 +491,12 @@ Every sound, one line each: its id, length, sync point (start it at the moment i
 - `footstep-wood-3` 0.25 s, sync 0.000 s (meets the moment it happens): A hollow step on a wooden floor. For: walking on floorboards, decks or stages.
 - `footstep-wood-4` 0.25 s, sync 0.000 s (meets the moment it happens): A hollow step on a wooden floor. For: walking on floorboards, decks or stages.
 - `footstep-wood-5` 0.24 s, sync 0.000 s (meets the moment it happens): A hollow step on a wooden floor. For: walking on floorboards, decks or stages.
+- `footstep-mud-1` 0.41 s, sync 0.014 s (meets the moment it happens): A wet, sucking step in mud. For: walking through mud, marsh or wet ground.
+- `footstep-mud-2` 0.39 s, sync 0.015 s (meets the moment it happens): A wet, sucking step in mud. For: walking through mud, marsh or wet ground.
+- `footstep-mud-3` 0.29 s, sync 0.015 s (meets the moment it happens): A wet, sucking step in mud. For: walking through mud, marsh or wet ground.
+- `footstep-mud-4` 0.52 s, sync 0.013 s (meets the moment it happens): A wet, sucking step in mud. For: walking through mud, marsh or wet ground.
+- `footstep-mud-5` 0.36 s, sync 0.014 s (meets the moment it happens): A wet, sucking step in mud. For: walking through mud, marsh or wet ground.
+- `footstep-mud-6` 0.48 s, sync 0.014 s (meets the moment it happens): A wet, sucking step in mud. For: walking through mud, marsh or wet ground.
 
 ## Material hits
 
@@ -729,3 +735,109 @@ Every sound, one line each: its id, length, sync point (start it at the moment i
 
 - `lion-roar-1` 2.05 s, sync 0.060 s (meets the moment it happens): A real lion roaring, about two seconds. For: a lion appearing or stopping.
 - `lion-roar-2` 1.75 s, sync 0.025 s (meets the moment it happens): A real lion roaring, about two seconds. For: a lion appearing or stopping.
+
+## Crunches and snaps
+
+<a id="crunches-and-snaps"></a>Recorded brittle and crisp things crushed, bitten, cracked, snapped or cut: potato chips, nuts, ice, fresh vegetables, an apple. 39 sounds, recorded.
+
+- `crunch-chips-1` 0.33 s, sync 0.013 s (meets the moment it happens): One short, dry crunch of potato chips being crushed. For: something brittle crushed or crumpled.
+- `crunch-chips-2` 0.31 s, sync 0.017 s (meets the moment it happens): One short, dry crunch of potato chips being crushed. For: something brittle crushed or crumpled.
+- `crunch-chips-3` 0.14 s, sync 0.000 s (meets the moment it happens): One short, dry crunch of potato chips being crushed. For: something brittle crushed or crumpled.
+- `crush-chips` 2.10 s, sync 0.000 s (meets the moment it happens): A handful of potato chips crushed in several crunches, with crumbs settling after. For: something brittle crushed all the way.
+- `bite-chips-1` 0.28 s, sync 0.015 s (meets the moment it happens): A loud, close crunch: a mouth biting potato chips. For: eating something crisp.
+- `bite-chips-2` 0.51 s, sync 0.029 s (meets the moment it happens): A loud, close crunch: a mouth biting potato chips. For: eating something crisp.
+- `bite-chips-3` 0.35 s, sync 0.036 s (meets the moment it happens): A loud, close crunch: a mouth biting potato chips. For: eating something crisp.
+- `bite-chips-4` 0.58 s, sync 0.042 s (meets the moment it happens): A loud, close crunch: a mouth biting potato chips. For: eating something crisp.
+- `bite-chips-5` 0.61 s, sync 0.121 s (meets the moment it happens): A loud, close crunch: a mouth biting potato chips. For: eating something crisp.
+- `chew-chips` 3.10 s, sync 0.029 s (meets the start of the action): Someone chewing potato chips, about three seconds, starting on a loud bite. For: a character eating.
+- `crack-hazelnut-1` 0.20 s, sync 0.017 s (meets the moment it happens): A small, sharp crack: a hazelnut shell giving way. For: a small, hard shell or case cracking.
+- `crack-hazelnut-2` 0.27 s, sync 0.014 s (meets the moment it happens): A small, sharp crack: a hazelnut shell giving way. For: a small, hard shell or case cracking.
+- `crack-hazelnut-3` 0.17 s, sync 0.013 s (meets the moment it happens): A small, sharp crack: a hazelnut shell giving way. For: a small, hard shell or case cracking.
+- `crack-hazelnut-4` 0.18 s, sync 0.014 s (meets the moment it happens): A small, sharp crack: a hazelnut shell giving way. For: a small, hard shell or case cracking.
+- `crack-nutcracker-1` 0.36 s, sync 0.039 s (meets the moment it happens): A nut cracked in a nutcracker: a hard, woody crack. For: a hard shell, twig or small wooden thing breaking.
+- `crack-nutcracker-2` 0.18 s, sync 0.014 s (meets the moment it happens): A nut cracked in a nutcracker: a hard, woody crack. For: a hard shell, twig or small wooden thing breaking.
+- `crack-nutcracker-3` 0.30 s, sync 0.017 s (meets the moment it happens): A nut cracked in a nutcracker: a hard, woody crack. For: a hard shell, twig or small wooden thing breaking.
+- `crack-nutcracker-4` 0.20 s, sync 0.019 s (meets the moment it happens): A nut cracked in a nutcracker: a hard, woody crack. For: a hard shell, twig or small wooden thing breaking.
+- `crack-nutcracker-5` 0.18 s, sync 0.019 s (meets the moment it happens): A nut cracked in a nutcracker: a hard, woody crack. For: a hard shell, twig or small wooden thing breaking.
+- `crack-nutcracker-6` 0.16 s, sync 0.017 s (meets the moment it happens): A nut cracked in a nutcracker: a hard, woody crack. For: a hard shell, twig or small wooden thing breaking.
+- `crack-ice-1` 1.20 s, sync 0.023 s (meets the moment it happens): A block of ice crushed: a quick run of hard, glassy cracks. For: ice breaking or something frozen shattering.
+- `crack-ice-2` 1.05 s, sync 0.018 s (meets the moment it happens): A block of ice crushed: a quick run of hard, glassy cracks. For: ice breaking or something frozen shattering.
+- `crack-ice-3` 0.75 s, sync 0.022 s (meets the moment it happens): A block of ice crushed: a quick run of hard, glassy cracks. For: ice breaking or something frozen shattering.
+- `snap-celery-1` 0.14 s, sync 0.015 s (meets the moment it happens): A stick of celery bent until it snaps: one dry, fibrous crack. For: vegetables snapped or broken.
+- `snap-celery-2` 0.14 s, sync 0.014 s (meets the moment it happens): A stick of celery bent until it snaps: one dry, fibrous crack. For: vegetables snapped or broken.
+- `snap-celery-3` 0.19 s, sync 0.018 s (meets the moment it happens): A stick of celery bent until it snaps: one dry, fibrous crack. For: vegetables snapped or broken.
+- `snap-celery-4` 0.45 s, sync 0.015 s (meets the moment it happens): A stick of celery bent until it snaps: one dry, fibrous crack. For: vegetables snapped or broken.
+- `snap-celery-5` 0.17 s, sync 0.014 s (meets the moment it happens): A stick of celery bent until it snaps: one dry, fibrous crack. For: vegetables snapped or broken.
+- `snap-celery-6` 0.14 s, sync 0.015 s (meets the moment it happens): A stick of celery bent until it snaps: one dry, fibrous crack. For: vegetables snapped or broken.
+- `snap-celery-7` 0.27 s, sync 0.013 s (meets the moment it happens): A stick of celery bent until it snaps: one dry, fibrous crack. For: vegetables snapped or broken.
+- `snap-celery-8` 0.19 s, sync 0.015 s (meets the moment it happens): A stick of celery bent until it snaps: one dry, fibrous crack. For: vegetables snapped or broken.
+- `crush-pepper-1` 0.21 s, sync 0.020 s (meets the moment it happens): A bell pepper crushed in a hand: a crisp, juicy crunch. For: fruit and vegetables squeezed or broken.
+- `crush-pepper-2` 0.21 s, sync 0.018 s (meets the moment it happens): A bell pepper crushed in a hand: a crisp, juicy crunch. For: fruit and vegetables squeezed or broken.
+- `crush-pepper-3` 0.19 s, sync 0.015 s (meets the moment it happens): A bell pepper crushed in a hand: a crisp, juicy crunch. For: fruit and vegetables squeezed or broken.
+- `crush-pepper-4` 0.24 s, sync 0.020 s (meets the moment it happens): A bell pepper crushed in a hand: a crisp, juicy crunch. For: fruit and vegetables squeezed or broken.
+- `crush-pepper-5` 0.21 s, sync 0.019 s (meets the moment it happens): A bell pepper crushed in a hand: a crisp, juicy crunch. For: fruit and vegetables squeezed or broken.
+- `crush-pepper-6` 0.47 s, sync 0.020 s (meets the moment it happens): A bell pepper crushed in a hand: a crisp, juicy crunch. For: fruit and vegetables squeezed or broken.
+- `chop-carrot` 0.45 s, sync 0.033 s (meets the moment it happens): A raw carrot cut through with a knife, onto the board. For: chopping vegetables.
+- `bite-apple` 0.38 s, sync 0.015 s (meets the moment it happens): A crisp bite into a green apple, close to the microphone. For: biting fruit.
+
+## Glass breaking
+
+<a id="glass-breaking"></a>Recorded glass and mirrors shattering, and broken glass poured out. 10 sounds, recorded.
+
+- `shatter-glass-1` 1.30 s, sync 0.000 s (meets the moment it happens): Glass breaking hard, with the pieces scattering. For: a glass, a window or a screen breaking.
+- `shatter-glass-2` 1.60 s, sync 0.020 s (meets the moment it happens): Glass breaking hard, with the pieces scattering. For: a glass, a window or a screen breaking.
+- `shatter-bottle` 1.60 s, sync 0.019 s (meets the moment it happens): A glass bottle smashed, with the pieces falling after. For: a bottle or jar dropped or thrown.
+- `shatter-mirror` 1.50 s, sync 0.017 s (meets the moment it happens): A mirror smashed: a loud crash, then pieces falling. For: a mirror or a large pane breaking.
+- `shatter-thick-mirror` 1.40 s, sync 0.016 s (meets the moment it happens): A thick mirror on a wooden frame hit and collapsing: a dull blow, then glass coming down. For: something heavy going through glass.
+- `shatter-ornament-1` 0.90 s, sync 0.015 s (meets the moment it happens): A glass Christmas ball dropped and breaking: a thin, light smash. For: thin, delicate glass breaking.
+- `shatter-ornament-2` 0.90 s, sync 0.014 s (meets the moment it happens): A glass Christmas ball dropped and breaking: a thin, light smash. For: thin, delicate glass breaking.
+- `shatter-flute` 1.10 s, sync 0.019 s (meets the moment it happens): A champagne glass falling and bursting on a hard floor. For: a wine glass or champagne glass dropped.
+- `pour-glass-shards-1` 1.90 s, sync 0.017 s (meets the start of the action): Pieces of broken glass tipped out: a sliding, tinkling rush. For: clearing up broken glass.
+- `pour-glass-shards-2` 1.15 s, sync 0.037 s (meets the start of the action): Pieces of broken glass tipped out: a sliding, tinkling rush. For: clearing up broken glass.
+
+## Wet and soft
+
+<a id="wet-and-soft"></a>Recorded splats, squelches and foam squeezed in a hand. 11 sounds, recorded.
+
+- `splat-1` 0.78 s, sync 0.000 s (meets the moment it happens): Something wet hitting a surface and bursting. For: food, slime or paint thrown and landing.
+- `splat-2` 0.81 s, sync 0.000 s (meets the moment it happens): Something wet hitting a surface and bursting. For: food, slime or paint thrown and landing.
+- `squelch-wet-tissue-1` 0.56 s, sync 0.000 s (meets the moment it happens): Soaked tissue squeezed in a bucket: a short, squeaky squelch. For: something slimy or soaked squeezed.
+- `squelch-wet-tissue-2` 0.79 s, sync 0.015 s (meets the moment it happens): Soaked tissue squeezed in a bucket: a short, squeaky squelch. For: something slimy or soaked squeezed.
+- `squelch-wet-tissue-3` 0.44 s, sync 0.018 s (meets the moment it happens): Soaked tissue squeezed in a bucket: a short, squeaky squelch. For: something slimy or soaked squeezed.
+- `squelch-wet-tissue-4` 0.52 s, sync 0.005 s (meets the moment it happens): Soaked tissue squeezed in a bucket: a short, squeaky squelch. For: something slimy or soaked squeezed.
+- `wring-wet-tissue` 2.40 s, sync 0.000 s (meets the start of the action): Soaked tissue squeezed and wrung out over a bucket, about two seconds. For: a cloth or sponge wrung out.
+- `squish-sponge-1` 0.39 s, sync 0.019 s (meets the moment it happens): A foam sponge crushed in a hand: a soft, airy crackle. For: foam, bread or a cushion pressed.
+- `squish-sponge-2` 0.38 s, sync 0.014 s (meets the moment it happens): A foam sponge crushed in a hand: a soft, airy crackle. For: foam, bread or a cushion pressed.
+- `squish-sponge-3` 0.46 s, sync 0.016 s (meets the moment it happens): A foam sponge crushed in a hand: a soft, airy crackle. For: foam, bread or a cushion pressed.
+- `squish-sponge-4` 0.41 s, sync 0.017 s (meets the moment it happens): A foam sponge crushed in a hand: a soft, airy crackle. For: foam, bread or a cushion pressed.
+
+## Table objects
+
+<a id="table-objects"></a>Recorded small things handled at a desk or table: keys, chips, dice, cards, a candy bag. 26 sounds, recorded.
+
+- `keypress-1` 0.25 s, sync 0.033 s (meets the moment it happens): One key pressed and let go on a real keyboard. For: typing, one cue for each character on screen.
+- `keypress-2` 0.25 s, sync 0.009 s (meets the moment it happens): One key pressed and let go on a real keyboard. For: typing, one cue for each character on screen.
+- `keypress-3` 0.25 s, sync 0.006 s (meets the moment it happens): One key pressed and let go on a real keyboard. For: typing, one cue for each character on screen.
+- `keypress-4` 0.25 s, sync 0.010 s (meets the moment it happens): One key pressed and let go on a real keyboard. For: typing, one cue for each character on screen.
+- `keypress-5` 0.25 s, sync 0.005 s (meets the moment it happens): One key pressed and let go on a real keyboard. For: typing, one cue for each character on screen.
+- `keypress-6` 0.25 s, sync 0.025 s (meets the moment it happens): One key pressed and let go on a real keyboard. For: typing, one cue for each character on screen.
+- `keypress-7` 0.25 s, sync 0.014 s (meets the moment it happens): One key pressed and let go on a real keyboard. For: typing, one cue for each character on screen.
+- `keypress-8` 0.25 s, sync 0.017 s (meets the moment it happens): One key pressed and let go on a real keyboard. For: typing, one cue for each character on screen.
+- `stack-chips-1` 0.28 s, sync 0.079 s (meets the moment it happens): A casino chip put on a stack: a short, hard clack. For: chips, coins or tokens put down.
+- `stack-chips-2` 0.17 s, sync 0.009 s (meets the moment it happens): A casino chip put on a stack: a short, hard clack. For: chips, coins or tokens put down.
+- `stack-chips-3` 0.37 s, sync 0.018 s (meets the moment it happens): A casino chip put on a stack: a short, hard clack. For: chips, coins or tokens put down.
+- `stack-chips-4` 0.23 s, sync 0.040 s (meets the moment it happens): A casino chip put on a stack: a short, hard clack. For: chips, coins or tokens put down.
+- `stack-chips-5` 0.18 s, sync 0.034 s (meets the moment it happens): A casino chip put on a stack: a short, hard clack. For: chips, coins or tokens put down.
+- `stack-chips-6` 0.21 s, sync 0.061 s (meets the moment it happens): A casino chip put on a stack: a short, hard clack. For: chips, coins or tokens put down.
+- `throw-dice-1` 0.63 s, sync 0.030 s (meets the moment it happens): Dice thrown onto a table and coming to rest. For: dice or small hard things landing and rolling.
+- `throw-dice-2` 0.40 s, sync 0.013 s (meets the moment it happens): Dice thrown onto a table and coming to rest. For: dice or small hard things landing and rolling.
+- `throw-dice-3` 0.57 s, sync 0.053 s (meets the moment it happens): Dice thrown onto a table and coming to rest. For: dice or small hard things landing and rolling.
+- `shake-dice-1` 1.48 s, sync 0.072 s (meets the start of the action): Dice rattling in a hand before the throw, about a second and a half. For: the wait before a dice throw or a random result.
+- `shake-dice-2` 1.38 s, sync 0.087 s (meets the start of the action): Dice rattling in a hand before the throw, about a second and a half. For: the wait before a dice throw or a random result.
+- `shake-dice-3` 1.52 s, sync 0.011 s (meets the start of the action): Dice rattling in a hand before the throw, about a second and a half. For: the wait before a dice throw or a random result.
+- `shuffle-cards` 3.06 s, sync 0.000 s (meets the start of the action): A deck of cards shuffled, about three seconds. For: cards being shuffled.
+- `crinkle-bag-1` 0.37 s, sync 0.014 s (meets the moment it happens): A quick crinkle of a small foil candy bag. For: a wrapper or snack bag touched or grabbed.
+- `crinkle-bag-2` 0.53 s, sync 0.016 s (meets the moment it happens): A quick crinkle of a small foil candy bag. For: a wrapper or snack bag touched or grabbed.
+- `crinkle-bag-3` 0.51 s, sync 0.014 s (meets the moment it happens): A quick crinkle of a small foil candy bag. For: a wrapper or snack bag touched or grabbed.
+- `crinkle-bag-4` 0.33 s, sync 0.015 s (meets the moment it happens): A quick crinkle of a small foil candy bag. For: a wrapper or snack bag touched or grabbed.
+- `rustle-bag` 4.20 s, sync 0.021 s (meets the start of the action): A foil candy bag crinkled and handled, about four seconds. For: opening or reaching into a bag of snacks.

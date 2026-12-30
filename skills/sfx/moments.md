@@ -23,7 +23,7 @@ Common on-screen moments and sounds made for them. Every sound named here has si
 | A button pressed or a screen tapped | `click-button-medium`, `click-tap-medium` | `click-mouse-medium` for a cursor | `ui-click-*` |
 | A cursor hovering, a highlight moving | `click-hover-soft` |  |  |
 | A setting switching on or off | `click-toggle-on-medium`, `click-toggle-off-medium` |  | `ui-switch-*`, `ui-toggle-*` |
-| Typing on a keyboard | `keyboard-typing-steady-medium` | `keyboard-letter-medium` per key, `keyboard-return-firm` for Enter |  |
+| Typing on a keyboard | `keyboard-typing-steady-medium` | `keyboard-letter-medium` per key, `keyboard-return-firm` for Enter | `keypress-*` per key |
 | Typing on a phone | `click-tap-soft` on each character | `phone-keypad` for dialling a number |  |
 | Handwriting, drawing, a tick | `writing-pen-write`, `writing-marker-draw`, `writing-pen-tick` | `writing-highlighter` to highlight | `ui-scratch-*` for crossing out |
 | Done, correct, success | `notification-success-soft`, `notification-success-chime` | eight more successes | `ui-confirmation-*` |
@@ -44,8 +44,15 @@ Common on-screen moments and sounds made for them. Every sound named here has si
 | Locks, latches and machines | `mechanical-lock-light`, `mechanical-switch-heavy` |  |  |
 | An opening: the logo or title at the start | a long sting, such as `sting-bright-long` or `sting-airy-long`: its lead-in builds to the logo | `riser-1s-soft` into `shimmer-medium-bright` for a title |  |
 | The logo at the end | `sting-warm-short` | seven characters (warm, bright, bold, minimal, playful, tech, airy) in two lengths; `shimmer-short-bright` for a logo less than a second before the end |  |
-| A character walks or runs |  |  | `footstep-<surface>-*`: carpet, concrete, grass, snow or wood, one per step |
+| A character walks or runs |  |  | `footstep-<surface>-*`: carpet, concrete, grass, mud, snow or wood, one per step |
 | A fight, a punch, a hard accent on a beat |  |  | `hit-punch-medium-*`, `hit-punch-heavy-*` |
+| Something brittle crushed or crumbling |  |  | `crunch-chips-*` for one crunch, `crush-chips` for a whole one with crumbs; `crack-hazelnut-*`, `crack-nutcracker-*` for a shell, `crack-ice-*` for ice or crystal |
+| Glass or a mirror breaking |  |  | `shatter-glass-*`, `shatter-bottle`, `shatter-mirror`, `shatter-thick-mirror`; `shatter-ornament-*`, `shatter-flute` for thin glass; `pour-glass-shards-*` for the pieces |
+| Something snapped, chopped or squeezed: a vegetable, a twig, a bone |  |  | `snap-celery-*`, `crush-pepper-*`, `chop-carrot` |
+| Someone eating |  |  | `bite-chips-*`, `bite-apple`, `chew-chips` |
+| Something wet or slimy squeezed or landing |  |  | `squelch-wet-tissue-*`, `wring-wet-tissue`, `splat-*`; `squish-sponge-*` for soft foam |
+| A wrapper or a snack bag handled |  | `foley-plastic-touch` | `crinkle-bag-*`, `rustle-bag` |
+| Dice, cards, chips on a table |  |  | `shake-dice-*` ending on `throw-dice-*`, `shuffle-cards`, `stack-chips-*` |
 | Metal, glass, wood, plates, tins, a bell, rock |  |  | `hit-<material>-<weight>-*` in material hits |
 | People talking, a busy room |  |  | `crowd-chatter-*` with a `length` for the moment |
 | A question appears |  |  | `ui-question-*` |
