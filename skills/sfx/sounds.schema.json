@@ -65,7 +65,7 @@
     },
     "how_to_use": {
       "type": "object",
-      "description": "How to read and use the data, in brief: find, place, fit, levels and tuning. GUIDE.md has it in full.",
+      "description": "How to read and use the data, in brief: find, place, fit, levels and tuning. fitting.md has more on fit, levels and tuning.",
       "additionalProperties": {
         "type": "string"
       }

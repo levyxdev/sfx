@@ -35,11 +35,11 @@ Write the cue list, `cues.json`:
 { "duration": 12.5, "cues": [
   { "t": 0.80, "sound": "whoosh-medium-soft" },
   { "t": 1.30, "sound": "impact-light-firm", "gain": -2 },
-  { "t": 3.30, "sound": "data-countup-medium", "rate": 1.214, "length": 1.2 }
+  { "t": 3.30, "sound": "data-countup-medium", "rate": 1.1, "length": 1.1 }
 ] }
 ```
 
-`t` is the moment on the timeline the sound should meet. The mixer starts each sound at `t − sync.at`, so its sync point lands on `t`. What that moment is depends on the sound's `sync.meets`:
+`t` is the moment on the timeline the sound should meet. The mixer starts each sound at `t − sync.at`, so its sync point lands on `t`: write the moment itself, even where a record's `sync.how` gives the subtraction. What that moment is depends on the sound's `sync.meets`:
 
 | `sync.meets` | Put `t` on |
 | --- | --- |
@@ -61,7 +61,7 @@ Write the cue list, `cues.json`:
 node <skill-dir>/scripts/mix.mjs cues.json out.m4a [--music song.mp3] [--voice voiceover.wav] [--from s] [--to s] [--sfx-gain dB] [--music-gain dB] [--voice-gain dB]
 ```
 
-It writes the mixed track (`.m4a`, or `.wav` for 24-bit), and `out.m4a.report.json`. Merge the track into the silent video with ffmpeg. `--from`/`--to` cut a window from the music and the cue list; `duration` in the cue file sets the length when there's no music.
+It writes the mixed track (`.m4a`, or `.wav` for 24-bit), and `out.m4a.report.json`. Merge the track into the silent video with ffmpeg. `--from`/`--to` cut a window from the music and the cue list, and the report's times then count from `--from`; `duration` in the cue file sets the length when there's no music.
 
 Levels to start from:
 
@@ -81,11 +81,11 @@ You can't hear the mix, so judge it by the report: fix what it flags and mix aga
 - `nothing under it`: the music is shorter than the video; extend the music first.
 - `MISSING`: no sound matches that id or pattern; fix the name from the catalogue.
 - `left out "x"`: that entry of a list matches no sound or file; the rest still take turns. Fix the name or path.
-- `its length ends it N s before its moment`: the trim cuts the sound off before its sync point; use a longer `length`, or another sound.
+- `its length ends it N s before its moment`: the trim cuts the sound off before its sync point; use a longer `length`, or for a build, shorten its start instead ([fitting.md](fitting.md)).
 - `takes turns through N sets`: the pattern matches more than one weight or intensity; name one, such as `hit-wood-medium-*`.
 - `loud` and `small`: the cue's loudest 150 ms in LUFS, as it plays (cut, sped up, with its gain), and the same on a phone or laptop speaker. Moments of the same weight should sit within a few dB of each other in `small` too; even them out with `gain`.
 - `mostly bass`: on a phone or laptop it nearly disappears. Raising it only booms elsewhere: layer something brighter on it, or choose another sound.
-- The whole mix: loudness between −14 and −16 LUFS, true peak under −1 dBFS.
+- The whole mix: true peak under −1 dBFS, and over music or a voiceover, loudness between −14 and −16 LUFS. Effects on their own measure far lower, which is right: leave them there.
 
 The thresholds were set by ear on music-led short videos (a clear mix sat at 10–15 dB). A report that passes means the numbers are right; give the person the file to listen to, and leave the judgment of how it sounds to them.
 

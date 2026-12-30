@@ -25,6 +25,7 @@ await save('riser-short.wav', shape(riser, [[0, 0], [0.02, 1]]), { lufs: -24 });
 
 - Give `save` the original's `level.lufs`, so it keeps its place on the loudness scale. The file comes out mono.
 - Its loudest moment meets `t`, which is right for a build. For any other sound, set the cue's `sync` to the original's `sync.at` minus what you cut from the start.
+- Under speech the mixer lowers any file of yours by 3 dB and doesn't warn that it covers the voice. Where the original's `under_voiceover_db` is lower, put the difference in the cue's `gain`, and heed its `avoid_for`.
 - Fade a cut start over 10 to 30 ms and a cut end over 20 to 50 ms (300 ms or more for a long tail), or it clicks.
 
 ## Tuning
