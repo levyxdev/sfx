@@ -1,14 +1,25 @@
 #!/usr/bin/env node
 // See what you cannot hear: measure sounds side by side, and draw them to one scale.
 // node inspect.mjs <id or file>... [--png out.png]
+// node inspect.mjs <file> --events: where each separate strike, step or drop in a long recording is, to cut it out.
 //   Put the sound you made first and real ones after it, two to four in all if you draw them. The picture has a waveform and a spectrogram (40 Hz to 20 kHz,
 //   low at the bottom) for each, top to bottom in the order given, all to the same length.
 //   For each it also names the library sounds it is most like, and with two or more, how far the first is from each of the others.
 import { spawnSync } from 'node:child_process';
-import { SR, decode, find, loudest, onSmallSpeaker, timing } from './audio.mjs';
+import { SR, decode, events, find, loudest, onSmallSpeaker, timing } from './audio.mjs';
 import { distance, mono, nearest, print, sharpness, spectrum } from './ear.mjs';
 
-const args = process.argv.slice(2), i = args.indexOf('--png');
+const args = process.argv.slice(2), split = args.indexOf('--events');
+if (split >= 0) {
+  args.splice(split, 1);
+  for (const name of args) {
+    const { ch, n } = decode(await find(name)), found = events(ch, n);
+    for (const e of found) console.log(`from ${e.from.toFixed(3)} to ${e.to.toFixed(3)}  (${(e.to - e.from).toFixed(2)} s)  ${String(e.db).padStart(5)} dB${e.alone ? '  alone' : ''}`);
+    console.log(`${name}: ${found.length} events; dB is under the loudest, alone means nothing else within 0.25 s`);
+  }
+  process.exit(0);
+}
+const i = args.indexOf('--png');
 const png = i < 0 ? null : args.splice(i, 2)[1];
 if (!args.length || (i >= 0 && !png)) { console.error('node inspect.mjs <id or file>... [--png out.png]'); process.exit(1); }
 

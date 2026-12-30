@@ -7,8 +7,7 @@
 //
 // Every sound is a mono Float64Array at 48 kHz, times are in seconds, and the same seed gives the same sound. Where a
 // frequency is asked for, a function of time (t => Hz) moves it. These are parts, not presets: write your own beside them.
-import { writeFileSync } from 'node:fs';
-import { SR, decode, find, loudest, timing, truePeak } from './audio.mjs';
+import { SR, decode, find, loudest, timing, truePeak, writeWav } from './audio.mjs';
 import { distance, mono, print } from './ear.mjs';
 
 export { SR };
@@ -185,13 +184,7 @@ export async function save(file, x, { lufs = -20.5 } = {}) {
   for (let i = 0; i < fi; i++) y[i] *= i / fi;
   for (let i = 0; i < fo; i++) y[y.length - 1 - i] *= i / fo;
   let k = gain(lufs - loudest([y], y.length));
-  const write = () => {
-    const buf = Buffer.alloc(44 + y.length * 3);
-    buf.write('RIFF', 0); buf.writeUInt32LE(36 + y.length * 3, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(1, 22);
-    buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 3, 28); buf.writeUInt16LE(3, 32); buf.writeUInt16LE(24, 34); buf.write('data', 36); buf.writeUInt32LE(y.length * 3, 40);
-    for (let i = 0; i < y.length; i++) buf.writeIntLE(Math.round(Math.max(-1, Math.min(1, y[i] * k)) * 8388607), 44 + i * 3, 3);
-    writeFileSync(file, buf);
-  };
+  const write = () => writeWav(file, [y], k);
   k = Math.min(k, gain(-3) / peakOf(y));
   write();
   const over = truePeak(file) + 3;

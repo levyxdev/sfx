@@ -8,7 +8,7 @@ How to change a sound to fit a moment, and how its level works. Adapted from SFX
 - **Fitting a length:** a sound that runs with an action, builds up to an arrival or follows a release has a `span_seconds`: the length of moment it fits at rate 1. The rate that fits a moment exactly is `span_seconds` ÷ the moment's length, within `adapt.rate` (`fits_seconds` is that range). A whoosh has no span: its `fits_seconds` are the lengths of move it suits.
 - **Losing the end:** a cue's `length` does this, fade included. It suits a sound that runs with an action (`action-start`), cut where the action ends. To drop a later part of a sound, end it just before that part's time in `parts`.
 - **Losing the start:** a build that ends on its sync point (`arrival`) is shortened from its quiet start; `length` would cut off the arrival itself. The mixer trims a start only when the sound would begin before the timeline does, so make a shorter file (below).
-- **Loops:** clocks, typing, applause, static and chatter loop well from their middle, with a short crossfade. The mixer doesn't loop, so make a longer file (below).
+- **Loops:** backgrounds, clocks, typing, applause, static and chatter loop well; a cue's `"loop": true` finds where, keeping a clock's beat. For a file that repeats end to start, or a sound made longer: `node <skill-dir>/scripts/loop.mjs rain-gentle rain-loop.wav [--seconds 30]`.
 
 `adapt.notes` says more for each sound.
 

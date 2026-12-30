@@ -2,7 +2,7 @@
   "$schema": "./sounds.schema.json",
   "name": "sfx",
   "version": "1.0.0",
-  "description": "650 sound effects for videos, animations and interfaces, with the data to choose, place and mix each one: SFX Kit's 320 synthesized sounds and 330 recordings, on one loudness scale.",
+  "description": "704 sound effects for videos, animations and interfaces, with the data to choose, place and mix each one: SFX Kit's 320 synthesized sounds and 384 recordings, on one loudness scale.",
   "homepage": "https://github.com/levyxdev/sfx",
   "license": "CC0-1.0",
   "credit": "Not required. Sources: SFX Kit by Wyzowl, Kenney, BigSoundBank, Freesound, unicae_games, Wikimedia Commons.",
@@ -786,19 +786,21 @@
     {
       "id": "footsteps",
       "title": "Footsteps",
-      "description": "Recorded single footsteps on six surfaces: a character walking, running or stepping onto something",
+      "description": "Recorded single footsteps on eight surfaces: a character walking, running or stepping onto something",
       "dimensions": {
         "surface": [
           "carpet",
           "concrete",
           "grass",
+          "gravel",
+          "leaves",
           "mud",
           "snow",
           "wood"
         ]
       },
       "folder": "sounds/footsteps",
-      "count": 31,
+      "count": 41,
       "origin": "recorded"
     },
     {
@@ -885,11 +887,14 @@
       "description": "Recorded animal calls",
       "dimensions": {
         "animal": [
-          "lion"
+          "lion",
+          "dog",
+          "cat",
+          "rooster"
         ]
       },
       "folder": "sounds/animals",
-      "count": 2,
+      "count": 12,
       "origin": "recorded"
     },
     {
@@ -932,16 +937,17 @@
     {
       "id": "wet-and-soft",
       "title": "Wet and soft",
-      "description": "Recorded splats, squelches and foam squeezed in a hand",
+      "description": "Recorded splats, squelches, splashes and foam squeezed in a hand",
       "dimensions": {
         "material": [
           "splat",
           "tissue",
-          "sponge"
+          "sponge",
+          "water"
         ]
       },
       "folder": "sounds/wet-and-soft",
-      "count": 11,
+      "count": 15,
       "origin": "recorded"
     },
     {
@@ -959,6 +965,67 @@
       },
       "folder": "sounds/table-objects",
       "count": 26,
+      "origin": "recorded"
+    },
+    {
+      "id": "ambience",
+      "title": "Ambience",
+      "description": "Recorded backgrounds that run under a scene: rain, wind, fire, water, birds, insects and traffic, each a steady stretch to loop",
+      "dimensions": {
+        "place": [
+          "rain",
+          "wind",
+          "fire",
+          "sea",
+          "stream",
+          "birds",
+          "insects",
+          "street"
+        ]
+      },
+      "folder": "sounds/ambience",
+      "count": 15,
+      "origin": "recorded"
+    },
+    {
+      "id": "thunder-and-blasts",
+      "title": "Thunder and blasts",
+      "description": "Recorded thunder, explosions and blasts, near and far",
+      "dimensions": {
+        "kind": [
+          "thunder",
+          "explosion"
+        ]
+      },
+      "folder": "sounds/thunder-and-blasts",
+      "count": 6,
+      "origin": "recorded"
+    },
+    {
+      "id": "weapons",
+      "title": "Weapons",
+      "description": "Gunshots, a sword swung and blades clashing",
+      "dimensions": {
+        "weapon": [
+          "gun",
+          "sword"
+        ]
+      },
+      "folder": "sounds/weapons",
+      "count": 5,
+      "origin": "recorded"
+    },
+    {
+      "id": "vehicles",
+      "title": "Vehicles",
+      "description": "A car starting, idling and sounding its horn",
+      "dimensions": {
+        "vehicle": [
+          "car"
+        ]
+      },
+      "folder": "sounds/vehicles",
+      "count": 4,
       "origin": "recorded"
     }
   ],
@@ -33994,7 +34061,7 @@
           0.9,
           1.1
         ],
-        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+        "notes": "Small rate changes (0.9–1.1) vary it."
       },
       "pairs_with": [],
       "character": "round, tonal",
@@ -45934,6 +46001,3495 @@
         "length": 4.2
       },
       "sha256": "26eb0626b48e47c9aabdf78cc17cf03fe3660b66db1631dabccd5c61ac3d0a56"
+    },
+    {
+      "id": "rain-gentle",
+      "name": "Gentle rain",
+      "category": "ambience",
+      "file": "sounds/ambience/rain-gentle.wav",
+      "variant": {
+        "place": "rain"
+      },
+      "description": "Gentle rain on concrete, close, with single drops.",
+      "use_for": [
+        "A calm rainy scene",
+        "A quiet, thoughtful moment"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "rain",
+        "drops",
+        "weather",
+        "calm",
+        "water",
+        "background"
+      ],
+      "duration": 10,
+      "channels": 1,
+      "sync": {
+        "at": 0.068,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.068,
+        "onset": 0.28,
+        "peak": 9.487,
+        "body_end": 9.636,
+        "audible_end": 9.909
+      },
+      "level": {
+        "lufs": -23.1,
+        "true_peak_dbtp": -4.2,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "light, pattering",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Gentle Rain on Concrete.wav\" by ingudios",
+        "url": "https://freesound.org/s/119500/",
+        "license": "CC0-1.0",
+        "file": "freesound/119500.wav",
+        "start": 2,
+        "length": 10
+      },
+      "sha256": "84c789c23aa68a10a130da782c82fa37ba7f14a22043416a6f1e4159f2090edd"
+    },
+    {
+      "id": "rain-heavy",
+      "name": "Heavy rain",
+      "category": "ambience",
+      "file": "sounds/ambience/rain-heavy.wav",
+      "variant": {
+        "place": "rain"
+      },
+      "description": "Heavy rain in a garden.",
+      "use_for": [
+        "A downpour",
+        "A tense or gloomy outdoor scene"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "rain",
+        "downpour",
+        "storm",
+        "weather",
+        "water",
+        "background"
+      ],
+      "duration": 9,
+      "channels": 1,
+      "sync": {
+        "at": 0.019,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.019,
+        "onset": 0.074,
+        "peak": 0.559,
+        "body_end": 8.939,
+        "audible_end": 8.987
+      },
+      "level": {
+        "lufs": -29.4,
+        "true_peak_dbtp": -14.9,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "dense, full",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Heavy rain\" by macdaddyno1",
+        "url": "https://freesound.org/s/320063/",
+        "license": "CC0-1.0",
+        "file": "freesound/320063.wav",
+        "start": 5.5,
+        "length": 9
+      },
+      "sha256": "c583dc27a2de69c533fe75bfd13de4d2c41abbb47b52f99109d3306a3132606d"
+    },
+    {
+      "id": "rain-tarp",
+      "name": "Rain on a tarp",
+      "category": "ambience",
+      "file": "sounds/ambience/rain-tarp.wav",
+      "variant": {
+        "place": "rain"
+      },
+      "description": "Rain falling on a tarp: big, dull drops.",
+      "use_for": [
+        "Rain heard from a tent or under a cover",
+        "Camping, shelter"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "rain",
+        "tent",
+        "tarp",
+        "drops",
+        "shelter",
+        "background"
+      ],
+      "duration": 10,
+      "channels": 1,
+      "sync": {
+        "at": 0.016,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.016,
+        "onset": 0.107,
+        "peak": 0.975,
+        "body_end": 9.748,
+        "audible_end": 9.985
+      },
+      "level": {
+        "lufs": -27.9,
+        "true_peak_dbtp": -11.3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "pattering, dull",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"rain on a tarp.mp3\" by freezound5",
+        "url": "https://freesound.org/s/141440/",
+        "license": "CC0-1.0",
+        "file": "freesound/141440.wav",
+        "start": 6,
+        "length": 10
+      },
+      "sha256": "16dee50fd9e528ca07e3c92ef0e6b249e4f36b8ffc48c687bcb25b1cd7c95d19"
+    },
+    {
+      "id": "rain-car-roof",
+      "name": "Rain on a car roof",
+      "category": "ambience",
+      "file": "sounds/ambience/rain-car-roof.wav",
+      "variant": {
+        "place": "rain"
+      },
+      "description": "Rain on the roof of a car.",
+      "use_for": [
+        "A parked car in the rain",
+        "Rain on a metal roof"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "rain",
+        "car",
+        "roof",
+        "metal",
+        "background"
+      ],
+      "duration": 7.2,
+      "channels": 1,
+      "sync": {
+        "at": 0.005,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.005,
+        "onset": 0.113,
+        "peak": 6.356,
+        "body_end": 7.079,
+        "audible_end": 7.17
+      },
+      "level": {
+        "lufs": -28.5,
+        "true_peak_dbtp": -10.2,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "steady, drumming",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Rain on car roof.wav\" by jakobhandersen",
+        "url": "https://freesound.org/s/73260/",
+        "license": "CC0-1.0",
+        "file": "freesound/73260.wav",
+        "start": 0.4,
+        "length": 7.2
+      },
+      "sha256": "62899f1fd1ff1cdf8afa9260fc4717973ad9e9a78eff8df6f063bcfbe8efe6cb"
+    },
+    {
+      "id": "wind-grass",
+      "name": "Wind in tall grass",
+      "category": "ambience",
+      "file": "sounds/ambience/wind-grass.wav",
+      "variant": {
+        "place": "wind"
+      },
+      "description": "Wind in the tall grass of a field.",
+      "use_for": [
+        "An open field, a landscape",
+        "A calm wide shot outdoors"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "wind",
+        "grass",
+        "field",
+        "nature",
+        "breeze",
+        "background"
+      ],
+      "duration": 10,
+      "channels": 2,
+      "sync": {
+        "at": 0.009,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.009,
+        "onset": 0.087,
+        "peak": 1.122,
+        "body_end": 9.804,
+        "audible_end": 9.979
+      },
+      "level": {
+        "lufs": -31.9,
+        "true_peak_dbtp": -17.6,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "airy, rustling",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0908.mp3",
+        "start": 22,
+        "length": 10
+      },
+      "sha256": "2fad24e1eb5c514cd18a1f9d0d7c80f582e36ca4d3bba02c0541ea17becb83ea"
+    },
+    {
+      "id": "wind-strong",
+      "name": "Strong wind",
+      "category": "ambience",
+      "file": "sounds/ambience/wind-strong.wav",
+      "variant": {
+        "place": "wind"
+      },
+      "description": "A strong wind blowing through a village.",
+      "use_for": [
+        "A storm coming up",
+        "A cold, bleak or lonely place"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "wind",
+        "storm",
+        "gust",
+        "weather",
+        "cold",
+        "background"
+      ],
+      "duration": 10,
+      "channels": 2,
+      "sync": {
+        "at": 0.014,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.077,
+        "peak": 2.077,
+        "body_end": 9.845,
+        "audible_end": 9.986
+      },
+      "level": {
+        "lufs": -30.9,
+        "true_peak_dbtp": -20.2,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "rushing, gusty",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0625.mp3",
+        "start": 36,
+        "length": 10
+      },
+      "sha256": "97eb6d76def80db7648ede052abc12e3185492dcf2a0b44af651146f5ae98983"
+    },
+    {
+      "id": "wind-howl",
+      "name": "Howling wind",
+      "category": "ambience",
+      "file": "sounds/ambience/wind-howl.wav",
+      "variant": {
+        "place": "wind"
+      },
+      "description": "A low, howling wind, performed by a foley artist.",
+      "use_for": [
+        "A desert, a mountain, a ruin",
+        "A cartoon or dramatic wind"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "wind",
+        "howl",
+        "storm",
+        "desert",
+        "mountain",
+        "foley",
+        "background"
+      ],
+      "duration": 10,
+      "channels": 1,
+      "sync": {
+        "at": 0.008,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.008,
+        "onset": 0.052,
+        "peak": 8.073,
+        "body_end": 9.916,
+        "audible_end": 9.99
+      },
+      "level": {
+        "lufs": -31.2,
+        "true_peak_dbtp": -21.3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "low, howling",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/0595.mp3",
+        "start": 54,
+        "length": 10
+      },
+      "sha256": "98833ef370bd8ec495f5b09447cd4c8392b86fe1f1ab85a6ab8ff965ab7386fc"
+    },
+    {
+      "id": "fire-low",
+      "name": "Log fire",
+      "category": "ambience",
+      "file": "sounds/ambience/fire-low.wav",
+      "variant": {
+        "place": "fire"
+      },
+      "description": "A log fire burning steadily, with few crackles.",
+      "use_for": [
+        "A fireplace or a camp fire in the background",
+        "Something burning"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "fire",
+        "flames",
+        "burning",
+        "camp fire",
+        "fireplace",
+        "background"
+      ],
+      "duration": 10,
+      "channels": 1,
+      "sync": {
+        "at": 0.021,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.021,
+        "onset": 0.094,
+        "peak": 1.042,
+        "body_end": 9.919,
+        "audible_end": 9.982
+      },
+      "level": {
+        "lufs": -27.8,
+        "true_peak_dbtp": -11.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "warm, low",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Fire Crackle and Flames 002\" by TheWoodlandNomad",
+        "url": "https://freesound.org/s/363092/",
+        "license": "CC0-1.0",
+        "file": "freesound/363092.wav",
+        "start": 8.5,
+        "length": 10
+      },
+      "sha256": "ab1af394540e722eb30b7766b1fb9b4553c16b323358a361730794aacab713ee"
+    },
+    {
+      "id": "fire-crackle",
+      "name": "Crackling fireplace",
+      "category": "ambience",
+      "file": "sounds/ambience/fire-crackle.wav",
+      "variant": {
+        "place": "fire"
+      },
+      "description": "A fireplace with plenty of crackles and pops.",
+      "use_for": [
+        "A cosy evening by the fire",
+        "A camp fire in close-up"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "fire",
+        "crackle",
+        "fireplace",
+        "camp fire",
+        "cosy",
+        "background"
+      ],
+      "duration": 10,
+      "channels": 1,
+      "sync": {
+        "at": 0.023,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.023,
+        "onset": 0.416,
+        "peak": 1.945,
+        "body_end": 9.725,
+        "audible_end": 9.936
+      },
+      "level": {
+        "lufs": -23.3,
+        "true_peak_dbtp": -6.9,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "crackling, warm",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"fire_short.wav\" by 13FPanska_Kolar_Jan",
+        "url": "https://freesound.org/s/378639/",
+        "license": "CC0-1.0",
+        "file": "freesound/378639.wav",
+        "start": 2.5,
+        "length": 10
+      },
+      "sha256": "4f072383ca9c5fab644439eef2b3bd2feca69ed819c3affbfc903c9ec3a48c72"
+    },
+    {
+      "id": "waves-shore",
+      "name": "Waves on a shore",
+      "category": "ambience",
+      "file": "sounds/ambience/waves-shore.wav",
+      "variant": {
+        "place": "sea"
+      },
+      "description": "Waves breaking on a shore, one every few seconds.",
+      "use_for": [
+        "A beach, a coast, a holiday",
+        "A calm, open scene"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "waves",
+        "sea",
+        "ocean",
+        "beach",
+        "surf",
+        "water",
+        "background"
+      ],
+      "duration": 14,
+      "channels": 1,
+      "sync": {
+        "at": 0.077,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.077,
+        "onset": 0.79,
+        "peak": 7.459,
+        "body_end": 13.812,
+        "audible_end": 13.971
+      },
+      "level": {
+        "lufs": -26.3,
+        "true_peak_dbtp": -15.4,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "washing, rolling",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"The Black Sea - waves' rustle\" by tomattka",
+        "url": "https://freesound.org/s/400660/",
+        "license": "CC0-1.0",
+        "file": "freesound/400660.wav",
+        "start": 11,
+        "length": 14
+      },
+      "sha256": "0a93b3e80ba79b523e5ddf4bcd291b0aae6a5af4dbca78795fd587c0c96412ce"
+    },
+    {
+      "id": "waves-lapping",
+      "name": "Water lapping on rocks",
+      "category": "ambience",
+      "file": "sounds/ambience/waves-lapping.wav",
+      "variant": {
+        "place": "sea"
+      },
+      "description": "The water of a lake lapping against rocks.",
+      "use_for": [
+        "A lake, a harbour, a boat",
+        "Water at the feet of a character"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "waves",
+        "lake",
+        "lapping",
+        "rocks",
+        "water",
+        "background"
+      ],
+      "duration": 14,
+      "channels": 1,
+      "sync": {
+        "at": 0.016,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.016,
+        "onset": 0.274,
+        "peak": 6.543,
+        "body_end": 13.348,
+        "audible_end": 13.956
+      },
+      "level": {
+        "lufs": -25.3,
+        "true_peak_dbtp": -12.6,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "lapping, splashy",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Water Waves\" by alegemaate",
+        "url": "https://freesound.org/s/364694/",
+        "license": "CC0-1.0",
+        "file": "freesound/364694.wav",
+        "start": 0.5,
+        "length": 14
+      },
+      "sha256": "06edc97916009f81165a0456ea8fb27b2abe128274d3bab3e531427790ab11ae"
+    },
+    {
+      "id": "stream-forest",
+      "name": "Forest stream",
+      "category": "ambience",
+      "file": "sounds/ambience/stream-forest.wav",
+      "variant": {
+        "place": "stream"
+      },
+      "description": "A small forest stream, recorded close.",
+      "use_for": [
+        "A stream or a brook",
+        "Nature, freshness"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "stream",
+        "brook",
+        "river",
+        "water",
+        "forest",
+        "nature",
+        "background"
+      ],
+      "duration": 10,
+      "channels": 1,
+      "sync": {
+        "at": 0.021,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.021,
+        "onset": 0.069,
+        "peak": 2.48,
+        "body_end": 9.746,
+        "audible_end": 9.979
+      },
+      "level": {
+        "lufs": -28.6,
+        "true_peak_dbtp": -7.8,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "babbling, bright",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"water_forest_stream_00_l.wav\" by teadrinker",
+        "url": "https://freesound.org/s/403049/",
+        "license": "CC0-1.0",
+        "file": "freesound/403049.wav",
+        "start": 0.4,
+        "length": 10
+      },
+      "sha256": "62758e8492922e80c970b126cbfb7dc331d8a91c82a8abe31e197599bb42ea9d"
+    },
+    {
+      "id": "birds-garden",
+      "name": "Birds in a garden",
+      "category": "ambience",
+      "file": "sounds/ambience/birds-garden.wav",
+      "variant": {
+        "place": "birds"
+      },
+      "description": "Birds tweeting in a country garden.",
+      "use_for": [
+        "A morning, a spring day",
+        "A park, a garden, the countryside"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "birds",
+        "chirp",
+        "tweet",
+        "morning",
+        "spring",
+        "garden",
+        "background"
+      ],
+      "duration": 14,
+      "channels": 1,
+      "sync": {
+        "at": 0.153,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.153,
+        "onset": 0.166,
+        "peak": 0.483,
+        "body_end": 13.748,
+        "audible_end": 13.807
+      },
+      "level": {
+        "lufs": -26.7,
+        "true_peak_dbtp": -16.5,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "bright, chirping",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Birds_Garden.wav\" by ahill86",
+        "url": "https://freesound.org/s/207120/",
+        "license": "CC0-1.0",
+        "file": "freesound/207120.wav",
+        "start": 0.5,
+        "length": 14
+      },
+      "sha256": "3069274330c22657f42fdd12c44a8c6c7b14bb810bf129c692f15f38cfa435ed"
+    },
+    {
+      "id": "cricket-evening",
+      "name": "Cricket in the evening",
+      "category": "ambience",
+      "file": "sounds/ambience/cricket-evening.wav",
+      "variant": {
+        "place": "insects"
+      },
+      "description": "A lone cricket chirping in the evening.",
+      "use_for": [
+        "A quiet night outdoors",
+        "An awkward silence"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "cricket",
+        "insect",
+        "night",
+        "evening",
+        "summer",
+        "silence",
+        "background"
+      ],
+      "duration": 12,
+      "channels": 1,
+      "sync": {
+        "at": 0.099,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.099,
+        "onset": 0.519,
+        "peak": 3.591,
+        "body_end": 11.142,
+        "audible_end": 11.992
+      },
+      "level": {
+        "lufs": -27.3,
+        "true_peak_dbtp": -25.8,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "chirping, thin",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"CricketFallEveningNov2011.wav\" by kvgarlic",
+        "url": "https://freesound.org/s/134772/",
+        "license": "CC0-1.0",
+        "file": "freesound/134772.wav",
+        "start": 0.5,
+        "length": 12
+      },
+      "sha256": "4c44d5dfea7e1b3479e7757f0737f0e5269a9b962878de64530f569a2b080b45"
+    },
+    {
+      "id": "traffic-busy",
+      "name": "Busy traffic",
+      "category": "ambience",
+      "file": "sounds/ambience/traffic-busy.wav",
+      "variant": {
+        "place": "street"
+      },
+      "description": "The low rumble of cars on a busy road; faint on a phone.",
+      "use_for": [
+        "A city street",
+        "A character by a road"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "traffic",
+        "cars",
+        "city",
+        "street",
+        "road",
+        "background"
+      ],
+      "duration": 11,
+      "channels": 1,
+      "sync": {
+        "at": 0.009,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.009,
+        "onset": 0.048,
+        "peak": 0.647,
+        "body_end": 10.792,
+        "audible_end": 10.971
+      },
+      "level": {
+        "lufs": -28.1,
+        "true_peak_dbtp": -19.3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "rumbling, steady",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Traffic\" by joaocardoso9",
+        "url": "https://freesound.org/s/425077/",
+        "license": "CC0-1.0",
+        "file": "freesound/425077.wav",
+        "start": 4.8,
+        "length": 11
+      },
+      "sha256": "a78584a4006e57f65acb946938f35f5428a44340380a013e97a2f6d0cb894bda"
+    },
+    {
+      "id": "engine-idle",
+      "name": "Car engine idling",
+      "category": "vehicles",
+      "file": "sounds/vehicles/engine-idle.wav",
+      "variant": {
+        "vehicle": "car"
+      },
+      "description": "The engine of a car ticking over.",
+      "use_for": [
+        "A car waiting with its engine on",
+        "A machine running"
+      ],
+      "avoid_for": [
+        "A close-up action sound: it is a background"
+      ],
+      "tags": [
+        "engine",
+        "car",
+        "idle",
+        "motor",
+        "running",
+        "background"
+      ],
+      "duration": 8.2,
+      "channels": 1,
+      "sync": {
+        "at": 0.002,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.002,
+        "onset": 0.048,
+        "peak": 5.792,
+        "body_end": 8.134,
+        "audible_end": 8.191
+      },
+      "level": {
+        "lufs": -28,
+        "true_peak_dbtp": -17.5,
+        "tier": "light"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Give the cue \"loop\": true to run it for as long as you need, and fade it in and out over a second."
+      },
+      "pairs_with": [],
+      "character": "rumbling, even",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"engine_idle_loop_1.wav\" by RichieMcMullen",
+        "url": "https://freesound.org/s/386793/",
+        "license": "CC0-1.0",
+        "file": "freesound/386793.wav",
+        "start": 0.3,
+        "length": 8.2
+      },
+      "sha256": "039d05ce3282f99e8dc0265941bffe1e90fb67568864fd1dcd8a3eddc732404a"
+    },
+    {
+      "id": "start-car",
+      "name": "Car starting",
+      "category": "vehicles",
+      "file": "sounds/vehicles/start-car.wav",
+      "variant": {
+        "vehicle": "car"
+      },
+      "description": "A car starting, recorded at its exhaust, then running.",
+      "use_for": [
+        "A car being started",
+        "A journey beginning"
+      ],
+      "avoid_for": [
+        "Small devices switching on"
+      ],
+      "tags": [
+        "car",
+        "engine",
+        "start",
+        "ignition",
+        "exhaust"
+      ],
+      "duration": 3.4,
+      "channels": 1,
+      "sync": {
+        "at": 0.017,
+        "meets": "action-start",
+        "how": "Start it with the action; trim its end where the action ends, with a short fade."
+      },
+      "timing": {
+        "audible_start": 0.017,
+        "onset": 0.491,
+        "peak": 0.859,
+        "body_end": 3.176,
+        "audible_end": 3.379
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -10.2,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Trim it to the length of the action, with a short fade; go on with engine-idle."
+      },
+      "pairs_with": [],
+      "character": "low, rough",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"car start muffler 2\" by soundman9826",
+        "url": "https://freesound.org/s/410135/",
+        "license": "CC0-1.0",
+        "file": "freesound/410135.wav",
+        "start": 3.25,
+        "length": 3.4
+      },
+      "sha256": "777ce7bf72f944f9ebb5de4326f82274fe0ac2093394d90f9b6e9081486c26b6"
+    },
+    {
+      "id": "horn-car-short",
+      "name": "Car horn, short",
+      "category": "vehicles",
+      "file": "sounds/vehicles/horn-car-short.wav",
+      "variant": {
+        "vehicle": "car"
+      },
+      "description": "A short burst of a car horn.",
+      "use_for": [
+        "A car beeping once",
+        "A comic warning"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "car",
+        "horn",
+        "beep",
+        "honk",
+        "warning"
+      ],
+      "duration": 0.3,
+      "channels": 1,
+      "sync": {
+        "at": 0.028,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.022,
+        "onset": 0.028,
+        "peak": 0.069,
+        "body_end": 0.156,
+        "audible_end": 0.237
+      },
+      "level": {
+        "lufs": -20,
+        "true_peak_dbtp": -14.7,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "loud, nasal",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Car_horn_short.wav\" by deleted_user_2104797",
+        "url": "https://freesound.org/s/164625/",
+        "license": "CC0-1.0",
+        "file": "freesound/164625.wav",
+        "start": 0.36,
+        "length": 0.3
+      },
+      "sha256": "351658c540baf7bd586a1d3cba758fe16fd1f8239c80531676a0d6e9a0468e17"
+    },
+    {
+      "id": "horn-car-long",
+      "name": "Car horn, longer",
+      "category": "vehicles",
+      "file": "sounds/vehicles/horn-car-long.wav",
+      "variant": {
+        "vehicle": "car"
+      },
+      "description": "A longer burst of a car horn, a bit over half a second.",
+      "use_for": [
+        "An impatient driver",
+        "A near miss"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "car",
+        "horn",
+        "beep",
+        "honk",
+        "warning",
+        "angry"
+      ],
+      "duration": 0.62,
+      "channels": 1,
+      "sync": {
+        "at": 0.03,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.024,
+        "onset": 0.03,
+        "peak": 0.126,
+        "body_end": 0.455,
+        "audible_end": 0.581
+      },
+      "level": {
+        "lufs": -20,
+        "true_peak_dbtp": -17.9,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "loud, nasal",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Car_horn_mid.wav\" by deleted_user_2104797",
+        "url": "https://freesound.org/s/164626/",
+        "license": "CC0-1.0",
+        "file": "freesound/164626.wav",
+        "start": 0.81,
+        "length": 0.62
+      },
+      "sha256": "80ca790634b585f1a43091bad822b5c00266b43e0a975d1ef1d78b234207ed55"
+    },
+    {
+      "id": "thunder-close",
+      "name": "Thunder, close",
+      "category": "thunder-and-blasts",
+      "file": "sounds/thunder-and-blasts/thunder-close.wav",
+      "variant": {
+        "kind": "thunder"
+      },
+      "description": "A close thunder blast that breaks out again as it rolls away, nine seconds.",
+      "use_for": [
+        "Lightning striking near",
+        "A shock, a dramatic turn"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "thunder",
+        "lightning",
+        "storm",
+        "weather",
+        "blast",
+        "rumble"
+      ],
+      "duration": 9,
+      "channels": 1,
+      "sync": {
+        "at": 0.402,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.103,
+        "onset": 0.184,
+        "peak": 0.426,
+        "body_end": 7.222,
+        "audible_end": 8.423
+      },
+      "level": {
+        "lufs": -19,
+        "true_peak_dbtp": -13.6,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.85,
+          1.1
+        ],
+        "notes": "Small rate changes (0.85–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "cracking, rolling",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"sfx_thunder blast.wav\" by bajko",
+        "url": "https://freesound.org/s/399656/",
+        "license": "CC0-1.0",
+        "file": "freesound/399656.wav",
+        "start": 0,
+        "length": 9
+      },
+      "sha256": "628653080d4563efd75dd75bc6a0ead1281b5aae7d43bb47be914d894e9f1e31"
+    },
+    {
+      "id": "thunder-strike",
+      "name": "Lightning strike",
+      "category": "thunder-and-blasts",
+      "file": "sounds/thunder-and-blasts/thunder-strike.wav",
+      "variant": {
+        "kind": "thunder"
+      },
+      "description": "A close, loud lightning strike dying away over several seconds.",
+      "use_for": [
+        "Lightning striking near",
+        "A sudden dramatic turn"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "thunder",
+        "lightning",
+        "strike",
+        "storm",
+        "weather",
+        "rumble"
+      ],
+      "duration": 9,
+      "channels": 1,
+      "sync": {
+        "at": 0.325,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.013,
+        "onset": 0.304,
+        "peak": 1.311,
+        "body_end": 5.256,
+        "audible_end": 8.715
+      },
+      "level": {
+        "lufs": -19,
+        "true_peak_dbtp": -9.6,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.85,
+          1.1
+        ],
+        "notes": "Small rate changes (0.85–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "cracking, rolling",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Thunder 1\" by Yoyodaman234",
+        "url": "https://freesound.org/s/253953/",
+        "license": "CC0-1.0",
+        "file": "freesound/253953.wav",
+        "start": 0.6,
+        "length": 9
+      },
+      "sha256": "c0bcdfbd3440a7b784cd6b6fbc59b7c9d2c4a6d5857710ac9c07593d30e8d100"
+    },
+    {
+      "id": "thunder-roll",
+      "name": "Thunder rolling",
+      "category": "thunder-and-blasts",
+      "file": "sounds/thunder-and-blasts/thunder-roll.wav",
+      "variant": {
+        "kind": "thunder"
+      },
+      "description": "A lightning strike at medium distance and its long rumble, twelve seconds.",
+      "use_for": [
+        "A storm over a landscape",
+        "A dark, tense scene"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "thunder",
+        "rumble",
+        "roll",
+        "storm",
+        "weather"
+      ],
+      "duration": 12,
+      "channels": 1,
+      "sync": {
+        "at": 0.63,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.292,
+        "onset": 0.542,
+        "peak": 0.751,
+        "body_end": 10.841,
+        "audible_end": 11.587
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -10.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.85,
+          1.1
+        ],
+        "notes": "Small rate changes (0.85–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "rumbling, long",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Thunder Clap And Rumble #1\" by Kinoton",
+        "url": "https://freesound.org/s/397952/",
+        "license": "CC0-1.0",
+        "file": "freesound/397952.wav",
+        "start": 0.1,
+        "length": 12
+      },
+      "sha256": "eeffca0fdab41c8411c34019646c7624dfe7fb97eef3a06170439a5667e8a9f9"
+    },
+    {
+      "id": "explosion-deep",
+      "name": "Explosion, deep",
+      "category": "thunder-and-blasts",
+      "file": "sounds/thunder-and-blasts/explosion-deep.wav",
+      "variant": {
+        "kind": "explosion"
+      },
+      "description": "A deep explosion with a long tail, processed with reverb.",
+      "use_for": [
+        "Something blowing up",
+        "A big impact in a game"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "explosion",
+        "blast",
+        "boom",
+        "bomb",
+        "game"
+      ],
+      "duration": 3,
+      "channels": 1,
+      "sync": {
+        "at": 0.043,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.041,
+        "onset": 0.043,
+        "peak": 0.168,
+        "body_end": 1.618,
+        "audible_end": 2.56
+      },
+      "level": {
+        "lufs": -18,
+        "true_peak_dbtp": -7.9,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "deep, booming",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"explosion.aif\" by plamdi1",
+        "url": "https://freesound.org/s/95058/",
+        "license": "CC0-1.0",
+        "file": "freesound/95058.wav",
+        "start": 0,
+        "length": 3
+      },
+      "sha256": "a3702e5c17118e1fd45f3458a6a430fde754ccf46d330ec8ddd984becf60cc0e"
+    },
+    {
+      "id": "blast-near",
+      "name": "Blast, near",
+      "category": "thunder-and-blasts",
+      "file": "sounds/thunder-and-blasts/blast-near.wav",
+      "variant": {
+        "kind": "explosion"
+      },
+      "description": "A short, dry blast ten metres away: a gas gun that scares birds off fields.",
+      "use_for": [
+        "A cannon or a small charge going off",
+        "A firework or a banger close by"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "blast",
+        "bang",
+        "explosion",
+        "cannon",
+        "shot",
+        "dry"
+      ],
+      "duration": 0.32,
+      "channels": 1,
+      "sync": {
+        "at": 0,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.01,
+        "body_end": 0.026,
+        "audible_end": 0.063
+      },
+      "level": {
+        "lufs": -19,
+        "true_peak_dbtp": -5.1,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "dry, hard",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1808.mp3",
+        "start": 0,
+        "length": 0.32
+      },
+      "sha256": "5af91b3701fd34b2b9d130bbedef5577aa281077b8536db0878144243bc41f48"
+    },
+    {
+      "id": "blast-far",
+      "name": "Blast, far",
+      "category": "thunder-and-blasts",
+      "file": "sounds/thunder-and-blasts/blast-far.wav",
+      "variant": {
+        "kind": "explosion"
+      },
+      "description": "The blast of a gas gun far away, echoing over the fields.",
+      "use_for": [
+        "A distant explosion or shot",
+        "War or hunting heard from afar"
+      ],
+      "avoid_for": [
+        "Something close"
+      ],
+      "tags": [
+        "blast",
+        "explosion",
+        "distant",
+        "cannon",
+        "echo",
+        "shot"
+      ],
+      "duration": 3,
+      "channels": 1,
+      "sync": {
+        "at": 0.024,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.013,
+        "onset": 0.024,
+        "peak": 0.033,
+        "body_end": 0.044,
+        "audible_end": 1.386
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -6.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "distant, echoing",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/1023.mp3",
+        "start": 0,
+        "length": 3
+      },
+      "sha256": "6c1c7a57b8e79057d44ef5fe2c353dcf148c4b127b1afda28cb1245dd07802a2"
+    },
+    {
+      "id": "shot-shotgun",
+      "name": "Shotgun",
+      "category": "weapons",
+      "file": "sounds/weapons/shot-shotgun.wav",
+      "variant": {
+        "weapon": "gun"
+      },
+      "description": "A shotgun fired into the air in a village.",
+      "use_for": [
+        "A gun fired",
+        "A starting shot"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "gun",
+        "shot",
+        "shotgun",
+        "fire",
+        "weapon",
+        "bang"
+      ],
+      "duration": 0.85,
+      "channels": 1,
+      "sync": {
+        "at": 0.024,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.014,
+        "onset": 0.024,
+        "peak": 0.042,
+        "body_end": 0.277,
+        "audible_end": 0.543
+      },
+      "level": {
+        "lufs": -18.6,
+        "true_peak_dbtp": -3.1,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "sharp, open",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Gunshot 2.wav\" by deleted_user_2104797",
+        "url": "https://freesound.org/s/164646/",
+        "license": "CC0-1.0",
+        "file": "freesound/164646.wav",
+        "start": 0.045,
+        "length": 0.85
+      },
+      "sha256": "e096ed504bd37919cea38b7cc61243c741a40cbf030adcc336c0fa3c44484dae"
+    },
+    {
+      "id": "shot-heavy",
+      "name": "Gunshot, heavy",
+      "category": "weapons",
+      "file": "sounds/weapons/shot-heavy.wav",
+      "variant": {
+        "weapon": "gun"
+      },
+      "description": "A big, film-like gunshot, mixed from a rifle and a pistol with more low end.",
+      "use_for": [
+        "A dramatic shot",
+        "A big weapon in a game"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "gun",
+        "shot",
+        "rifle",
+        "pistol",
+        "weapon",
+        "bang",
+        "film"
+      ],
+      "duration": 2.4,
+      "channels": 1,
+      "sync": {
+        "at": 0.021,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.016,
+        "onset": 0.021,
+        "peak": 0.146,
+        "body_end": 1.219,
+        "audible_end": 1.695
+      },
+      "level": {
+        "lufs": -18,
+        "true_peak_dbtp": -16.3,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "big, booming",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"beefy-gunshot\" by newagesoup",
+        "url": "https://freesound.org/s/337166/",
+        "license": "CC0-1.0",
+        "file": "freesound/337166.wav",
+        "start": 0.02,
+        "length": 2.4
+      },
+      "sha256": "80933111f422898387cb8f19f80bbb01a6222502f13dbe31d9d7c48cba5cb6de"
+    },
+    {
+      "id": "swing-sword-1",
+      "name": "Sword swung 1",
+      "category": "weapons",
+      "file": "sounds/weapons/swing-sword-1.wav",
+      "variant": {
+        "weapon": "sword",
+        "take": "1"
+      },
+      "description": "A sword moved fast through the air.",
+      "use_for": [
+        "A sword, a stick or a blade swung",
+        "A fast, sharp move"
+      ],
+      "avoid_for": [
+        "Soft or slow moves"
+      ],
+      "tags": [
+        "sword",
+        "swing",
+        "swish",
+        "blade",
+        "slash",
+        "whoosh",
+        "weapon"
+      ],
+      "duration": 0.45,
+      "channels": 1,
+      "sync": {
+        "at": 0.052,
+        "meets": "move-peak",
+        "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.017,
+        "peak": 0.052,
+        "body_end": 0.102,
+        "audible_end": 0.24
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -15.2,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "sharp, airy",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Sword Movement Single 3\" by deleted_user_6479820",
+        "url": "https://freesound.org/s/395264/",
+        "license": "CC0-1.0",
+        "file": "freesound/395264.wav",
+        "start": 0,
+        "length": 0.45
+      },
+      "sha256": "274ff7f06d9b421fe0564a86469162a14679cbeb8d1cae3db263b699b8386515"
+    },
+    {
+      "id": "swing-sword-2",
+      "name": "Sword swung 2",
+      "category": "weapons",
+      "file": "sounds/weapons/swing-sword-2.wav",
+      "variant": {
+        "weapon": "sword",
+        "take": "2"
+      },
+      "description": "A sword moved fast through the air.",
+      "use_for": [
+        "A sword, a stick or a blade swung",
+        "A fast, sharp move"
+      ],
+      "avoid_for": [
+        "Soft or slow moves"
+      ],
+      "tags": [
+        "sword",
+        "swing",
+        "swish",
+        "blade",
+        "slash",
+        "whoosh",
+        "weapon"
+      ],
+      "duration": 0.45,
+      "channels": 1,
+      "sync": {
+        "at": 0.055,
+        "meets": "move-peak",
+        "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.016,
+        "peak": 0.055,
+        "body_end": 0.115,
+        "audible_end": 0.276
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -11.5,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "sharp, airy",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Sword Movement Single 2\" by deleted_user_6479820",
+        "url": "https://freesound.org/s/395265/",
+        "license": "CC0-1.0",
+        "file": "freesound/395265.wav",
+        "start": 0,
+        "length": 0.45
+      },
+      "sha256": "e32f0cf5e40920e5ffab6a4ad68dea95d05d734bcdf6bf89138291eec71ce843"
+    },
+    {
+      "id": "clash-sword",
+      "name": "Swords clashing",
+      "category": "weapons",
+      "file": "sounds/weapons/clash-sword.wav",
+      "variant": {
+        "weapon": "sword"
+      },
+      "description": "Blades clashing several times within a second.",
+      "use_for": [
+        "A sword fight",
+        "Metal blades scraping past each other"
+      ],
+      "avoid_for": [
+        "One clean hit: use hit-metal"
+      ],
+      "tags": [
+        "sword",
+        "clash",
+        "blade",
+        "fight",
+        "metal",
+        "weapon"
+      ],
+      "duration": 1.1,
+      "channels": 1,
+      "sync": {
+        "at": 0,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.013,
+        "body_end": 0.683,
+        "audible_end": 0.815
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -10.5,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "metallic, bright",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Sword_Clash (52).wav\" by JohnBuhr",
+        "url": "https://freesound.org/s/326802/",
+        "license": "CC0-1.0",
+        "file": "freesound/326802.wav",
+        "start": 0,
+        "length": 1.1
+      },
+      "sha256": "13c921e3587f7eb887bf3da0ef3ebdc697203e2487eed312b520833633777383"
+    },
+    {
+      "id": "dog-bark-small-1",
+      "name": "Small dog barking 1",
+      "category": "animals",
+      "file": "sounds/animals/dog-bark-small-1.wav",
+      "variant": {
+        "animal": "dog",
+        "take": "1"
+      },
+      "description": "One bark of a small dog, a Shih Tzu.",
+      "use_for": [
+        "A small dog barking",
+        "A cute or cheeky moment"
+      ],
+      "avoid_for": [
+        "A big or dangerous dog: use dog-bark-big"
+      ],
+      "tags": [
+        "dog",
+        "bark",
+        "puppy",
+        "pet",
+        "animal"
+      ],
+      "duration": 0.36,
+      "channels": 1,
+      "sync": {
+        "at": 0.012,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.012,
+        "peak": 0.072,
+        "body_end": 0.161,
+        "audible_end": 0.273
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -13.4,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "short, bright",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Dog Shih Tzu Bark Single 04.wav\" by Glitchedtones",
+        "url": "https://freesound.org/s/372521/",
+        "license": "CC0-1.0",
+        "file": "freesound/372521.wav",
+        "start": 0,
+        "length": 0.36
+      },
+      "sha256": "c3e5193bec19ef3a44137f99145744c2683f177a091deef05af5a2e4702b7ecf"
+    },
+    {
+      "id": "dog-bark-small-2",
+      "name": "Small dog barking 2",
+      "category": "animals",
+      "file": "sounds/animals/dog-bark-small-2.wav",
+      "variant": {
+        "animal": "dog",
+        "take": "2"
+      },
+      "description": "One bark of a small dog, a Shih Tzu.",
+      "use_for": [
+        "A small dog barking",
+        "A cute or cheeky moment"
+      ],
+      "avoid_for": [
+        "A big or dangerous dog: use dog-bark-big"
+      ],
+      "tags": [
+        "dog",
+        "bark",
+        "puppy",
+        "pet",
+        "animal"
+      ],
+      "duration": 0.33,
+      "channels": 1,
+      "sync": {
+        "at": 0.031,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.02,
+        "onset": 0.031,
+        "peak": 0.077,
+        "body_end": 0.153,
+        "audible_end": 0.259
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -12.6,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "short, bright",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Dog Shih Tzu Bark Single 02.wav\" by Glitchedtones",
+        "url": "https://freesound.org/s/372523/",
+        "license": "CC0-1.0",
+        "file": "freesound/372523.wav",
+        "start": 0.235,
+        "length": 0.33
+      },
+      "sha256": "c733e7b25a0d7de0b5ad001ada319b4f1666866abb0ed9f3d699050c5269b681"
+    },
+    {
+      "id": "dog-bark-small-3",
+      "name": "Small dog barking 3",
+      "category": "animals",
+      "file": "sounds/animals/dog-bark-small-3.wav",
+      "variant": {
+        "animal": "dog",
+        "take": "3"
+      },
+      "description": "One bark of a small dog, a Shih Tzu.",
+      "use_for": [
+        "A small dog barking",
+        "A cute or cheeky moment"
+      ],
+      "avoid_for": [
+        "A big or dangerous dog: use dog-bark-big"
+      ],
+      "tags": [
+        "dog",
+        "bark",
+        "puppy",
+        "pet",
+        "animal"
+      ],
+      "duration": 0.35,
+      "channels": 1,
+      "sync": {
+        "at": 0.018,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.018,
+        "peak": 0.092,
+        "body_end": 0.152,
+        "audible_end": 0.289
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -12.9,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "short, bright",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Dog Shih Tzu Bark Single 07.wav\" by Glitchedtones",
+        "url": "https://freesound.org/s/372526/",
+        "license": "CC0-1.0",
+        "file": "freesound/372526.wav",
+        "start": 0.1,
+        "length": 0.35
+      },
+      "sha256": "03f5009cf16ccd1ff0c1cdb90798e27c40a527704ca6e5adac3dcde6f4d236b5"
+    },
+    {
+      "id": "dog-bark-big-1",
+      "name": "Big dog barking 1",
+      "category": "animals",
+      "file": "sounds/animals/dog-bark-big-1.wav",
+      "variant": {
+        "animal": "dog",
+        "take": "1"
+      },
+      "description": "A deep, throaty bark of a labrador.",
+      "use_for": [
+        "A big dog barking",
+        "A guard dog, someone at the door"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "dog",
+        "bark",
+        "labrador",
+        "guard",
+        "pet",
+        "animal"
+      ],
+      "duration": 0.52,
+      "channels": 1,
+      "sync": {
+        "at": 0.015,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.007,
+        "onset": 0.015,
+        "peak": 0.121,
+        "body_end": 0.313,
+        "audible_end": 0.491
+      },
+      "level": {
+        "lufs": -20,
+        "true_peak_dbtp": -12.3,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "deep, throaty",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Throaty dog bark.wav\" by iccleste",
+        "url": "https://freesound.org/s/260773/",
+        "license": "CC0-1.0",
+        "file": "freesound/260773.wav",
+        "start": 0,
+        "length": 0.52
+      },
+      "sha256": "f71a5e700e7f62bb8c57ca30a7e1e195ac0b7264653710e80148ee20232b20b9"
+    },
+    {
+      "id": "dog-bark-big-2",
+      "name": "Big dog barking 2",
+      "category": "animals",
+      "file": "sounds/animals/dog-bark-big-2.wav",
+      "variant": {
+        "animal": "dog",
+        "take": "2"
+      },
+      "description": "A deep, throaty bark of a labrador.",
+      "use_for": [
+        "A big dog barking",
+        "A guard dog, someone at the door"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "dog",
+        "bark",
+        "labrador",
+        "guard",
+        "pet",
+        "animal"
+      ],
+      "duration": 0.56,
+      "channels": 1,
+      "sync": {
+        "at": 0.028,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.017,
+        "onset": 0.028,
+        "peak": 0.125,
+        "body_end": 0.388,
+        "audible_end": 0.521
+      },
+      "level": {
+        "lufs": -20,
+        "true_peak_dbtp": -15.5,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "deep, throaty",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Throaty dog bark.wav\" by iccleste",
+        "url": "https://freesound.org/s/260773/",
+        "license": "CC0-1.0",
+        "file": "freesound/260773.wav",
+        "start": 0.955,
+        "length": 0.56
+      },
+      "sha256": "d293fe2572aaa1c1a39634a3a4bb46f76cef1d6dc4415dafeccdbe0d023cb9fe"
+    },
+    {
+      "id": "dog-bark-big-3",
+      "name": "Big dog barking 3",
+      "category": "animals",
+      "file": "sounds/animals/dog-bark-big-3.wav",
+      "variant": {
+        "animal": "dog",
+        "take": "3"
+      },
+      "description": "A deep, throaty bark of a labrador.",
+      "use_for": [
+        "A big dog barking",
+        "A guard dog, someone at the door"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "dog",
+        "bark",
+        "labrador",
+        "guard",
+        "pet",
+        "animal"
+      ],
+      "duration": 0.55,
+      "channels": 1,
+      "sync": {
+        "at": 0.062,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.029,
+        "onset": 0.062,
+        "peak": 0.169,
+        "body_end": 0.399,
+        "audible_end": 0.507
+      },
+      "level": {
+        "lufs": -20,
+        "true_peak_dbtp": -14.2,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -4,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "deep, throaty",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Throaty dog bark.wav\" by iccleste",
+        "url": "https://freesound.org/s/260773/",
+        "license": "CC0-1.0",
+        "file": "freesound/260773.wav",
+        "start": 2.55,
+        "length": 0.55
+      },
+      "sha256": "f64eb03808b68b98c38b901f5beaaca52f43a581c0ecd317d48a4bbf537b2749"
+    },
+    {
+      "id": "cat-meow-1",
+      "name": "Cat meowing 1",
+      "category": "animals",
+      "file": "sounds/animals/cat-meow-1.wav",
+      "variant": {
+        "animal": "cat",
+        "take": "1"
+      },
+      "description": "A cat meowing once: a different cat in each take.",
+      "use_for": [
+        "A cat asking for something",
+        "A cute or comic moment"
+      ],
+      "avoid_for": [
+        "A pattern when it should stay one cat: name one take"
+      ],
+      "tags": [
+        "cat",
+        "meow",
+        "kitten",
+        "pet",
+        "animal"
+      ],
+      "duration": 0.75,
+      "channels": 1,
+      "sync": {
+        "at": 0,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.137,
+        "body_end": 0.471,
+        "audible_end": 0.554
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -17.7,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Each take is another cat: name one take to keep the same cat through a scene."
+      },
+      "pairs_with": [],
+      "character": "high, plaintive",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Cat Meow #1\" by FairhavenCollection",
+        "url": "https://freesound.org/s/372900/",
+        "license": "CC0-1.0",
+        "file": "freesound/372900.wav",
+        "start": 0,
+        "length": 0.75
+      },
+      "sha256": "1a546cc17dc6879d1428ae99b99f333edce5741f5b81a66c74eb9da1d2f8ffd8"
+    },
+    {
+      "id": "cat-meow-2",
+      "name": "Cat meowing 2",
+      "category": "animals",
+      "file": "sounds/animals/cat-meow-2.wav",
+      "variant": {
+        "animal": "cat",
+        "take": "2"
+      },
+      "description": "A cat meowing once: a different cat in each take.",
+      "use_for": [
+        "A cat asking for something",
+        "A cute or comic moment"
+      ],
+      "avoid_for": [
+        "A pattern when it should stay one cat: name one take"
+      ],
+      "tags": [
+        "cat",
+        "meow",
+        "kitten",
+        "pet",
+        "animal"
+      ],
+      "duration": 0.72,
+      "channels": 1,
+      "sync": {
+        "at": 0.032,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.032,
+        "peak": 0.354,
+        "body_end": 0.608,
+        "audible_end": 0.67
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -18.7,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Each take is another cat: name one take to keep the same cat through a scene."
+      },
+      "pairs_with": [],
+      "character": "high, plaintive",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"cat meow II\" by tuberatanka",
+        "url": "https://freesound.org/s/110010/",
+        "license": "CC0-1.0",
+        "file": "freesound/110010.wav",
+        "start": 0.12,
+        "length": 0.72
+      },
+      "sha256": "3854358d21dade5e5b2307d7859c25a48ba1ce7cfe17f66ed1fc8a98ca2b2496"
+    },
+    {
+      "id": "cat-meow-3",
+      "name": "Cat meowing 3",
+      "category": "animals",
+      "file": "sounds/animals/cat-meow-3.wav",
+      "variant": {
+        "animal": "cat",
+        "take": "3"
+      },
+      "description": "A cat meowing once: a different cat in each take.",
+      "use_for": [
+        "A cat asking for something",
+        "A cute or comic moment"
+      ],
+      "avoid_for": [
+        "A pattern when it should stay one cat: name one take"
+      ],
+      "tags": [
+        "cat",
+        "meow",
+        "kitten",
+        "pet",
+        "animal"
+      ],
+      "duration": 1.25,
+      "channels": 1,
+      "sync": {
+        "at": 0.025,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.025,
+        "peak": 0.543,
+        "body_end": 0.986,
+        "audible_end": 1.218
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -17,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Each take is another cat: name one take to keep the same cat through a scene."
+      },
+      "pairs_with": [],
+      "character": "high, plaintive",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"cat meow short\" by skymary",
+        "url": "https://freesound.org/s/412017/",
+        "license": "CC0-1.0",
+        "file": "freesound/412017.wav",
+        "start": 0.27,
+        "length": 1.25
+      },
+      "sha256": "42da91428734bc5adb300056e4b7c61fcd6abeb4e13abb8637ac45df9d918df2"
+    },
+    {
+      "id": "rooster-crow",
+      "name": "Rooster crowing",
+      "category": "animals",
+      "file": "sounds/animals/rooster-crow.wav",
+      "variant": {
+        "animal": "rooster"
+      },
+      "description": "A rooster crowing in the early morning.",
+      "use_for": [
+        "Morning, waking up",
+        "A farm"
+      ],
+      "avoid_for": [
+        "On top of speech"
+      ],
+      "tags": [
+        "rooster",
+        "cock",
+        "crow",
+        "morning",
+        "farm",
+        "chicken",
+        "animal"
+      ],
+      "duration": 2.2,
+      "channels": 1,
+      "sync": {
+        "at": 0.024,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.018,
+        "onset": 0.024,
+        "peak": 0.618,
+        "body_end": 1.917,
+        "audible_end": 2.009
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -17.4,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Small rate changes (0.9–1.1) vary it."
+      },
+      "pairs_with": [],
+      "character": "loud, crowing",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Rooster Crowing_27112016 [Processed]\" by cabled_mess",
+        "url": "https://freesound.org/s/391313/",
+        "license": "CC0-1.0",
+        "file": "freesound/391313.wav",
+        "start": 0,
+        "length": 2.2
+      },
+      "sha256": "4e94b749765e6d1f5a39a2208a0f7768c6a2cde6083a9310f912d04cb652124b"
+    },
+    {
+      "id": "splash-stone-1",
+      "name": "Stone dropped into water 1",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/splash-stone-1.wav",
+      "variant": {
+        "material": "water",
+        "take": "1"
+      },
+      "description": "A stone dropping into water.",
+      "use_for": [
+        "Something falling into water",
+        "A small splash"
+      ],
+      "avoid_for": [
+        "A big body or a wave"
+      ],
+      "tags": [
+        "splash",
+        "water",
+        "stone",
+        "drop",
+        "plop",
+        "plunge"
+      ],
+      "duration": 0.75,
+      "channels": 1,
+      "sync": {
+        "at": 0.012,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.002,
+        "onset": 0.012,
+        "peak": 0.035,
+        "body_end": 0.408,
+        "audible_end": 0.616
+      },
+      "level": {
+        "lufs": -24.7,
+        "true_peak_dbtp": -10.5,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, plopping",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Water splash 1.wav\" by deleted_user_2104797",
+        "url": "https://freesound.org/s/164594/",
+        "license": "CC0-1.0",
+        "file": "freesound/164594.wav",
+        "start": 0.135,
+        "length": 0.75
+      },
+      "sha256": "8e036d86c25f0578b6a8104bc878ff043f0273e75537d2b79ba086fcd024f60b"
+    },
+    {
+      "id": "splash-stone-2",
+      "name": "Stone dropped into water 2",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/splash-stone-2.wav",
+      "variant": {
+        "material": "water",
+        "take": "2"
+      },
+      "description": "A stone dropping into water.",
+      "use_for": [
+        "Something falling into water",
+        "A small splash"
+      ],
+      "avoid_for": [
+        "A big body or a wave"
+      ],
+      "tags": [
+        "splash",
+        "water",
+        "stone",
+        "drop",
+        "plop",
+        "plunge"
+      ],
+      "duration": 0.95,
+      "channels": 1,
+      "sync": {
+        "at": 0.029,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.025,
+        "onset": 0.029,
+        "peak": 0.039,
+        "body_end": 0.524,
+        "audible_end": 0.902
+      },
+      "level": {
+        "lufs": -24.7,
+        "true_peak_dbtp": -8.4,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, plopping",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Water splash 2.wav\" by deleted_user_2104797",
+        "url": "https://freesound.org/s/164593/",
+        "license": "CC0-1.0",
+        "file": "freesound/164593.wav",
+        "start": 0.1,
+        "length": 0.95
+      },
+      "sha256": "83db757fc3a74581e3737cc506f4c53f24ccef847a30c86d0f0fc64cd518c250"
+    },
+    {
+      "id": "splash-stone-3",
+      "name": "Stone dropped into water 3",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/splash-stone-3.wav",
+      "variant": {
+        "material": "water",
+        "take": "3"
+      },
+      "description": "A stone dropping into water.",
+      "use_for": [
+        "Something falling into water",
+        "A small splash"
+      ],
+      "avoid_for": [
+        "A big body or a wave"
+      ],
+      "tags": [
+        "splash",
+        "water",
+        "stone",
+        "drop",
+        "plop",
+        "plunge"
+      ],
+      "duration": 0.55,
+      "channels": 1,
+      "sync": {
+        "at": 0.039,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.026,
+        "onset": 0.039,
+        "peak": 0.049,
+        "body_end": 0.234,
+        "audible_end": 0.383
+      },
+      "level": {
+        "lufs": -24.7,
+        "true_peak_dbtp": -3.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, plopping",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Water splash 5.wav\" by deleted_user_2104797",
+        "url": "https://freesound.org/s/164596/",
+        "license": "CC0-1.0",
+        "file": "freesound/164596.wav",
+        "start": 0.485,
+        "length": 0.55
+      },
+      "sha256": "05a6afa12c9f78ce79c54ef0c35dadc583062fc58f2c5a5b79bcebe5fea8a619"
+    },
+    {
+      "id": "splash-stone-4",
+      "name": "Stone dropped into water 4",
+      "category": "wet-and-soft",
+      "file": "sounds/wet-and-soft/splash-stone-4.wav",
+      "variant": {
+        "material": "water",
+        "take": "4"
+      },
+      "description": "A stone dropping into water.",
+      "use_for": [
+        "Something falling into water",
+        "A small splash"
+      ],
+      "avoid_for": [
+        "A big body or a wave"
+      ],
+      "tags": [
+        "splash",
+        "water",
+        "stone",
+        "drop",
+        "plop",
+        "plunge"
+      ],
+      "duration": 1.3,
+      "channels": 1,
+      "sync": {
+        "at": 0.01,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.003,
+        "onset": 0.01,
+        "peak": 0.074,
+        "body_end": 0.164,
+        "audible_end": 0.779
+      },
+      "level": {
+        "lufs": -24.7,
+        "true_peak_dbtp": -13.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "wet, plopping",
+      "origin": "recorded",
+      "source": {
+        "name": "Freesound, \"Water splash 6.wav\" by deleted_user_2104797",
+        "url": "https://freesound.org/s/164595/",
+        "license": "CC0-1.0",
+        "file": "freesound/164595.wav",
+        "start": 0.93,
+        "length": 1.3
+      },
+      "sha256": "ca3efbb4fe263545a99cb9795f621120beec51b458f6338ab1df0f436ff827bc"
+    },
+    {
+      "id": "footstep-gravel-1",
+      "name": "Footstep on gravel 1",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-gravel-1.wav",
+      "variant": {
+        "surface": "gravel",
+        "take": "1"
+      },
+      "description": "One step on the gravel of a mountain path.",
+      "use_for": [
+        "A character walking on gravel or a stony path",
+        "Small stones crunched"
+      ],
+      "avoid_for": [
+        "Smooth floors"
+      ],
+      "tags": [
+        "footstep",
+        "step",
+        "walk",
+        "gravel",
+        "stones",
+        "path",
+        "crunch"
+      ],
+      "duration": 0.38,
+      "channels": 1,
+      "sync": {
+        "at": 0.021,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.002,
+        "onset": 0.021,
+        "peak": 0.116,
+        "body_end": 0.195,
+        "audible_end": 0.353
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -8.5,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crunchy, gritty",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/3216.mp3",
+        "start": 3.07,
+        "length": 0.38
+      },
+      "sha256": "1429d0b05d2aeb4a28f69ad74006759dd647bb9813d8428e30803d4d03df9a76"
+    },
+    {
+      "id": "footstep-gravel-2",
+      "name": "Footstep on gravel 2",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-gravel-2.wav",
+      "variant": {
+        "surface": "gravel",
+        "take": "2"
+      },
+      "description": "One step on the gravel of a mountain path.",
+      "use_for": [
+        "A character walking on gravel or a stony path",
+        "Small stones crunched"
+      ],
+      "avoid_for": [
+        "Smooth floors"
+      ],
+      "tags": [
+        "footstep",
+        "step",
+        "walk",
+        "gravel",
+        "stones",
+        "path",
+        "crunch"
+      ],
+      "duration": 0.44,
+      "channels": 1,
+      "sync": {
+        "at": 0.024,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.005,
+        "onset": 0.024,
+        "peak": 0.077,
+        "body_end": 0.282,
+        "audible_end": 0.409
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -9.5,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crunchy, gritty",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/3216.mp3",
+        "start": 4.415,
+        "length": 0.44
+      },
+      "sha256": "0dee24116099fe87a4ba21eb6b059919512064216b2bd2b9080b4861670c60ab"
+    },
+    {
+      "id": "footstep-gravel-3",
+      "name": "Footstep on gravel 3",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-gravel-3.wav",
+      "variant": {
+        "surface": "gravel",
+        "take": "3"
+      },
+      "description": "One step on the gravel of a mountain path.",
+      "use_for": [
+        "A character walking on gravel or a stony path",
+        "Small stones crunched"
+      ],
+      "avoid_for": [
+        "Smooth floors"
+      ],
+      "tags": [
+        "footstep",
+        "step",
+        "walk",
+        "gravel",
+        "stones",
+        "path",
+        "crunch"
+      ],
+      "duration": 0.5,
+      "channels": 1,
+      "sync": {
+        "at": 0.025,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.021,
+        "onset": 0.025,
+        "peak": 0.171,
+        "body_end": 0.387,
+        "audible_end": 0.491
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -8.3,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crunchy, gritty",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/3216.mp3",
+        "start": 5.84,
+        "length": 0.5
+      },
+      "sha256": "031f8f13fb7adf8ddfa51260bcc7b3a116fa6bc4aad2a07bc23ea24b9bb1a124"
+    },
+    {
+      "id": "footstep-gravel-4",
+      "name": "Footstep on gravel 4",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-gravel-4.wav",
+      "variant": {
+        "surface": "gravel",
+        "take": "4"
+      },
+      "description": "One step on the gravel of a mountain path.",
+      "use_for": [
+        "A character walking on gravel or a stony path",
+        "Small stones crunched"
+      ],
+      "avoid_for": [
+        "Smooth floors"
+      ],
+      "tags": [
+        "footstep",
+        "step",
+        "walk",
+        "gravel",
+        "stones",
+        "path",
+        "crunch"
+      ],
+      "duration": 0.38,
+      "channels": 1,
+      "sync": {
+        "at": 0.033,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.023,
+        "onset": 0.033,
+        "peak": 0.242,
+        "body_end": 0.283,
+        "audible_end": 0.372
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -3.9,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crunchy, gritty",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/3216.mp3",
+        "start": 9.27,
+        "length": 0.38
+      },
+      "sha256": "0bb73e51ef127baae1a49d4d33d9b5e273af2d883b715499ac10ebf114bebe97"
+    },
+    {
+      "id": "footstep-gravel-5",
+      "name": "Footstep on gravel 5",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-gravel-5.wav",
+      "variant": {
+        "surface": "gravel",
+        "take": "5"
+      },
+      "description": "One step on the gravel of a mountain path.",
+      "use_for": [
+        "A character walking on gravel or a stony path",
+        "Small stones crunched"
+      ],
+      "avoid_for": [
+        "Smooth floors"
+      ],
+      "tags": [
+        "footstep",
+        "step",
+        "walk",
+        "gravel",
+        "stones",
+        "path",
+        "crunch"
+      ],
+      "duration": 0.53,
+      "channels": 1,
+      "sync": {
+        "at": 0.036,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.026,
+        "onset": 0.036,
+        "peak": 0.21,
+        "body_end": 0.274,
+        "audible_end": 0.505
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -8.1,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "crunchy, gritty",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/3216.mp3",
+        "start": 11.38,
+        "length": 0.53
+      },
+      "sha256": "2004b6e4548b0cabe467e05ecb81b5e35aa0f8cf997bd6c9f4eb8ad19d382ac9"
+    },
+    {
+      "id": "footstep-leaves-1",
+      "name": "Footstep in leaves 1",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-leaves-1.wav",
+      "variant": {
+        "surface": "leaves",
+        "take": "1"
+      },
+      "description": "One step in dry leaves.",
+      "use_for": [
+        "A character walking in autumn leaves or a forest",
+        "Someone creeping through a wood"
+      ],
+      "avoid_for": [
+        "Hard floors"
+      ],
+      "tags": [
+        "footstep",
+        "step",
+        "walk",
+        "leaves",
+        "autumn",
+        "forest",
+        "rustle"
+      ],
+      "duration": 0.8,
+      "channels": 1,
+      "sync": {
+        "at": 0.025,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0.023,
+        "onset": 0.025,
+        "peak": 0.143,
+        "body_end": 0.701,
+        "audible_end": 0.781
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -12,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "rustling, dry",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/2889.mp3",
+        "start": 0.02,
+        "length": 0.8
+      },
+      "sha256": "91dca6bcd050606a75159b0f2dabbc56adedf0f5f5f30836f263d43d27e7aad1"
+    },
+    {
+      "id": "footstep-leaves-2",
+      "name": "Footstep in leaves 2",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-leaves-2.wav",
+      "variant": {
+        "surface": "leaves",
+        "take": "2"
+      },
+      "description": "One step in dry leaves.",
+      "use_for": [
+        "A character walking in autumn leaves or a forest",
+        "Someone creeping through a wood"
+      ],
+      "avoid_for": [
+        "Hard floors"
+      ],
+      "tags": [
+        "footstep",
+        "step",
+        "walk",
+        "leaves",
+        "autumn",
+        "forest",
+        "rustle"
+      ],
+      "duration": 0.9,
+      "channels": 1,
+      "sync": {
+        "at": 0.025,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.025,
+        "peak": 0.464,
+        "body_end": 0.785,
+        "audible_end": 0.885
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -13,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "rustling, dry",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/2889.mp3",
+        "start": 0.975,
+        "length": 0.9
+      },
+      "sha256": "22a6d2e6c8ae6fb6a92f8cd3831562d14164c747d152b0c0325d81457c820fd0"
+    },
+    {
+      "id": "footstep-leaves-3",
+      "name": "Footstep in leaves 3",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-leaves-3.wav",
+      "variant": {
+        "surface": "leaves",
+        "take": "3"
+      },
+      "description": "One step in dry leaves.",
+      "use_for": [
+        "A character walking in autumn leaves or a forest",
+        "Someone creeping through a wood"
+      ],
+      "avoid_for": [
+        "Hard floors"
+      ],
+      "tags": [
+        "footstep",
+        "step",
+        "walk",
+        "leaves",
+        "autumn",
+        "forest",
+        "rustle"
+      ],
+      "duration": 0.8,
+      "channels": 1,
+      "sync": {
+        "at": 0.021,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.021,
+        "peak": 0.335,
+        "body_end": 0.721,
+        "audible_end": 0.781
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -12.2,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "rustling, dry",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/2889.mp3",
+        "start": 2.155,
+        "length": 0.8
+      },
+      "sha256": "790eb4f992567b65c18ef8f140e396f050f89a9e9bd83ffb312181134afc0cab"
+    },
+    {
+      "id": "footstep-leaves-4",
+      "name": "Footstep in leaves 4",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-leaves-4.wav",
+      "variant": {
+        "surface": "leaves",
+        "take": "4"
+      },
+      "description": "One step in dry leaves.",
+      "use_for": [
+        "A character walking in autumn leaves or a forest",
+        "Someone creeping through a wood"
+      ],
+      "avoid_for": [
+        "Hard floors"
+      ],
+      "tags": [
+        "footstep",
+        "step",
+        "walk",
+        "leaves",
+        "autumn",
+        "forest",
+        "rustle"
+      ],
+      "duration": 0.9,
+      "channels": 1,
+      "sync": {
+        "at": 0.023,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.023,
+        "peak": 0.216,
+        "body_end": 0.799,
+        "audible_end": 0.88
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -11.9,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "rustling, dry",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/2889.mp3",
+        "start": 8.1,
+        "length": 0.9
+      },
+      "sha256": "33ed0c837fcdfefdb8b4b6e752f23f82c57f2c014e10b36ed35d06a0bca61063"
+    },
+    {
+      "id": "footstep-leaves-5",
+      "name": "Footstep in leaves 5",
+      "category": "footsteps",
+      "file": "sounds/footsteps/footstep-leaves-5.wav",
+      "variant": {
+        "surface": "leaves",
+        "take": "5"
+      },
+      "description": "One step in dry leaves.",
+      "use_for": [
+        "A character walking in autumn leaves or a forest",
+        "Someone creeping through a wood"
+      ],
+      "avoid_for": [
+        "Hard floors"
+      ],
+      "tags": [
+        "footstep",
+        "step",
+        "walk",
+        "leaves",
+        "autumn",
+        "forest",
+        "rustle"
+      ],
+      "duration": 0.95,
+      "channels": 1,
+      "sync": {
+        "at": 0.016,
+        "meets": "instant",
+        "how": "Put the sync point on the frame it happens."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0.016,
+        "peak": 0.476,
+        "body_end": 0.921,
+        "audible_end": 0.948
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -14.2,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "adapt": {
+        "rate": [
+          0.9,
+          1.1
+        ],
+        "notes": "Its takes differ a little; rotate through them so repeats don't sound mechanical. Small rate changes (0.9–1.1) vary it further."
+      },
+      "pairs_with": [],
+      "character": "rustling, dry",
+      "origin": "recorded",
+      "source": {
+        "name": "BigSoundBank",
+        "url": "https://bigsoundbank.com",
+        "license": "CC0-1.0",
+        "file": "bigsoundbank/2889.mp3",
+        "start": 9.155,
+        "length": 0.95
+      },
+      "sha256": "3a79e07d2de35b6357886b5a100fad62886a06248e49382129677df90a146483"
     }
   ]
 }

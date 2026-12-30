@@ -44,7 +44,7 @@ Common on-screen moments and sounds made for them. Every sound named here has si
 | Locks, latches and machines | `mechanical-lock-light`, `mechanical-switch-heavy` |  |  |
 | An opening: the logo or title at the start | a long sting, such as `sting-bright-long` or `sting-airy-long`: its lead-in builds to the logo | `riser-1s-soft` into `shimmer-medium-bright` for a title |  |
 | The logo at the end | `sting-warm-short` | seven characters (warm, bright, bold, minimal, playful, tech, airy) in two lengths; `shimmer-short-bright` for a logo less than a second before the end |  |
-| A character walks or runs |  |  | `footstep-<surface>-*`: carpet, concrete, grass, mud, snow or wood, one per step |
+| A character walks or runs |  |  | `footstep-<surface>-*`: carpet, concrete, grass, gravel, leaves, mud, snow or wood, one per step |
 | A fight, a punch, a hard accent on a beat |  |  | `hit-punch-medium-*`, `hit-punch-heavy-*` |
 | Something brittle crushed or crumbling |  |  | `crunch-chips-*` for one crunch, `crush-chips` for a whole one with crumbs; `crack-hazelnut-*`, `crack-nutcracker-*` for a shell, `crack-ice-*` for ice or crystal |
 | Glass or a mirror breaking |  |  | `shatter-glass-*`, `shatter-bottle`, `shatter-mirror`, `shatter-thick-mirror`; `shatter-ornament-*`, `shatter-flute` for thin glass; `pour-glass-shards-*` for the pieces |
@@ -57,7 +57,14 @@ Common on-screen moments and sounds made for them. Every sound named here has si
 | People talking, a busy room |  |  | `crowd-chatter-*` with a `length` for the moment |
 | A question appears |  |  | `ui-question-*` |
 | A list scrolls, a wheel spins |  |  | `ui-scroll-*` (a second long) |
-| A lion or a big predator |  |  | `lion-roar-*` |
+| A scene outdoors: rain, wind, sea, a stream, birds, night |  |  | `rain-gentle`, `rain-heavy`, `rain-tarp`, `rain-car-roof`; `wind-grass`, `wind-strong`, `wind-howl`; `waves-shore`, `waves-lapping`; `stream-forest`; `birds-garden`; `cricket-evening`, all with `"loop": true` |
+| A fire, a fireplace |  |  | `fire-crackle`, `fire-low`, with `"loop": true` |
+| A street, a car |  |  | `traffic-busy`, `engine-idle` with `"loop": true`; `start-car`, `horn-car-short` |
+| Lightning, a storm | `cinematic-thunder-big` |  | `thunder-close`, `thunder-strike`, `thunder-roll` |
+| An explosion | `boom-hit-strong` |  | `explosion-deep`, `blast-near`, `blast-far` |
+| A gun, a sword |  |  | `shot-shotgun`, `shot-heavy`; `swing-sword-*`, `clash-sword` |
+| Something falling into water |  |  | `splash-stone-*` |
+| A lion, a dog, a cat, a rooster |  |  | `lion-roar-*`; `dog-bark-small-*`, `dog-bark-big-*`; `cat-meow-1` to `-3`, each another cat; `rooster-crow` |
 
 Within a category, the variants differ in the same ways:
 

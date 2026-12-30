@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 export const SR = 48000;
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const RAW = 'https://raw.githubusercontent.com/levyxdev/sfx/main/';
-const CACHE = path.join(process.env.XDG_CACHE_HOME ?? path.join(os.homedir(), '.cache'), 'sfx');
+export const CACHE = path.join(process.env.XDG_CACHE_HOME ?? path.join(os.homedir(), '.cache'), 'sfx');
 
 let library;
 export const sounds = () => (library ??= new Map(JSON.parse(readFileSync(path.join(HERE, '../sounds.json'), 'utf8')).sounds.map((s) => [s.id, s])));
@@ -29,6 +29,13 @@ export async function wav(s) {
   return cached;
 }
 
+// The ids a pattern such as "footstep-wood-*" matches. A few released takes are the same recording twice: only the first
+// of those is given, so that turns through them never repeat one.
+export function matching(pattern) {
+  const re = new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`), seen = new Set();
+  return [...sounds().values()].filter((s) => re.test(s.id)).sort((a, b) => (a.id < b.id ? -1 : 1)).filter((s) => !seen.has(s.sha256) && seen.add(s.sha256)).map((s) => s.id);
+}
+
 // A library id or a path to any audio file -> a path.
 export async function find(name) {
   if (sounds().has(name)) return wav(sounds().get(name));
@@ -44,6 +51,15 @@ export function decode(file, { input = [], filter } = {}) {
   const n = all.length / channels;
   const ch = Array.from({ length: channels }, (_, c) => { const a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = all[i * channels + c]; return a; });
   return { channels, ch, n };
+}
+
+// 48 kHz, 24-bit WAV from one array of samples per channel.
+export function writeWav(file, ch, gain = 1) {
+  const c = ch.length, n = ch[0].length, size = n * c * 3, buf = Buffer.alloc(44 + size);
+  buf.write('RIFF', 0); buf.writeUInt32LE(36 + size, 4); buf.write('WAVEfmt ', 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(c, 22);
+  buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 3 * c, 28); buf.writeUInt16LE(3 * c, 32); buf.writeUInt16LE(24, 34); buf.write('data', 36); buf.writeUInt32LE(size, 40);
+  for (let i = 0; i < n; i++) for (let k = 0; k < c; k++) buf.writeIntLE(Math.round(Math.max(-1, Math.min(1, ch[k][i] * gain)) * 8388607), 44 + (i * c + k) * 3, 3);
+  writeFileSync(file, buf);
 }
 
 const biquad = (x, b, a) => {
@@ -107,6 +123,30 @@ export function timing(ch, n) {
   const last = (db) => env.findLastIndex((v) => v >= at(db));
   const s = (i) => +(i / 1000).toFixed(3);
   return { audible_start: s(first(-40)), onset: s(first(-20)), peak: s(peakI), body_end: s(last(-20)), audible_end: s(last(-40)) };
+}
+
+// The separate events in a recording (strikes, steps, drops), to cut one out: [{ from, to, peak, db, alone }], seconds.
+// Each starts 15 ms before its attack and ends where it has died away or the next one starts. db: under the loudest one;
+// alone: nothing else within 0.25 s. Crackling material splits into many: take those as places to look.
+export function events(ch, n) {
+  const hop = 0.005 * SR, e = [];
+  for (let i = 0; i + hop <= n; i += hop) { let s = 0; for (const c of ch) for (let j = i; j < i + hop; j++) s += c[j] * c[j]; e.push(10 * Math.log10(s / hop / ch.length + 1e-12)); }
+  const floor = [...e].sort((a, b) => a - b)[Math.floor(e.length * 0.1)], top = e.reduce((a, v) => Math.max(a, v), -120), starts = [];
+  for (let i = 1; i < e.length; i++) {
+    let before = 0;
+    const from = Math.max(0, i - 10);
+    for (let j = from; j < i; j++) before += e[j] / (i - from);
+    if (e[i] > before + 12 && e[i] > top - 40 && e[i] > floor + 6 && i - (starts.at(-1) ?? -99) > 10) starts.push(i);
+  }
+  return starts.map((a, k) => {
+    const next = starts[k + 1] ?? e.length;
+    let p = a;
+    for (let i = a; i < Math.min(next, a + 40); i++) if (e[i] > e[p]) p = i;
+    let end = p;
+    while (end < next && Math.max(e[end], e[end + 1] ?? -120, e[end + 2] ?? -120) > Math.max(e[p] - 35, floor + 4)) end++;
+    const s = (i) => +(i * 0.005).toFixed(3);
+    return { from: Math.max(0, +(s(a) - 0.015).toFixed(3)), to: Math.min(+(n / SR).toFixed(3), +(s(end) + (end < next ? 0.02 : 0)).toFixed(3)), peak: s(p), db: +(e[p] - top).toFixed(1), alone: (k === 0 || a - starts[k - 1] > 50) && next - a > 50 };
+  });
 }
 
 export function truePeak(file) {
