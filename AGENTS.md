@@ -24,6 +24,6 @@ Ids are stable: installed skills fetch WAVs by path and check their `sha256`, so
 - Mix a cue list that uses the changed sounds with `skills/sfx/scripts/mix.mjs` and read the report. Nobody here can hear: give the user the file to listen to.
 - The installed path: copy `skills/sfx/` somewhere outside the repo, unset `SFX_HOME`, clear `~/.cache/sfx/`, and mix once, so the WAVs come from GitHub.
 
-## Releasing
+## Committing is releasing
 
-Commit and push to `main`: installs fetch WAVs from `main`. A commit is always pushed right after it is made: asking to commit means commit and push. Users update with `npx skills update sfx`.
+Commit means commit and push: every commit goes to `main` and is pushed right away, because installs fetch WAVs from there. It is done when `git status -sb` shows `main` level with `origin/main`. Users update with `npx skills update sfx`.
